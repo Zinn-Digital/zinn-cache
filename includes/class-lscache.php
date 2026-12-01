@@ -37,6 +37,11 @@ final class Lscache {
 	private const HEADER_CONTROL = 'X-LiteSpeed-Cache-Control';
 
 	/**
+	 * The longest a browser may keep a cached HTML page, whatever the filter asks: one day.
+	 */
+	public const HTML_BROWSER_MAX_AGE_CEILING = 86400;
+
+	/**
 	 * Response header used to tag the current page for later targeted purging.
 	 */
 	private const HEADER_TAG = 'X-LiteSpeed-Tag';
@@ -397,13 +402,57 @@ final class Lscache {
 			}
 			return $buffer;
 		}
-		$host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-		$type = 'text/html; charset=' . get_option( 'blog_charset', 'UTF-8' );
-		Page_Cache::store( $host, '' === $parts[0] ? '/' : $parts[0], $buffer, $this->ttl_for_request(), $this->current_page_tags(), $type, '' );
+		$host    = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
+		$type    = 'text/html; charset=' . get_option( 'blog_charset', 'UTF-8' );
+		$ttl     = $this->ttl_for_request();
+		$control = self::html_browser_control( $ttl );
+		Page_Cache::store( $host, '' === $parts[0] ? '/' : $parts[0], $buffer, $ttl, $this->current_page_tags(), $type, $control );
 		if ( ! headers_sent() ) {
+			if ( '' !== $control && ! self::cache_control_already_set() ) {
+				header( 'Cache-Control: ' . $control );
+			}
 			header( 'X-Zinn-Cache: MISS' );
 		}
 		return $buffer;
+	}
+
+	/**
+	 * The browser `Cache-Control` for a cacheable HTML page: '' (send nothing) unless the site opts in.
+	 *
+	 * ⛔⛔ **OFF BY DEFAULT, AND A FILTER, NEVER A SETTINGS FIELD.** A page a browser keeps is a
+	 * correction the visitor cannot see until it expires, and neither we nor they can clear it
+	 * (see `Htaccess::rules()`, which keeps `browser_ttl` to static files for the same reason). A
+	 * developer who wants it (Perfmatters 2.7.1 added the same filter, `docs/989` §18) returns
+	 * seconds from `zinn_cache_html_browser_max_age`; the answer is capped at the page's own cache
+	 * lifetime and at one day, so a purge is never hidden for longer than the server would keep it.
+	 *
+	 * @param int $ttl Seconds the page cache keeps this page.
+	 * @return string
+	 */
+	public static function html_browser_control( int $ttl ): string {
+		/**
+		 * Filters how long a visitor's browser may keep a cached HTML page, in seconds.
+		 *
+		 * @param int $max_age Seconds; 0 (the default) sends no browser lifetime at all.
+		 * @param int $ttl     Seconds the page cache keeps this page; the answer never exceeds it.
+		 */
+		$max_age = (int) apply_filters( 'zinn_cache_html_browser_max_age', 0, $ttl );
+		$max_age = min( $max_age, $ttl, self::HTML_BROWSER_MAX_AGE_CEILING );
+		return $max_age > 0 ? 'public, max-age=' . $max_age : '';
+	}
+
+	/**
+	 * Whether something earlier in the request already sent a `Cache-Control` header.
+	 *
+	 * @return bool
+	 */
+	private static function cache_control_already_set(): bool {
+		foreach ( headers_list() as $header ) {
+			if ( 0 === stripos( $header, 'cache-control:' ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -422,16 +471,21 @@ final class Lscache {
 		if ( headers_sent() ) {
 			return $buffer;
 		}
-		$set = false;
-		foreach ( headers_list() as $header ) {
-			if ( 0 === stripos( $header, 'cache-control:' ) ) {
-				$set = true;
-				break;
-			}
-		}
+		$set = self::cache_control_already_set();
 		if ( $this->request_is_cacheable() ) {
-			if ( ! $set && ! empty( $this->settings['server_cache_headers'] ) && 200 === http_response_code() && $this->is_html_response() ) {
-				header( 'Cache-Control: public, s-maxage=' . $this->ttl_for_request() );
+			if ( ! $set && 200 === http_response_code() && $this->is_html_response() ) {
+				$ttl     = $this->ttl_for_request();
+				$browser = self::html_browser_control( $ttl );
+				$parts   = array();
+				if ( '' !== $browser ) {
+					$parts[] = $browser;
+				}
+				if ( ! empty( $this->settings['server_cache_headers'] ) ) {
+					$parts[] = ( '' === $browser ? 'public, ' : '' ) . 's-maxage=' . $ttl;
+				}
+				if ( array() !== $parts ) {
+					header( 'Cache-Control: ' . implode( ', ', $parts ) );
+				}
 			}
 			return $buffer;
 		}
