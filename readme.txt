@@ -7,7 +7,7 @@ Tags: cache, page cache, nginx, varnish, redis
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.13.1
+Stable tag: 1.13.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,7 +157,7 @@ Privacy policy: https://zinndigital.com/legal/privacy
 
 == Translations ==
 
-**Every string this plugin adds to your admin is translated into 57 languages** — labels, notices,
+**Every string this plugin adds to your admin is translated into 58 languages** — labels, notices,
 errors and settings, not a subset. The catalogues are bundled in the plugin, so they work as soon
 as you set your site language; there is no separate language pack to install.
 
@@ -237,6 +237,9 @@ The object cache is optional. If the phpredis extension is missing the toggle is
 With WP-CLI: `wp zinn-cache purge all` empties every cached page, `wp zinn-cache purge url https://example.com/pricing/` (or just `/pricing/`) empties those pages, and `wp zinn-cache purge post 42` empties a post's page and the lists it appears on. Each prints how many stored pages it removed. On a LiteSpeed server the purge is sent to the server with the next request, which the command makes itself.
 
 == Changelog ==
+
+= 1.13.2 =
+* The readme states 58 bundled languages (pt_PT, ANS-259; W012).
 
 = 1.13.1 =
 * European Portuguese (pt_PT) translation (ANS-259).
