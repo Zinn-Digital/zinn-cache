@@ -7,7 +7,7 @@ Tags: cache, page cache, nginx, varnish, redis
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.14.0
+Stable tag: 1.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,7 +31,7 @@ It is installed for you on sites hosted with Zinn Digital® and works the same o
 * **Status screen and per-address purge.** One screen shows what serves your pages, what the last check saw in front of the site, each cache's size where readable, the purge queue, the paced refresh and recent purges with each layer's answer. Purge any address, sample the hit ratio, or start and stop a refresh.
 * **Purge from the admin bar, even on a phone.** Purge this page or everything in one click; on phones the menu is an icon.
 * **Autosave and an activity log.** Settings save a moment after each change (the Save changes button stays). The Status screen lists the last 100 changes: who changed which setting (by name, never its value), who emptied the whole cache and when a paced refresh started.
-* **Lighter pages.** Lazy-load images, iframes and videos below the fold (native, no JavaScript; `data-no-lazy` opts out), control the WordPress Heartbeat, show text at once while Google Fonts load (`display=swap`), connect early to the servers your pages use, and serve images, CSS, JavaScript and fonts from a pull CDN address.
+* **Lighter pages.** Lazy-load images, iframes and videos below the fold (native, no JavaScript; `data-no-lazy` opts out), serve Google Fonts from the site itself, control the WordPress Heartbeat, show text at once while Google Fonts load (`display=swap`), connect early to the servers your pages use, and serve images, CSS, JavaScript and fonts from a pull CDN address.
 * **Safe cache exclusions.** Sensible WordPress, WooCommerce and Easy Digital Downloads defaults: cart, checkout, my-account, REST/AJAX, preview, search and logged-in or session-cookie requests are never cached. Extra path, query-key, and cookie-prefix rules can be added per site.
 
 **Remote purging**
@@ -85,6 +85,10 @@ Optionally define these constants in `wp-config.php` (set automatically on Zinn-
 = Cloudflare (only if you switch on Cloudflare purge) =
 
 When **Cloudflare purge** is on and a zone ID and API token are saved (or `ZINN_CACHE_CLOUDFLARE_ZONE` and `ZINN_CACHE_CLOUDFLARE_TOKEN` are defined), the plugin sends the addresses of changed pages on this site to `https://api.cloudflare.com/client/v4/zones/<zone>/purge_cache` so Cloudflare stops serving the old copies. Nothing else about the site or its visitors is sent. Cloudflare: terms https://www.cloudflare.com/terms/, privacy policy https://www.cloudflare.com/privacypolicy/
+
+= Google Fonts (only if you switch on Local fonts) =
+
+When **Local fonts** is on and a page loads a Google Fonts stylesheet, the site downloads that stylesheet from `https://fonts.googleapis.com` and the font files it names from `https://fonts.gstatic.com`, once, in the background, and stores them in its uploads folder. Visitors then load the fonts from this site, so their browsers no longer contact Google. Only the stylesheet address is sent; nothing about the site's visitors. Google: terms https://policies.google.com/terms, privacy policy https://policies.google.com/privacy
 
 = Your own site (cache detection) =
 
@@ -237,6 +241,9 @@ The object cache is optional. If the phpredis extension is missing the toggle is
 With WP-CLI: `wp zinn-cache purge all` empties every cached page, `wp zinn-cache purge url https://example.com/pricing/` (or just `/pricing/`) empties those pages, and `wp zinn-cache purge post 42` empties a post's page and the lists it appears on. Each prints how many stored pages it removed. On a LiteSpeed server the purge is sent to the server with the next request, which the command makes itself.
 
 == Changelog ==
+
+= 1.15.0 =
+* Local fonts (Lighter pages): Google Fonts stylesheets are copied once, with their font files, to the uploads folder and served from the site, so visitors' browsers no longer contact Google. Switching it off deletes the copies.
 
 = 1.14.0 =
 * Lazy-loading (Lighter pages): images further down the page, iframes and embeds load only when the visitor scrolls to them, and videos do not download before they are played. The first images on a page still load at once and the first is fetched first. Native browser lazy-loading, no JavaScript added.

@@ -104,6 +104,7 @@ final class Settings {
 			'lazy_images'                 => false,
 			'lazy_iframes'                => false,
 			'lazy_skip'                   => 2,
+			'local_fonts'                 => false,
 		);
 	}
 
@@ -171,6 +172,7 @@ final class Settings {
 			'lazy_images'                 => self::to_bool( $raw['lazy_images'] ?? false ),
 			'lazy_iframes'                => self::to_bool( $raw['lazy_iframes'] ?? false ),
 			'lazy_skip'                   => self::clamp_int( $raw['lazy_skip'] ?? 2, 0, 20, 2 ),
+			'local_fonts'                 => self::to_bool( $raw['local_fonts'] ?? false ),
 		);
 	}
 

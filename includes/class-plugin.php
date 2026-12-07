@@ -90,6 +90,9 @@ final class Plugin {
 					Page_Cache::write_config( $settings );
 				}
 				Page_Cache::sync( $settings, ( new Lscache( $settings ) )->page_cache_is_elsewhere() );
+				if ( empty( $settings['local_fonts'] ) ) {
+					Local_Fonts::clear();
+				}
 			}
 		);
 
@@ -107,6 +110,8 @@ final class Plugin {
 		( new Frontend_Tweaks( $settings ) )->register();
 		// Lazy-loading: images, iframes and videos below the fold wait until the visitor scrolls (off until switched on).
 		( new Lazy_Load( $settings ) )->register();
+		// Local fonts: Google Fonts stylesheets copied to uploads by one WP-Cron event each (off until switched on).
+		( new Local_Fonts( $settings ) )->register();
 
 		$purger = new Purge_Controller( $lscache, $settings );
 		$purger->register();

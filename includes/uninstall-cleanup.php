@@ -21,6 +21,7 @@ function zinn_cache_uninstall(): void {
 	( new Zinn\Cache\Object_Cache( Zinn\Cache\Settings::get() ) )->disable();
 	Zinn\Cache\Htaccess::remove();
 	Zinn\Cache\Page_Cache::uninstall();
+	Zinn\Cache\Local_Fonts::clear();
 
 	$zinn_cache_options = array(
 		Zinn\Cache\Settings::OPTION,
@@ -43,6 +44,7 @@ function zinn_cache_uninstall(): void {
 	foreach ( $zinn_cache_site_ids as $zinn_cache_site_id ) {
 		switch_to_blog( (int) $zinn_cache_site_id );
 		array_map( 'delete_option', $zinn_cache_options );
+		Zinn\Cache\Local_Fonts::clear();
 		restore_current_blog();
 	}
 }

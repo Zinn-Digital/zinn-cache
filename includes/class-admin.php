@@ -526,6 +526,14 @@ final class Admin {
 				'show_if'     => array( 'lazy_images' => true ),
 			),
 			array(
+				'key'            => 'local_fonts',
+				'type'           => 'toggle',
+				'label'          => __( 'Local fonts', 'zinn-cache' ),
+				'checkbox_label' => __( 'Serve Google Fonts from this site instead of Google', 'zinn-cache' ),
+				'description'    => __( 'Each Google Fonts stylesheet your theme or plugins load is copied once, with its font files, to the uploads folder, and pages then use the copy: one less connection before text shows, and visitors are not sent to Google. Until a copy is ready the page keeps Google\'s address. Switching this off deletes the copies.', 'zinn-cache' ),
+				'default'        => false,
+			),
+			array(
 				'key'         => 'cdn_url',
 				'type'        => 'url',
 				'label'       => __( 'CDN address', 'zinn-cache' ),
