@@ -7,7 +7,7 @@ Tags: cache, page cache, nginx, varnish, redis
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.15.0
+Stable tag: 1.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Page cache, Redis object cache and purging for nginx, Varnish, Apache, LiteSpeed
 
 == Description ==
 
-Zinn® Cache makes a WordPress site faster wherever it is hosted. On a LiteSpeed server it drives the server's own page cache. When nginx, Varnish or Apache already caches pages in front of WordPress, it does not add a second page cache behind them: it tells them which pages changed. On any other server it stores each page as a file and serves it before WordPress loads. It also installs a Redis object cache that proves it is working, and purges only the pages a change affects.
+Zinn® Cache makes a WordPress site faster wherever it is hosted: it drives LiteSpeed's page cache, tells nginx, Varnish or Apache which pages changed, or stores each page as a file served before WordPress loads. It also installs a Redis object cache that proves it is working, and purges only the pages a change affects.
 
 It is installed for you on sites hosted with Zinn Digital® and works the same on any other host. There is one Zinn® cache plugin; Zinn® Cache Pro is an optional add-on that installs on top of it (see Pro features below).
 
@@ -31,6 +31,7 @@ It is installed for you on sites hosted with Zinn Digital® and works the same o
 * **Status screen and per-address purge.** One screen shows what serves your pages, what the last check saw in front of the site, each cache's size where readable, the purge queue, the paced refresh and recent purges with each layer's answer. Purge any address, sample the hit ratio, or start and stop a refresh.
 * **Purge from the admin bar, even on a phone.** Purge this page or everything in one click; on phones the menu is an icon.
 * **Autosave and an activity log.** Settings save a moment after each change (the Save changes button stays). The Status screen lists the last 100 changes: who changed which setting (by name, never its value), who emptied the whole cache and when a paced refresh started.
+* **Set-up and speed score.** One-press presets (Blog, Shop, Membership, Brochure) that keep your exclusions, and a home-page score out of 100 that links each fix.
 * **Lighter pages.** Lazy-load images, iframes and videos below the fold (native, no JavaScript; `data-no-lazy` opts out), serve Google Fonts from the site itself, control the WordPress Heartbeat, show text at once while Google Fonts load (`display=swap`), connect early to the servers your pages use, and serve images, CSS, JavaScript and fonts from a pull CDN address.
 * **Safe cache exclusions.** Sensible WordPress, WooCommerce and Easy Digital Downloads defaults: cart, checkout, my-account, REST/AJAX, preview, search and logged-in or session-cookie requests are never cached. Extra path, query-key, and cookie-prefix rules can be added per site.
 
@@ -241,6 +242,10 @@ The object cache is optional. If the phpredis extension is missing the toggle is
 With WP-CLI: `wp zinn-cache purge all` empties every cached page, `wp zinn-cache purge url https://example.com/pricing/` (or just `/pricing/`) empties those pages, and `wp zinn-cache purge post 42` empties a post's page and the lists it appears on. Each prints how many stored pages it removed. On a LiteSpeed server the purge is sent to the server with the next request, which the command makes itself.
 
 == Changelog ==
+
+= 1.16.0 =
+* Set-up presets: a new Set-up tab offers Blog, Shop, Membership and Brochure presets, suggests one from the plugins the site runs, and lists exactly what each would change before you press it. A preset only adds exclusions, never removes yours; the Shop preset keeps the cart, checkout and account pages out of the cache by their real addresses.
+* Speed score: a new tab fetches the home page as a visitor would and scores it out of 100 (cache, response time, compression, lazy-loading, fonts, browser cache, page size), with a link to the fix for every check that fails.
 
 = 1.15.0 =
 * Local fonts (Lighter pages): Google Fonts stylesheets are copied once, with their font files, to the uploads folder and served from the site, so visitors' browsers no longer contact Google. Switching it off deletes the copies.

@@ -171,6 +171,14 @@ final class Admin {
 						'title'  => __( 'Status', 'zinn-cache' ),
 						'fields' => array( __CLASS__, 'status_fields' ),
 					),
+					'setup'      => array(
+						'title'  => __( 'Set-up', 'zinn-cache' ),
+						'fields' => array( Setup::class, 'fields' ),
+					),
+					'score'      => array(
+						'title'  => __( 'Speed score', 'zinn-cache' ),
+						'fields' => array( Scorecard::class, 'fields' ),
+					),
 					'page'       => array(
 						'title'  => __( 'Page cache', 'zinn-cache' ),
 						'fields' => array( __CLASS__, 'page_fields' ),
@@ -200,13 +208,17 @@ final class Admin {
 						'fields' => array( __CLASS__, 'agent_fields' ),
 					),
 				) + array_filter( array( 'pro' => Upsell::tab() ) ),
-				'actions'    => array(
+				'actions'    => array_merge(
+					Setup::actions(),
+					array( Scorecard::action() ),
 					array(
-						'id'       => 'zinn_cache_purge_all',
-						'label'    => __( 'Empty all now', 'zinn-cache' ),
-						'confirm'  => __( 'Every cached page is discarded at once, on every cache layer this plugin purges, and every visitor will reach WordPress until pages are rebuilt. Updates do not need this: they refresh pages gradually by themselves. Continue?', 'zinn-cache' ),
-						'callback' => array( __CLASS__, 'purge_all_now' ),
-					),
+						array(
+							'id'       => 'zinn_cache_purge_all',
+							'label'    => __( 'Empty all now', 'zinn-cache' ),
+							'confirm'  => __( 'Every cached page is discarded at once, on every cache layer this plugin purges, and every visitor will reach WordPress until pages are rebuilt. Updates do not need this: they refresh pages gradually by themselves. Continue?', 'zinn-cache' ),
+							'callback' => array( __CLASS__, 'purge_all_now' ),
+						),
+					)
 				),
 			)
 		);
@@ -1113,6 +1125,15 @@ final class Admin {
 			printf(
 				'<div class="notice notice-info is-dismissible"><p>%s</p></div>',
 				esc_html( $notice )
+			);
+		}
+
+		if ( Setup::needs_wizard() && ! ( isset( $_GET['page'] ) && \Zinn_Cache_Admin_UI::page_slug() === $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: hides the notice on the plugin's own screen.
+			printf(
+				'<div class="notice notice-info"><p>%s <a href="%s">%s</a></p></div>',
+				esc_html__( 'Zinn® Cache is on. Tell it what kind of site this is and it sets itself up in one press.', 'zinn-cache' ),
+				esc_url( \Zinn_Cache_Admin_UI::page_url( 'setup' ) ),
+				esc_html__( 'Open set-up', 'zinn-cache' )
 			);
 		}
 
