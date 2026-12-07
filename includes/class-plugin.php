@@ -105,6 +105,8 @@ final class Plugin {
 		( new Refresh( $lscache, $settings ) )->register();
 		// Lighter pages: Heartbeat, web fonts, preconnect, CDN address (each off until switched on).
 		( new Frontend_Tweaks( $settings ) )->register();
+		// Lazy-loading: images, iframes and videos below the fold wait until the visitor scrolls (off until switched on).
+		( new Lazy_Load( $settings ) )->register();
 
 		$purger = new Purge_Controller( $lscache, $settings );
 		$purger->register();

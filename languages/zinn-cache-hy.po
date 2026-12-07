@@ -236,12 +236,12 @@ msgid "Status"
 msgstr "Կարգավիճակ"
 
 #: includes/class-admin.php:175
-#: includes/class-admin.php:559
+#: includes/class-admin.php:584
 msgid "Page cache"
 msgstr "Էջի քեշ"
 
 #: includes/class-admin.php:179
-#: includes/class-admin.php:644
+#: includes/class-admin.php:669
 msgid "Object cache"
 msgstr "Օբյեկտների քեշ"
 
@@ -262,8 +262,8 @@ msgid "Lighter pages"
 msgstr "Ավելի թեթև էջեր"
 
 #: includes/class-admin.php:199
-#: includes/class-admin.php:532
-#: includes/mcp-kit/class-server.php:322
+#: includes/class-admin.php:557
+#: includes/mcp-kit/class-server.php:334
 msgid "AI agents (MCP)"
 msgstr "AI գործակալներ (MCP)"
 
@@ -525,392 +525,420 @@ msgid "One https:// address per line: servers your pages load from (a CDN, a pay
 msgstr "Մեկ https:// հասցե յուրաքանչյուր տողում. սերվերներ, որոնցից բեռնվում են Ձեր էջերը (CDN, վճարման կամ վերլուծության սկրիպտ):"
 
 #: includes/class-admin.php:506
+msgid "Lazy-load images"
+msgstr "Պատկերների հետաձգված բեռնում"
+
+#: includes/class-admin.php:507
+msgid "Images further down the page load only when the visitor scrolls to them"
+msgstr "Էջի ավելի ներքևում գտնվող պատկերները բեռնվում են միայն այն ժամանակ, երբ այցելուն ոլորում է դեպի դրանք"
+
+#: includes/class-admin.php:508
+msgid "The first images on the page still load at once, and the first of them is fetched first, so the top of the page does not get slower."
+msgstr "Էջի առաջին պատկերները դեռ միաժամանակ են բեռնվում, և դրանցից առաջինը բերվում է ամենասկզբում, ուստի էջի վերին մասը չի դանդաղում:"
+
+#: includes/class-admin.php:514
+msgid "Lazy-load videos and embeds"
+msgstr "Տեսանյութերի և ներդրումների հետաձգված բեռնում"
+
+#: includes/class-admin.php:515
+msgid "YouTube, Vimeo, maps and other embeds load only when the visitor scrolls to them, and videos do not download before they are played"
+msgstr "YouTube-ը, Vimeo-ն, քարտեզները և այլ ներդրված տարրերը բեռնվում են միայն այն ժամանակ, երբ այցելուն ոլորում է դեպի դրանք, իսկ տեսանյութերը չեն ներբեռնվում մինչև դրանց նվագարկվելը"
+
+#: includes/class-admin.php:521
+msgid "Images to load at once"
+msgstr "Միանգամից բեռնվող պատկերներ"
+
+#: includes/class-admin.php:522
+msgid "How many images at the top of each page always load straight away (a logo and a main picture are usually 2)."
+msgstr "Յուրաքանչյուր էջի վերևում գտնվող քանի՞ պատկեր է միշտ անմիջապես բեռնվում (լոգոն և հիմնական նկարը սովորաբար 2-ն են):"
+
+#: includes/class-admin.php:531
 msgid "CDN address"
 msgstr "CDN հասցե"
 
-#: includes/class-admin.php:507
+#: includes/class-admin.php:532
 msgid "For a pull CDN such as BunnyCDN or KeyCDN, for example https://cdn.example.com. Images, CSS, JavaScript and fonts under /wp-content/ and /wp-includes/ are served from it. Pages are not. Leave blank when Cloudflare proxies your whole site: it is already the CDN."
 msgstr "Pull CDN-ի համար, ինչպիսիք են BunnyCDN-ը կամ KeyCDN-ը, օրինակ՝ https://cdn.example.com: /wp-content/ և /wp-includes/ տակ գտնվող պատկերները, CSS-ը, JavaScript-ը և տառատեսակները մատուցվում են դրանից: Էջերը չեն մատուցվում: Թողեք դատարկ, երբ Cloudflare-ը պրոքսի է անում Ձեր ամբողջ կայքը. այն արդեն հանդիսանում է CDN:"
 
-#: includes/class-admin.php:514
+#: includes/class-admin.php:539
 msgid "Keep on this site"
 msgstr "Պահպանել այս կայքում"
 
-#: includes/class-admin.php:515
+#: includes/class-admin.php:540
 msgid "Addresses containing any of these (one per line) are not moved to the CDN."
 msgstr "Հասցեները, որոնք պարունակում են դրանցից որևէ մեկը (տողում մեկական), չեն տեղափոխվում CDN:"
 
-#: includes/class-admin.php:533
-#: includes/mcp-kit/class-server.php:331
+#: includes/class-admin.php:558
+#: includes/mcp-kit/class-server.php:343
 msgid "Allow AI agents (MCP)"
 msgstr "Թույլատրել AI գործակալներին (MCP)"
 
-#: includes/class-admin.php:534
-#: includes/mcp-kit/class-server.php:333
+#: includes/class-admin.php:559
+#: includes/mcp-kit/class-server.php:345
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "Անջատված է. ստորև նշված գործիքները և դրանց REST ուղիները ընդհանրապես գրանցված չեն:"
 
-#: includes/class-admin.php:553
+#: includes/class-admin.php:578
 msgid "Full-page cache"
 msgstr "Ամբողջ էջի քեշ"
 
-#: includes/class-admin.php:554
+#: includes/class-admin.php:579
 msgid "On a LiteSpeed server, pages are served by the web server before WordPress runs. On any other server, this plugin stores each page as a file and serves it before WordPress loads. This is where nearly all the speed comes from."
 msgstr "LiteSpeed սերվերի վրա էջերը սպասարկվում են վեբ սերվերի կողմից նախքան WordPress-ի գործարկվելը: Ցանկացած այլ սերվերի վրա այս փլագինը յուրաքանչյուր էջ պահում է որպես ֆայլ և սպասարկում է այն նախքան WordPress-ի բեռնվելը: Ահա թե որտեղից է գալիս գրեթե ամբողջ արագությունը:"
 
-#: includes/class-admin.php:560
+#: includes/class-admin.php:585
 msgid "Cache pages for visitors who are not signed in"
 msgstr "Քեշավորել էջերը չմուտքագրված այցելուների համար"
 
-#: includes/class-admin.php:566
+#: includes/class-admin.php:591
 msgid "How long a page stays cached"
 msgstr "Որքան ժամանակ է էջը մնում քեշավորված"
 
-#: includes/class-admin.php:567
+#: includes/class-admin.php:592
 msgid "Seconds. A week suits most sites; a news site publishing hourly wants far less."
 msgstr "Վայրկյաններ: Մեկ շաբաթը հարմար է կայքերի մեծ մասի համար. ամեն ժամ հրապարակվող լրատվական կայքին շատ ավելի քիչ է անհրաժեշտ:"
 
-#: includes/class-admin.php:576
+#: includes/class-admin.php:601
 msgid "How long a visitor’s browser keeps images and scripts"
 msgstr "Որքան ժամանակ է այցելուի դիտարկիչը պահպանում պատկերներն ու սկրիպտները"
 
-#: includes/class-admin.php:577
+#: includes/class-admin.php:602
 msgid "Seconds. Applies to images, CSS and JavaScript only — never to pages. Set to 0 to leave this to your host."
 msgstr "Վայրկյաններ։ Կիրառվում է միայն պատկերների, CSS-ի և JavaScript-ի համար — երբեք էջերի համար։ Սահմանեք 0՝ սա ձեր հոսթինգին թողնելու համար։"
 
-#: includes/class-admin.php:585
+#: includes/class-admin.php:610
 msgid "Signed-in visitors"
 msgstr "Մուտք գործած այցելուներ"
 
-#: includes/class-admin.php:586
+#: includes/class-admin.php:611
 msgid "Never serve a cached page to a signed-in visitor"
 msgstr "Երբեք քեշավորված էջը չմատուցել մուտք գործած այցելուին"
 
-#: includes/class-admin.php:587
+#: includes/class-admin.php:612
 msgid "On is the safe answer and the default. Turn it off only if you know every cached page is identical for every signed-in user — a membership site is the usual reason not to."
 msgstr "Միացված լինելն անվտանգ տարբերակն է և լռելյայն կարգավորումը: Անջատեք այն միայն այն դեպքում, եթե գիտեք, որ քեշավորված յուրաքանչյուր էջ նույնական է յուրաքանչյուր մուտք գործած օգտատիրոջ համար — անդամակցության կայքը սովորաբար դա չանելու հիմնական պատճառն է:"
 
-#: includes/class-admin.php:593
+#: includes/class-admin.php:618
 msgid "Different lifetimes for different content"
 msgstr "Տարբեր կյանքի տևողություն տարբեր բովանդակության համար"
 
-#: includes/class-admin.php:594
+#: includes/class-admin.php:619
 msgid "For example: a shop’s product pages for an hour, while everything else stays a week."
 msgstr "Օրինակ՝ խանութի ապրանքների էջերը մեկ ժամով, իսկ մնացած ամեն ինչը՝ մեկ շաբաթով։"
 
-#: includes/class-admin.php:595
+#: includes/class-admin.php:620
 msgid "Add a rule"
 msgstr "Ավելացնել կանոն"
 
-#: includes/class-admin.php:602
+#: includes/class-admin.php:627
 msgid "Content type"
 msgstr "Բովանդակության տեսակ"
 
-#: includes/class-admin.php:608
+#: includes/class-admin.php:633
 msgid "Seconds"
 msgstr "Վայրկյաններ"
 
-#: includes/class-admin.php:629
-#: includes/class-admin.php:638
+#: includes/class-admin.php:654
+#: includes/class-admin.php:663
 msgid "Object cache (Redis)"
 msgstr "Օբյեկտների քեշ (Redis)"
 
-#: includes/class-admin.php:630
+#: includes/class-admin.php:655
 msgid "Your host runs a private Redis object cache for this site and keeps it configured. There is nothing to set up here; the status at the top of this screen shows whether it is working."
 msgstr "Ձեր հոսթը գործարկում է անձնական Redis օբյեկտների քեշ այս կայքի համար և պահպանում է այն կարգավորված վիճակում։ Այստեղ կարգավորելու ոչինչ չկա․ այս էկրանի վերևում գտնվող կարգավիճակը ցույց է տալիս, թե արդյոք այն աշխատում է։"
 
-#: includes/class-admin.php:639
+#: includes/class-admin.php:664
 msgid "Caches the results of database queries. It helps most on a busy shop or a site with a lot of signed-in traffic, where the page cache cannot."
 msgstr "Քեշավորում է տվյալների բազայի հարցումների արդյունքները: Այն առավելապես օգնում է զբաղված խանութի կամ մուտք գործած օգտատերերի մեծ տրաֆիկ ունեցող կայքի դեպքում, որտեղ էջի քեշը չի կարող օգնել:"
 
-#: includes/class-admin.php:645
+#: includes/class-admin.php:670
 msgid "Install the Redis object-cache drop-in"
 msgstr "Տեղադրեք Redis օբյեկտների քեշավորման drop-in-ը"
 
-#: includes/class-admin.php:646
+#: includes/class-admin.php:671
 msgid "Needs the phpredis extension. If it is missing, the box above this screen says so."
 msgstr "Անհրաժեշտ է phpredis ընդլայնումը: Եթե այն բացակայում է, այս էկրանից վերև գտնվող վանդակը հայտնում է այդ մասին:"
 
-#: includes/class-admin.php:652
+#: includes/class-admin.php:677
 msgid "Redis host"
 msgstr "Redis հոսթ"
 
-#: includes/class-admin.php:659
+#: includes/class-admin.php:684
 msgid "Redis port"
 msgstr "Redis պորտ"
 
-#: includes/class-admin.php:668
+#: includes/class-admin.php:693
 msgid "Redis database"
 msgstr "Redis տվյալների բազա"
 
-#: includes/class-admin.php:669
+#: includes/class-admin.php:694
 msgid "Give each site on a shared Redis its own number, or they will clear each other’s cache."
 msgstr "Տվեք յուրաքանչյուր կայքին ընդհանուր Redis-ում իր սեփական համարը, հակառակ դեպքում դրանք կմաքրեն միմյանց քեշը:"
 
-#: includes/class-admin.php:678
+#: includes/class-admin.php:703
 msgid "Redis username"
 msgstr "Redis օգտատիրոջ անուն"
 
-#: includes/class-admin.php:679
+#: includes/class-admin.php:704
 msgid "Only for a Redis server with ACL users (Redis 6 or later). Leave blank to sign in with the password alone."
 msgstr "Միայն ACL օգտատերեր ունեցող Redis սերվերի համար (Redis 6 կամ ավելի նոր)։ Թողեք դատարկ՝ միայն գաղտնաբառով մուտք գործելու համար։"
 
-#: includes/class-admin.php:687
+#: includes/class-admin.php:712
 msgid "Redis password"
 msgstr "Redis-ի գաղտնաբառ"
 
-#: includes/class-admin.php:688
+#: includes/class-admin.php:713
 msgid "Leave blank if your Redis does not need one."
 msgstr "Թողեք դատարկ, եթե ձեր Redis-ին դա անհրաժեշտ չէ:"
 
-#: includes/class-admin.php:695
+#: includes/class-admin.php:720
 msgid "Serializer"
 msgstr "Սերիալիզատոր"
 
-#: includes/class-admin.php:696
+#: includes/class-admin.php:721
 msgid "igbinary stores the same data in less memory and reads it faster, when the PHP igbinary extension is installed. Changing it is safe at any time: each stored value is read in the format it was written in."
 msgstr "Երբ տեղադրված է PHP-ի igbinary ընդլայնումը, igbinary-ն պահպանում է նույն տվյալները ավելի քիչ հիշողության մեջ և կարդում է դրանք ավելի արագ: Այն ցանկացած պահի փոխելն անվտանգ է. յուրաքանչյուր պահպանված արժեք կարդացվում է այն ձևաչափով, որով այն գրվել է:"
 
-#: includes/class-admin.php:698
+#: includes/class-admin.php:723
 msgid "igbinary when available, otherwise PHP"
 msgstr "igbinary երբ հասանելի է, այլապես PHP"
 
-#: includes/class-admin.php:700
+#: includes/class-admin.php:725
 #: includes/class-status.php:183
 msgid "PHP (standard)"
 msgstr "PHP (ստանդարտ)"
 
-#: includes/class-admin.php:708
+#: includes/class-admin.php:733
 msgid "Key prefix"
 msgstr "Բանալու նախածանց"
 
-#: includes/class-admin.php:709
+#: includes/class-admin.php:734
 msgid "An alternative to a separate database number when you cannot have one."
 msgstr "Առանձին տվյալների բազայի համարի այլընտրանք, երբ հնարավոր չէ ունենալ այն:"
 
-#: includes/class-admin.php:726
+#: includes/class-admin.php:751
 msgid "Smart auto-purge"
 msgstr "Խելացի ինքնամաքրում"
 
-#: includes/class-admin.php:727
+#: includes/class-admin.php:752
 msgid "Clear affected pages automatically when content changes"
 msgstr "Բովանդակության փոփոխության դեպքում ավտոմատ մաքրել ազդեցության ենթարկված էջերը"
 
-#: includes/class-admin.php:733
+#: includes/class-admin.php:758
 msgid "After updates"
 msgstr "Թարմացումներից հետո"
 
-#: includes/class-admin.php:734
+#: includes/class-admin.php:759
 msgid "Refresh every page, a batch a minute, after a core, plugin or theme update"
 msgstr "Թարմացրեք յուրաքանչյուր էջ՝ րոպեում մեկ խմբաքանակով, միջուկի, փլագինի կամ թեմայի թարմացումից հետո"
 
-#: includes/class-admin.php:735
+#: includes/class-admin.php:760
 msgid "Updates, plugin activations, theme and menu changes never empty the cache at once any more: emptying it sends every visitor to WordPress in the same minute. The paced refresh rebuilds the site gradually instead."
 msgstr "Թարմացումները, փլագինների ակտիվացումները, թեմայի և մենյուի փոփոխություններն այլևս երբեք միանգամից չեն դատարկում քեշը. այն դատարկելը յուրաքանչյուր այցելուի նույն րոպեին ուղղորդում է դեպի WordPress: Փոխարենը, չափավոր թարմացումը կայքը վերակառուցում է աստիճանաբար:"
 
-#: includes/class-admin.php:741
+#: includes/class-admin.php:766
 msgid "Pages refreshed per minute"
 msgstr "Րոպեում թարմացված էջեր"
 
-#: includes/class-admin.php:742
+#: includes/class-admin.php:767
 msgid "The refresh always reaches the end of the site; this only sets its pace."
 msgstr "Թարմացումը միշտ հասնում է կայքի վերջին, սա միայն սահմանում է դրա տեմպը:"
 
-#: includes/class-admin.php:750
+#: includes/class-admin.php:775
 msgid "Pause the refresh above this server load"
 msgstr "Դադարեցնել թարմացումը սերվերի այս ծանրաբեռնվածությունից բարձր լինելու դեպքում"
 
-#: includes/class-admin.php:751
+#: includes/class-admin.php:776
 msgid "The one-minute load average. 0 means 1.5 × the number of CPU cores."
 msgstr "Մեկ րոպեի միջին ծանրաբեռնվածությունը: 0 նշանակում է պրոցեսորի միջուկների քանակի 1,5-ապատիկը:"
 
-#: includes/class-admin.php:759
+#: includes/class-admin.php:784
 msgid "After a comment"
 msgstr "Մեկնաբանությունից հետո"
 
-#: includes/class-admin.php:760
+#: includes/class-admin.php:785
 msgid "Clear a post’s page when a comment on it is approved"
 msgstr "Մաքրել գրառման էջը, երբ դրա վերաբերյալ մեկնաբանությունը հաստատվում է"
 
-#: includes/class-admin.php:761
+#: includes/class-admin.php:786
 msgid "Turn this off on a very busy comment section, where it can clear the same page hundreds of times an hour."
 msgstr "Անջատեք սա շատ ակտիվ մեկնաբանությունների բաժնում, որտեղ այն կարող է մաքրել նույն էջը ժամում հարյուրավոր անգամներ:"
 
-#: includes/class-admin.php:776
+#: includes/class-admin.php:801
 msgid "Never cache these"
 msgstr "Երբեք չպահել քեշում սրանք"
 
-#: includes/class-admin.php:777
+#: includes/class-admin.php:802
 msgid "Sensible WordPress and WooCommerce defaults are always applied — cart, checkout, my-account and any signed-in session are never cached, whatever is below."
 msgstr "Միշտ կիրառվում են WordPress-ի և WooCommerce-ի խելամիտ լռելյայն կարգավորումները՝ cart-ը, checkout-ը, my-account-ը և մուտք գործած ցանկացած սեսիա երբեք չեն պահվում քեշում, անկախ նրանից, թե ինչ կա ստորև:"
 
-#: includes/class-admin.php:783
+#: includes/class-admin.php:808
 #: includes/class-status.php:222
 msgid "Addresses"
 msgstr "Հասցեներ"
 
-#: includes/class-admin.php:784
+#: includes/class-admin.php:809
 msgid "One path per line, for example <code>/basket</code>. A trailing <code>*</code> matches everything under it."
 msgstr "Մեկ ուղի յուրաքանչյուր տողում, օրինակ՝ <code>/basket</code>: Վերջում դրված <code>*</code> նշանը համընկնում է դրա տակ եղած ամեն ինչի հետ:"
 
-#: includes/class-admin.php:792
+#: includes/class-admin.php:817
 msgid "Query parameters"
 msgstr "Հարցման պարամետրեր"
 
-#: includes/class-admin.php:793
+#: includes/class-admin.php:818
 msgid "A page carrying one of these is never cached — for example a one-time preview token."
 msgstr "Սրանցից որևէ մեկը պարունակող էջը երբեք չի պահվում հիշապահեստում — օրինակ՝ մեկանգամյա նախադիտման թոքենը:"
 
-#: includes/class-admin.php:801
+#: includes/class-admin.php:826
 msgid "Cookies"
 msgstr "Քուքիներ"
 
-#: includes/class-admin.php:802
+#: includes/class-admin.php:827
 msgid "A visitor carrying one of these is always served a fresh page."
 msgstr "Սրանցից մեկն ունեցող այցելուին միշտ մատուցվում է թարմ էջ։"
 
-#: includes/class-admin.php:831
+#: includes/class-admin.php:856
 msgid "Every cached page has been discarded. They will be rebuilt as visitors arrive."
 msgstr "Քեշավորված յուրաքանչյուր էջ հեռացվել է: Դրանք կվերակառուցվեն, երբ այցելուներ գան:"
 
-#: includes/class-admin.php:857
+#: includes/class-admin.php:882
 msgid "The object cache is installed, but it is not storing anything."
 msgstr "Օբյեկտների քեշը տեղադրված է, բայց այն ոչինչ չի պահպանում:"
 
-#: includes/class-admin.php:872
+#: includes/class-admin.php:897
 msgid "The page cache is on, but pages are not being stored yet."
 msgstr "Էջի քեշավորումը միացված է, բայց էջերը դեռ չեն պահպանվում:"
 
-#: includes/class-admin.php:873
+#: includes/class-admin.php:898
 msgid "WordPress has not loaded the page-cache drop-in yet. It starts on the next page load; if it does not, check that WP_CACHE is true in wp-config.php."
 msgstr "WordPress-ը դեռ չի բեռնել էջի հիշապահեստի drop-in-ը: Այն կգործարկվի էջի հաջորդ բեռնման ժամանակ. եթե ոչ, ստուգեք, որ WP_CACHE-ը լինի true wp-config.php ֆայլում:"
 
-#: includes/class-admin.php:882
+#: includes/class-admin.php:907
 msgid "The object cache is on, but this server has no Redis support."
 msgstr "Օբյեկտների քեշավորումը միացված է, բայց այս սերվերը չունի Redis աջակցություն:"
 
-#: includes/class-admin.php:883
+#: includes/class-admin.php:908
 msgid "The phpredis extension is not installed, so the drop-in cannot be used and WordPress is falling back to its own in-memory cache. Ask your host to enable phpredis."
 msgstr "phpredis ընդլայնումը տեղադրված չէ, ուստի drop-in-ը չի կարող օգտագործվել, և WordPress-ը վերադառնում է իր ներքին հիշողության քեշին: Խնդրեք ձեր հոսթինգ տրամադրողին ակտիվացնել phpredis-ը:"
 
-#: includes/class-admin.php:891
+#: includes/class-admin.php:916
 msgid "Nothing is being cached."
 msgstr "Ոչինչ չի քեշավորվում:"
 
-#: includes/class-admin.php:892
+#: includes/class-admin.php:917
 msgid "Both caches are switched off, so this plugin is not making the site any faster."
 msgstr "Երկու քեշերն էլ անջատված են, ուստի այս փլագինը չի արագացնում կայքի աշխատանքը։"
 
-#: includes/class-admin.php:899
+#: includes/class-admin.php:924
 msgid "Caching is active on this site."
 msgstr "Այս կայքում քեշավորումն ակտիվ է:"
 
-#: includes/class-admin.php:934
+#: includes/class-admin.php:959
 msgid "Redis refused the username or password. Check the Redis credentials in wp-config.php or on this screen."
 msgstr "Redis-ը մերժել է օգտանունը կամ գաղտնաբառը: Ստուգեք Redis-ի մուտքի տվյալները wp-config.php ֆայլում կամ այս էկրանին:"
 
-#: includes/class-admin.php:936
+#: includes/class-admin.php:961
 msgid "Redis accepted the login but does not allow this site to store its keys. The Redis user needs permission for this site's key prefix."
 msgstr "Redis-ն ընդունել է մուտքը, սակայն այս կայքին թույլ չի տալիս պահպանել իր բանալիները: Redis-ի օգտատիրոջն անհրաժեշտ է թույլտվություն այս կայքի բանալու նախածանցի համար:"
 
-#: includes/class-admin.php:938
+#: includes/class-admin.php:963
 msgid "Redis refused the database number. Check the Redis database setting."
 msgstr "Redis-ը մերժեց տվյալների բազայի համարը: Ստուգեք Redis-ի տվյալների բազայի կարգավորումը:"
 
-#: includes/class-admin.php:940
+#: includes/class-admin.php:965
 msgid "Redis is out of memory and is refusing new data."
 msgstr "Redis-ի հիշողությունը սպառվել է, և այն մերժում է նոր տվյալները:"
 
-#: includes/class-admin.php:942
+#: includes/class-admin.php:967
 msgid "The phpredis extension is not installed, so WordPress is using its own in-memory cache. Ask your host to enable phpredis."
 msgstr "phpredis ընդլայնումը տեղադրված չէ, ուստի WordPress-ն օգտագործում է իր սեփական հիշողության քեշը: Խնդրեք ձեր հոսթինգ տրամադրողին ակտիվացնել phpredis-ը:"
 
-#: includes/class-admin.php:944
+#: includes/class-admin.php:969
 msgid "WP_REDIS_DISABLED is set in wp-config.php, so the object cache is switched off."
 msgstr "WP_REDIS_DISABLED-ը սահմանված է wp-config.php-ում, ուստի օբյեկտների քեշավորումն անջատված է:"
 
-#: includes/class-admin.php:946
+#: includes/class-admin.php:971
 msgid "The Redis server could not be reached. Check the Redis host and port, and that Redis is running."
 msgstr "Չհաջողվեց կապ հաստատել Redis սերվերի հետ: Ստուգեք Redis-ի հոսթը և պորտը, ինչպես նաև համոզվեք, որ Redis-ն աշխատում է:"
 
-#: includes/class-admin.php:948
+#: includes/class-admin.php:973
 msgid "Redis did not return the value that was just written to it. Check the Redis server's logs."
 msgstr "Redis-ը չվերադարձրեց այն արժեքը, որը հենց նոր գրվել էր դրա մեջ: Ստուգեք Redis սերվերի գրանցամատյանները:"
 
-#: includes/class-admin.php:963
+#: includes/class-admin.php:988
 #: includes/class-status.php:137
 msgid "Pages are served by"
 msgstr "Էջերը մատուցվում են"
 
-#: includes/class-admin.php:965
+#: includes/class-admin.php:990
 msgid "LiteSpeed — pages are cached by the web server"
 msgstr "LiteSpeed — էջերը քեշավորվում են վեբ սերվերի կողմից"
 
-#: includes/class-admin.php:969
+#: includes/class-admin.php:994
 msgid "Pages stored on disk"
 msgstr "Սկավառակի վրա պահված էջեր"
 
-#: includes/class-admin.php:973
+#: includes/class-admin.php:998
 msgid "Redis support"
 msgstr "Redis-ի աջակցություն"
 
-#: includes/class-admin.php:975
+#: includes/class-admin.php:1000
 msgid "phpredis is installed"
 msgstr "phpredis-ը տեղադրված է"
 
-#: includes/class-admin.php:976
+#: includes/class-admin.php:1001
 msgid "phpredis is not installed"
 msgstr "phpredis-ը տեղադրված չէ"
 
-#: includes/class-admin.php:979
+#: includes/class-admin.php:1004
 msgid "Page lifetime"
 msgstr "Էջի կյանքի տևողություն"
 
-#: includes/class-admin.php:1055
+#: includes/class-admin.php:1080
 msgid "You are not allowed to purge the cache."
 msgstr "Ձեզ չի թույլատրվում մաքրել հիշապահեստը:"
 
-#: includes/class-admin.php:1061
+#: includes/class-admin.php:1086
 msgid "Cache purge requested."
 msgstr "Հիշապահեստի մաքրումը հայցվել է:"
 
-#: includes/class-admin.php:1089
+#: includes/class-admin.php:1114
 msgid "Zinn® Cache: another object-cache drop-in is installed, so the Redis object cache is not managed by this plugin."
 msgstr "Zinn® Cache. տեղադրված է object-cache drop-in-ի մեկ այլ տարբերակ, ուստի Redis օբյեկտների քեշը չի կառավարվում այս փլագինի կողմից:"
 
-#: includes/class-admin.php:1103
+#: includes/class-admin.php:1128
 msgid "detected"
 msgstr "Հայտնաբերված"
 
-#: includes/class-admin.php:1104
+#: includes/class-admin.php:1129
 msgid "not detected"
 msgstr "Չի հայտնաբերվել"
 
-#: includes/class-admin.php:1108
+#: includes/class-admin.php:1133
 msgid "phpredis extension missing"
 msgstr "phpredis ընդլայնումը բացակայում է"
 
-#: includes/class-admin.php:1110
+#: includes/class-admin.php:1135
 msgid "installed, not storing anything"
 msgstr "տեղադրված է, ոչինչ չի պահպանում"
 
-#: includes/class-admin.php:1112
+#: includes/class-admin.php:1137
 msgid "active, managed by your host"
 msgstr "ակտիվ, կառավարվում է ձեր հոսթի կողմից"
 
-#: includes/class-admin.php:1114
+#: includes/class-admin.php:1139
 msgid "active"
 msgstr "Ակտիվ"
 
-#: includes/class-admin.php:1116
+#: includes/class-admin.php:1141
 msgid "inactive"
 msgstr "Ոչ ակտիվ"
 
-#: includes/class-admin.php:1121
+#: includes/class-admin.php:1146
 msgid "LiteSpeed cache:"
 msgstr "LiteSpeed քեշ․"
 
-#: includes/class-admin.php:1123
+#: includes/class-admin.php:1148
 msgid "Redis object cache:"
 msgstr "Redis օբյեկտների քեշ․"
 
@@ -2668,7 +2696,7 @@ msgstr "Սպիտակ պիտակի ռեժիմի անջատում"
 
 #: includes/freemius-strings.php:868
 #: includes/freemius-strings.php:3739
-#: includes/mcp-kit/class-server.php:354
+#: includes/mcp-kit/class-oauth.php:1206
 msgid "Disconnect"
 msgstr "Անջատել"
 
@@ -5595,54 +5623,70 @@ msgstr "%s առաջ"
 msgid "The action could not be completed. Try again, and if it keeps failing, contact the site administrator."
 msgstr "Գործողությունը չհաջողվեց ավարտել: Փորձեք կրկին, և եթե խնդիրը շարունակվի, կապ հաստատեք կայքի ադմինիստրատորի հետ:"
 
-#: includes/mcp-kit/class-oauth.php:726
-#: includes/mcp-kit/class-oauth.php:737
+#: includes/mcp-kit/class-oauth.php:727
+#: includes/mcp-kit/class-oauth.php:738
 msgid "Connect an AI app"
 msgstr "Միացնել AI հավելված"
 
-#: includes/mcp-kit/class-oauth.php:739
-#: includes/mcp-kit/class-oauth.php:745
-#: includes/mcp-kit/class-oauth.php:786
+#: includes/mcp-kit/class-oauth.php:740
+#: includes/mcp-kit/class-oauth.php:746
+#: includes/mcp-kit/class-oauth.php:787
 msgid "This connection request has expired. Go back to the app and start connecting again."
 msgstr "Կապի այս հարցման ժամկետը լրացել է: Վերադարձեք հավելված և կրկին սկսեք միանալ:"
 
 #. translators: 1: the AI app's name, 2: the plugin's MCP server name, 3: the WordPress user's display name.
-#: includes/mcp-kit/class-oauth.php:753
+#: includes/mcp-kit/class-oauth.php:754
 #, php-format
 msgid "%1$s is asking to use %2$s on this site as %3$s. It can do only what your WordPress account is allowed to do, and you can disconnect it at any time from the AI agents (MCP) settings."
 msgstr "%1$s-ը խնդրում է օգտագործել %2$s-ը այս կայքում որպես %3$s: Այն կարող է անել միայն այն, ինչ թույլատրված է ձեր WordPress հաշվին, և դուք կարող եք ցանկացած պահի անջատել այն AI գործակալների (MCP) կարգավորումներից:"
 
 #. translators: 1: the AI app's name, 2: a domain name.
-#: includes/mcp-kit/class-oauth.php:756
+#: includes/mcp-kit/class-oauth.php:757
 #, php-format
 msgid "%1$s identified itself from %2$s."
 msgstr "%1$s-ը նույնականացվել է %2$s-ից:"
 
 #. translators: 1: the AI app's name, 2: a domain name.
-#: includes/mcp-kit/class-oauth.php:759
+#: includes/mcp-kit/class-oauth.php:760
 #, php-format
 msgid "%1$s registered itself automatically. Only continue if you started this from %2$s."
 msgstr "%1$s-ն ինքնաբերաբար գրանցվել է։ Շարունակեք միայն այն դեպքում, եթե սա սկսել եք %2$s-ից։"
 
-#: includes/mcp-kit/class-oauth.php:763
+#: includes/mcp-kit/class-oauth.php:764
 msgid "Your account cannot use these tools on this site. Ask an administrator."
 msgstr "Ձեր հաշիվը չի կարող օգտագործել այս գործիքներն այս կայքում: Հարցրեք ադմինիստրատորին:"
 
 #. translators: %s: a domain name.
-#: includes/mcp-kit/class-oauth.php:766
+#: includes/mcp-kit/class-oauth.php:767
 #, php-format
 msgid "After you answer you will go back to %s."
 msgstr "Պատասխանելուց հետո դուք կվերադառնաք %s:"
 
 #. translators: %s: the AI app's name.
-#: includes/mcp-kit/class-oauth.php:771
+#: includes/mcp-kit/class-oauth.php:772
 #, php-format
 msgid "Allow %s"
 msgstr "Թույլատրել %s"
 
-#: includes/mcp-kit/class-oauth.php:772
+#: includes/mcp-kit/class-oauth.php:773
 msgid "Do not allow"
 msgstr "Չթույլատրել"
+
+#: includes/mcp-kit/class-oauth.php:1194
+msgid "Claude and ChatGPT: sign in instead"
+msgstr "Claude և ChatGPT. փոխարենը մուտք գործեք"
+
+#: includes/mcp-kit/class-oauth.php:1195
+msgid "Add the connection address as a custom connector in Claude, or as a custom MCP server in ChatGPT. They open this site so you can approve them; no password to copy."
+msgstr "Ավելացրեք միացման հասցեն որպես անհատական միակցիչ Claude-ում կամ որպես անհատական MCP սերվեր ChatGPT-ում: Նրանք բացում են այս կայքը, որպեսզի կարողանաք հաստատել դրանք. պատճենելու գաղտնաբառ չկա:"
+
+#: includes/mcp-kit/class-oauth.php:1197
+msgid "AI apps connected to your account:"
+msgstr "Ձեր հաշվին միացված AI հավելվածները՝"
+
+#: includes/mcp-kit/class-oauth.php:1212
+msgid "Other AI apps: an application password"
+msgstr "Այլ AI հավելվածներ․ հավելվածի գաղտնաբառ"
 
 #: includes/mcp-kit/class-rest-bridge.php:351
 msgid "A required value is missing or has the wrong form. Check the ability's input schema."
@@ -5652,61 +5696,45 @@ msgstr "Պարտադիր արժեքը բացակայում է կամ ունի ս
 msgid "The site refused the request."
 msgstr "Կայքը մերժեց հարցումը:"
 
-#: includes/mcp-kit/class-server.php:124
+#: includes/mcp-kit/class-server.php:131
 msgid "Unknown tool."
 msgstr "Անհայտ գործիք:"
 
-#: includes/mcp-kit/class-server.php:323
+#: includes/mcp-kit/class-server.php:335
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "Թույլ տվեք AI օգնականներին, ինչպիսիք են Claude-ը, Cursor-ը կամ VS Code-ը, աշխատել այս կայքում ձեզ համար MCP-ի (Model Context Protocol) միջոցով: Նրանք մուտք են գործում որպես WordPress-ի օգտատեր (Claude-ը և ChatGPT-ն՝ այստեղ նրանց հաստատելով, մյուսները՝ հավելվածի գաղտնաբառով) և կարող են անել միայն այն, ինչ թույլատրված է այդ օգտատիրոջը:"
 
-#: includes/mcp-kit/class-server.php:325
+#: includes/mcp-kit/class-server.php:337
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "AI գործակալներին անհրաժեշտ է WordPress 6.9 կամ ավելի նոր տարբերակ: Թարմացրեք WordPress-ը՝ դրանք օգտագործելու համար:"
 
-#: includes/mcp-kit/class-server.php:338
+#: includes/mcp-kit/class-server.php:350
 msgid "Connection address (MCP endpoint)"
 msgstr "Միացման հասցե (MCP վերջնակետ)"
 
-#: includes/mcp-kit/class-server.php:342
-msgid "Claude and ChatGPT: sign in instead"
-msgstr "Claude և ChatGPT. փոխարենը մուտք գործեք"
-
-#: includes/mcp-kit/class-server.php:343
-msgid "Add the connection address as a custom connector in Claude, or as a custom MCP server in ChatGPT. They open this site so you can approve them; no password to copy."
-msgstr "Ավելացրեք միացման հասցեն որպես անհատական միակցիչ Claude-ում կամ որպես անհատական MCP սերվեր ChatGPT-ում: Նրանք բացում են այս կայքը, որպեսզի կարողանաք հաստատել դրանք. պատճենելու գաղտնաբառ չկա:"
-
-#: includes/mcp-kit/class-server.php:345
-msgid "AI apps connected to your account:"
-msgstr "Ձեր հաշվին միացված AI հավելվածները՝"
-
-#: includes/mcp-kit/class-server.php:360
-msgid "Other AI apps: an application password"
-msgstr "Այլ AI հավելվածներ․ հավելվածի գաղտնաբառ"
-
-#: includes/mcp-kit/class-server.php:362
+#: includes/mcp-kit/class-server.php:356
 msgid "Create an application password for your user"
 msgstr "Ստեղծեք հավելվածի գաղտնաբառ ձեր օգտատիրոջ համար"
 
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:357
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "Ավելացրեք սա ձեր AI հավելվածի MCP կարգավորումներում՝ ձեր օգտանունով և այդ գաղտնաբառով․"
 
-#: includes/mcp-kit/class-server.php:365
+#: includes/mcp-kit/class-server.php:359
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code. տեղադրեք նույն գրառումը .vscode/mcp.json ֆայլի «servers»-ի տակ, ոչ թե «mcpServers»-ի:"
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:369
+#: includes/mcp-kit/class-server.php:363
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "Գործիքներ, որոնք AI գործակալը կարող է օգտագործել այստեղ (%d)՝"
 
-#: includes/mcp-kit/class-server.php:380
+#: includes/mcp-kit/class-server.php:374
 msgid "User guide: AI agents and MCP"
 msgstr "Օգտագործողի ուղեցույց. AI գործակալներ և MCP"
 
-#: includes/mcp-kit/class-server.php:383
+#: includes/mcp-kit/class-server.php:377
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "Ծրագրավորողի փաստաթղթեր․ կարողություններ, REST և MCP"
 

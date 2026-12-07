@@ -100,6 +100,10 @@ final class Settings {
 			'preconnect_origins'          => array(),
 			'cdn_url'                     => '',
 			'cdn_exclude'                 => array(),
+			// Lazy-loading (Lazy_Load): images, iframes and videos below the fold.
+			'lazy_images'                 => false,
+			'lazy_iframes'                => false,
+			'lazy_skip'                   => 2,
 		);
 	}
 
@@ -164,6 +168,9 @@ final class Settings {
 			'preconnect_origins'          => self::to_origins( $raw['preconnect_origins'] ?? array() ),
 			'cdn_url'                     => self::to_cdn_url( $raw['cdn_url'] ?? '' ),
 			'cdn_exclude'                 => self::to_list( $raw['cdn_exclude'] ?? array() ),
+			'lazy_images'                 => self::to_bool( $raw['lazy_images'] ?? false ),
+			'lazy_iframes'                => self::to_bool( $raw['lazy_iframes'] ?? false ),
+			'lazy_skip'                   => self::clamp_int( $raw['lazy_skip'] ?? 2, 0, 20, 2 ),
 		);
 	}
 

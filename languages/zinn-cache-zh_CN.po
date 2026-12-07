@@ -236,12 +236,12 @@ msgid "Status"
 msgstr "状态"
 
 #: includes/class-admin.php:175
-#: includes/class-admin.php:559
+#: includes/class-admin.php:584
 msgid "Page cache"
 msgstr "页面缓存"
 
 #: includes/class-admin.php:179
-#: includes/class-admin.php:644
+#: includes/class-admin.php:669
 msgid "Object cache"
 msgstr "对象缓存"
 
@@ -262,8 +262,8 @@ msgid "Lighter pages"
 msgstr "更轻巧的页面"
 
 #: includes/class-admin.php:199
-#: includes/class-admin.php:532
-#: includes/mcp-kit/class-server.php:322
+#: includes/class-admin.php:557
+#: includes/mcp-kit/class-server.php:334
 msgid "AI agents (MCP)"
 msgstr "AI 代理 (MCP)"
 
@@ -525,393 +525,421 @@ msgid "One https:// address per line: servers your pages load from (a CDN, a pay
 msgstr "每行一个 https:// 地址：您的页面从中加载的服务器（CDN、支付或分析脚本）。"
 
 #: includes/class-admin.php:506
+msgid "Lazy-load images"
+msgstr "延迟加载图像"
+
+#: includes/class-admin.php:507
+msgid "Images further down the page load only when the visitor scrolls to them"
+msgstr "页面下方更远处的图像仅在访客滚动到它们时才会加载"
+
+#: includes/class-admin.php:508
+msgid "The first images on the page still load at once, and the first of them is fetched first, so the top of the page does not get slower."
+msgstr "页面上的第一批图像仍会同时加载，并且其中的第一张图像会优先获取，因此页面顶部不会变慢。"
+
+#: includes/class-admin.php:514
+msgid "Lazy-load videos and embeds"
+msgstr "延迟加载视频和嵌入内容"
+
+#: includes/class-admin.php:515
+msgid "YouTube, Vimeo, maps and other embeds load only when the visitor scrolls to them, and videos do not download before they are played"
+msgstr "YouTube、Vimeo、地图和其他嵌入内容仅在访客滚动到它们所在位置时才会加载，且视频在播放前不会下载"
+
+#: includes/class-admin.php:521
+msgid "Images to load at once"
+msgstr "一次加载的图像数"
+
+#: includes/class-admin.php:522
+msgid "How many images at the top of each page always load straight away (a logo and a main picture are usually 2)."
+msgstr "每个页面顶部始终立即加载的图像数量（徽标和主图通常为 2 个）。"
+
+#: includes/class-admin.php:531
 msgid "CDN address"
 msgstr "CDN 地址"
 
-#: includes/class-admin.php:507
+#: includes/class-admin.php:532
 msgid "For a pull CDN such as BunnyCDN or KeyCDN, for example https://cdn.example.com. Images, CSS, JavaScript and fonts under /wp-content/ and /wp-includes/ are served from it. Pages are not. Leave blank when Cloudflare proxies your whole site: it is already the CDN."
 msgstr "适用于 BunnyCDN 或 KeyCDN 等 Pull CDN，例如 https://cdn.example.com。/wp-content/ 和 /wp-includes/ 下的图像、CSS、JavaScript 和字体均由此分发。页面则不通过其分发。当 Cloudflare 代理您的整个站点时请留空：它本身就已经是 CDN。"
 
-#: includes/class-admin.php:514
+#: includes/class-admin.php:539
 msgid "Keep on this site"
 msgstr "保留在此站点上"
 
-#: includes/class-admin.php:515
+#: includes/class-admin.php:540
 msgid "Addresses containing any of these (one per line) are not moved to the CDN."
 msgstr "包含其中任何一项的地址（每行一个）不会移动到 CDN。"
 
-#: includes/class-admin.php:533
-#: includes/mcp-kit/class-server.php:331
+#: includes/class-admin.php:558
+#: includes/mcp-kit/class-server.php:343
 msgid "Allow AI agents (MCP)"
 msgstr "允许 AI 代理 (MCP)"
 
-#: includes/class-admin.php:534
-#: includes/mcp-kit/class-server.php:333
+#: includes/class-admin.php:559
+#: includes/mcp-kit/class-server.php:345
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "关闭：以下工具及其 REST 路由完全未注册。"
 
-#: includes/class-admin.php:553
+#: includes/class-admin.php:578
 msgid "Full-page cache"
 msgstr "全页缓存"
 
-#: includes/class-admin.php:554
+#: includes/class-admin.php:579
 msgid "On a LiteSpeed server, pages are served by the web server before WordPress runs. On any other server, this plugin stores each page as a file and serves it before WordPress loads. This is where nearly all the speed comes from."
 msgstr "在 LiteSpeed 服务器上，页面在 WordPress 运行之前由 Web 服务器提供。在任何其他服务器上，此插件都会将每个页面存储为一个文件，并在 WordPress 加载之前提供它。几乎所有的速度提升都来源于此。"
 
-#: includes/class-admin.php:560
+#: includes/class-admin.php:585
 msgid "Cache pages for visitors who are not signed in"
 msgstr "为未登录的访客缓存页面"
 
-#: includes/class-admin.php:566
+#: includes/class-admin.php:591
 msgid "How long a page stays cached"
 msgstr "页面在缓存中保留的时间"
 
-#: includes/class-admin.php:567
+#: includes/class-admin.php:592
 msgid "Seconds. A week suits most sites; a news site publishing hourly wants far less."
 msgstr "秒。一周适用于大多数站点；每小时发布一次的新闻站点所需的时间则要少得多。"
 
-#: includes/class-admin.php:576
+#: includes/class-admin.php:601
 msgid "How long a visitor’s browser keeps images and scripts"
 msgstr "访客的浏览器保留图像和脚本的时长"
 
-#: includes/class-admin.php:577
+#: includes/class-admin.php:602
 msgid "Seconds. Applies to images, CSS and JavaScript only — never to pages. Set to 0 to leave this to your host."
 msgstr "秒。仅适用于图像、CSS 和 JavaScript，绝不适用于页面。设置为 0 则交由您的主机处理。"
 
-#: includes/class-admin.php:585
+#: includes/class-admin.php:610
 msgid "Signed-in visitors"
 msgstr "已登录访客"
 
-#: includes/class-admin.php:586
+#: includes/class-admin.php:611
 msgid "Never serve a cached page to a signed-in visitor"
 msgstr "绝不向已登录的访客提供缓存页面"
 
-#: includes/class-admin.php:587
+#: includes/class-admin.php:612
 msgid "On is the safe answer and the default. Turn it off only if you know every cached page is identical for every signed-in user — a membership site is the usual reason not to."
 msgstr "“开启”是安全且默认的选项。仅在您明确知道所有已登录用户所看到的每个缓存页面均完全相同的情况下，才将其关闭——会员网站通常是不应关闭的原因。"
 
-#: includes/class-admin.php:593
+#: includes/class-admin.php:618
 msgid "Different lifetimes for different content"
 msgstr "针对不同内容的不同生命周期"
 
-#: includes/class-admin.php:594
+#: includes/class-admin.php:619
 msgid "For example: a shop’s product pages for an hour, while everything else stays a week."
 msgstr "例如：商店的产品页面保留一小时，而其他所有内容保留一周。"
 
-#: includes/class-admin.php:595
+#: includes/class-admin.php:620
 msgid "Add a rule"
 msgstr "添加规则"
 
-#: includes/class-admin.php:602
+#: includes/class-admin.php:627
 msgid "Content type"
 msgstr "内容类型"
 
-#: includes/class-admin.php:608
+#: includes/class-admin.php:633
 msgid "Seconds"
 msgstr "秒"
 
-#: includes/class-admin.php:629
-#: includes/class-admin.php:638
+#: includes/class-admin.php:654
+#: includes/class-admin.php:663
 msgid "Object cache (Redis)"
 msgstr "对象缓存 (Redis)"
 
-#: includes/class-admin.php:630
+#: includes/class-admin.php:655
 msgid "Your host runs a private Redis object cache for this site and keeps it configured. There is nothing to set up here; the status at the top of this screen shows whether it is working."
 msgstr "您的主机为此站点运行专用的 Redis 对象缓存并保持其配置。此处无需进行任何设置；此屏幕顶部的状态显示其是否正在正常工作。"
 
-#: includes/class-admin.php:639
+#: includes/class-admin.php:664
 msgid "Caches the results of database queries. It helps most on a busy shop or a site with a lot of signed-in traffic, where the page cache cannot."
 msgstr "缓存数据库查询的结果。这在繁忙的商店或有大量已登录用户流量的网站上最有用，因为页面缓存无法对此类情况提供帮助。"
 
-#: includes/class-admin.php:645
+#: includes/class-admin.php:670
 msgid "Install the Redis object-cache drop-in"
 msgstr "安装 Redis 对象缓存 drop-in"
 
-#: includes/class-admin.php:646
+#: includes/class-admin.php:671
 msgid "Needs the phpredis extension. If it is missing, the box above this screen says so."
 msgstr "需要 phpredis 扩展。如果缺少，此屏幕上方的框中会进行说明。"
 
-#: includes/class-admin.php:652
+#: includes/class-admin.php:677
 msgid "Redis host"
 msgstr "Redis 主机"
 
-#: includes/class-admin.php:659
+#: includes/class-admin.php:684
 msgid "Redis port"
 msgstr "Redis 端口"
 
-#: includes/class-admin.php:668
+#: includes/class-admin.php:693
 msgid "Redis database"
 msgstr "Redis 数据库"
 
-#: includes/class-admin.php:669
+#: includes/class-admin.php:694
 msgid "Give each site on a shared Redis its own number, or they will clear each other’s cache."
 msgstr "请为共享 Redis 上的每个站点分配独立的编号，否则它们会互相清除对方的缓存。"
 
-#: includes/class-admin.php:678
+#: includes/class-admin.php:703
 msgid "Redis username"
 msgstr "Redis 用户名"
 
-#: includes/class-admin.php:679
+#: includes/class-admin.php:704
 msgid "Only for a Redis server with ACL users (Redis 6 or later). Leave blank to sign in with the password alone."
 msgstr "仅适用于具有 ACL 用户的 Redis 服务器（Redis 6 或更高版本）。留空以仅使用密码登录。"
 
-#: includes/class-admin.php:687
+#: includes/class-admin.php:712
 msgid "Redis password"
 msgstr "Redis 密码"
 
-#: includes/class-admin.php:688
+#: includes/class-admin.php:713
 msgid "Leave blank if your Redis does not need one."
 msgstr "如果您的 Redis 不需要，请留空。"
 
-#: includes/class-admin.php:695
+#: includes/class-admin.php:720
 msgid "Serializer"
 msgstr "序列化器"
 
-#: includes/class-admin.php:696
+#: includes/class-admin.php:721
 msgid "igbinary stores the same data in less memory and reads it faster, when the PHP igbinary extension is installed. Changing it is safe at any time: each stored value is read in the format it was written in."
 msgstr "安装 PHP igbinary 扩展后，igbinary 可以占用更少的内存来存储相同的数据，且读取速度更快。您可以随时安全地更改它：每个存储的值都会按照其写入时的格式进行读取。"
 
-#: includes/class-admin.php:698
+#: includes/class-admin.php:723
 msgid "igbinary when available, otherwise PHP"
 msgstr "如果可用则使用 igbinary，否则使用 PHP"
 
-#: includes/class-admin.php:700
+#: includes/class-admin.php:725
 #: includes/class-status.php:183
 msgid "PHP (standard)"
 msgstr "PHP (标准)"
 
-#: includes/class-admin.php:708
+#: includes/class-admin.php:733
 msgid "Key prefix"
 msgstr "密钥前缀"
 
-#: includes/class-admin.php:709
+#: includes/class-admin.php:734
 msgid "An alternative to a separate database number when you cannot have one."
 msgstr "当您无法拥有独立的数据库编号时的替代方案。"
 
-#: includes/class-admin.php:726
+#: includes/class-admin.php:751
 msgid "Smart auto-purge"
 msgstr "智能自动清理"
 
-#: includes/class-admin.php:727
+#: includes/class-admin.php:752
 msgid "Clear affected pages automatically when content changes"
 msgstr "内容发生更改时自动清除受影响的页面"
 
-#: includes/class-admin.php:733
+#: includes/class-admin.php:758
 msgid "After updates"
 msgstr "更新后"
 
-#: includes/class-admin.php:734
+#: includes/class-admin.php:759
 msgid "Refresh every page, a batch a minute, after a core, plugin or theme update"
 msgstr "在核心、插件或主题更新后，以每分钟一批的速度刷新每个页面"
 
-#: includes/class-admin.php:735
+#: includes/class-admin.php:760
 msgid "Updates, plugin activations, theme and menu changes never empty the cache at once any more: emptying it sends every visitor to WordPress in the same minute. The paced refresh rebuilds the site gradually instead."
 msgstr "更新、插件激活、主题和菜单更改不再会立即清空缓存：清空缓存会在同一分钟内将所有访客引向 WordPress。相反，节奏化刷新会逐步重建网站。"
 
-#: includes/class-admin.php:741
+#: includes/class-admin.php:766
 msgid "Pages refreshed per minute"
 msgstr "每分钟刷新的页面数"
 
-#: includes/class-admin.php:742
+#: includes/class-admin.php:767
 msgid "The refresh always reaches the end of the site; this only sets its pace."
 msgstr "刷新始终会到达站点的末尾；这仅用于设置其速度。"
 
-#: includes/class-admin.php:750
+#: includes/class-admin.php:775
 msgid "Pause the refresh above this server load"
 msgstr "高于此服务器负载时暂停刷新"
 
-#: includes/class-admin.php:751
+#: includes/class-admin.php:776
 msgid "The one-minute load average. 0 means 1.5 × the number of CPU cores."
 msgstr "一分钟平均负载。0 表示 CPU 核心数的 1.5 倍。"
 
-#: includes/class-admin.php:759
+#: includes/class-admin.php:784
 msgid "After a comment"
 msgstr "在评论之后"
 
-#: includes/class-admin.php:760
+#: includes/class-admin.php:785
 msgid "Clear a post’s page when a comment on it is approved"
 msgstr "当文章的评论获批时清除该文章页面"
 
-#: includes/class-admin.php:761
+#: includes/class-admin.php:786
 msgid "Turn this off on a very busy comment section, where it can clear the same page hundreds of times an hour."
 msgstr "在评论非常活跃的版块中请关闭此项，否则它可能会在一小时内清除同一页面数百次。"
 
-#: includes/class-admin.php:776
+#: includes/class-admin.php:801
 msgid "Never cache these"
 msgstr "绝不缓存这些"
 
-#: includes/class-admin.php:777
+#: includes/class-admin.php:802
 msgid "Sensible WordPress and WooCommerce defaults are always applied — cart, checkout, my-account and any signed-in session are never cached, whatever is below."
 msgstr "合理的 WordPress 和 WooCommerce 默认设置始终适用——无论下方设置如何，cart、checkout、my-account 以及任何已登录的会话都绝不会被缓存。"
 
-#: includes/class-admin.php:783
+#: includes/class-admin.php:808
 #: includes/class-status.php:222
 msgid "Addresses"
 msgstr "地址"
 
-#: includes/class-admin.php:784
+#: includes/class-admin.php:809
 msgid "One path per line, for example <code>/basket</code>. A trailing <code>*</code> matches everything under it."
 msgstr "每行一个路径，例如 <code>/basket</code>。末尾的 <code>*</code> 匹配其下的所有内容。"
 
-#: includes/class-admin.php:792
+#: includes/class-admin.php:817
 msgid "Query parameters"
 msgstr "查询参数"
 
-#: includes/class-admin.php:793
+#: includes/class-admin.php:818
 msgid "A page carrying one of these is never cached — for example a one-time preview token."
 msgstr "包含其中之一的页面绝不会被缓存 — 例如一次性预览令牌。"
 
 #. zinn-i18n: human translation — the machine translator refused this string
-#: includes/class-admin.php:801
+#: includes/class-admin.php:826
 msgid "Cookies"
 msgstr "Cookie"
 
-#: includes/class-admin.php:802
+#: includes/class-admin.php:827
 msgid "A visitor carrying one of these is always served a fresh page."
 msgstr "携带其中之一的访客始终会获取到一个新生成的页面。"
 
-#: includes/class-admin.php:831
+#: includes/class-admin.php:856
 msgid "Every cached page has been discarded. They will be rebuilt as visitors arrive."
 msgstr "所有缓存页面已被舍弃。访客访问时将重新生成。"
 
-#: includes/class-admin.php:857
+#: includes/class-admin.php:882
 msgid "The object cache is installed, but it is not storing anything."
 msgstr "对象缓存已安装，但未存储任何内容。"
 
-#: includes/class-admin.php:872
+#: includes/class-admin.php:897
 msgid "The page cache is on, but pages are not being stored yet."
 msgstr "页面缓存已开启，但页面尚未被存储。"
 
-#: includes/class-admin.php:873
+#: includes/class-admin.php:898
 msgid "WordPress has not loaded the page-cache drop-in yet. It starts on the next page load; if it does not, check that WP_CACHE is true in wp-config.php."
 msgstr "WordPress 尚未加载页面缓存 drop-in。它将在下次页面加载时启动；如果没有启动，请检查 wp-config.php 中的 WP_CACHE 是否为 true。"
 
-#: includes/class-admin.php:882
+#: includes/class-admin.php:907
 msgid "The object cache is on, but this server has no Redis support."
 msgstr "对象缓存已启用，但此服务器不支持 Redis。"
 
-#: includes/class-admin.php:883
+#: includes/class-admin.php:908
 msgid "The phpredis extension is not installed, so the drop-in cannot be used and WordPress is falling back to its own in-memory cache. Ask your host to enable phpredis."
 msgstr "未安装 phpredis 扩展，因此无法使用 drop-in，WordPress 正回退至其自身的内存缓存。请要求您的主机服务商启用 phpredis。"
 
-#: includes/class-admin.php:891
+#: includes/class-admin.php:916
 msgid "Nothing is being cached."
 msgstr "未缓存任何内容。"
 
-#: includes/class-admin.php:892
+#: includes/class-admin.php:917
 msgid "Both caches are switched off, so this plugin is not making the site any faster."
 msgstr "两个缓存均已关闭，因此此插件并未提高网站速度。"
 
-#: includes/class-admin.php:899
+#: includes/class-admin.php:924
 msgid "Caching is active on this site."
 msgstr "此站点已启用缓存。"
 
-#: includes/class-admin.php:934
+#: includes/class-admin.php:959
 msgid "Redis refused the username or password. Check the Redis credentials in wp-config.php or on this screen."
 msgstr "Redis 拒绝了用户名或密码。请在 wp-config.php 中或在此屏幕上检查 Redis 凭据。"
 
-#: includes/class-admin.php:936
+#: includes/class-admin.php:961
 msgid "Redis accepted the login but does not allow this site to store its keys. The Redis user needs permission for this site's key prefix."
 msgstr "Redis 已接受登录，但不允许此站点存储其键。Redis 用户需要此站点键前缀的权限。"
 
-#: includes/class-admin.php:938
+#: includes/class-admin.php:963
 msgid "Redis refused the database number. Check the Redis database setting."
 msgstr "Redis 拒绝了数据库编号。请检查 Redis 数据库设置。"
 
-#: includes/class-admin.php:940
+#: includes/class-admin.php:965
 msgid "Redis is out of memory and is refusing new data."
 msgstr "Redis 内存不足，正在拒绝新数据。"
 
-#: includes/class-admin.php:942
+#: includes/class-admin.php:967
 msgid "The phpredis extension is not installed, so WordPress is using its own in-memory cache. Ask your host to enable phpredis."
 msgstr "未安装 phpredis 扩展，因此 WordPress 正在使用其自身的内存缓存。请要求您的主机服务提供商启用 phpredis。"
 
-#: includes/class-admin.php:944
+#: includes/class-admin.php:969
 msgid "WP_REDIS_DISABLED is set in wp-config.php, so the object cache is switched off."
 msgstr "wp-config.php 中设置了 WP_REDIS_DISABLED，因此对象缓存已关闭。"
 
-#: includes/class-admin.php:946
+#: includes/class-admin.php:971
 msgid "The Redis server could not be reached. Check the Redis host and port, and that Redis is running."
 msgstr "无法连接到 Redis 服务器。请检查 Redis 主机和端口，并确保 Redis 正在运行。"
 
-#: includes/class-admin.php:948
+#: includes/class-admin.php:973
 msgid "Redis did not return the value that was just written to it. Check the Redis server's logs."
 msgstr "Redis 未返回刚刚写入其中的值。请检查 Redis 服务器的日志。"
 
-#: includes/class-admin.php:963
+#: includes/class-admin.php:988
 #: includes/class-status.php:137
 msgid "Pages are served by"
 msgstr "页面托管服务提供方："
 
-#: includes/class-admin.php:965
+#: includes/class-admin.php:990
 msgid "LiteSpeed — pages are cached by the web server"
 msgstr "LiteSpeed — 页面由 Web 服务器缓存"
 
-#: includes/class-admin.php:969
+#: includes/class-admin.php:994
 msgid "Pages stored on disk"
 msgstr "磁盘上存储的页面"
 
-#: includes/class-admin.php:973
+#: includes/class-admin.php:998
 msgid "Redis support"
 msgstr "Redis 支持"
 
-#: includes/class-admin.php:975
+#: includes/class-admin.php:1000
 msgid "phpredis is installed"
 msgstr "phpredis 已安装"
 
-#: includes/class-admin.php:976
+#: includes/class-admin.php:1001
 msgid "phpredis is not installed"
 msgstr "phpredis 未安装"
 
-#: includes/class-admin.php:979
+#: includes/class-admin.php:1004
 msgid "Page lifetime"
 msgstr "页面生命周期"
 
-#: includes/class-admin.php:1055
+#: includes/class-admin.php:1080
 msgid "You are not allowed to purge the cache."
 msgstr "您没有清除缓存的权限。"
 
-#: includes/class-admin.php:1061
+#: includes/class-admin.php:1086
 msgid "Cache purge requested."
 msgstr "已请求清除缓存。"
 
-#: includes/class-admin.php:1089
+#: includes/class-admin.php:1114
 msgid "Zinn® Cache: another object-cache drop-in is installed, so the Redis object cache is not managed by this plugin."
 msgstr "Zinn® Cache：已安装另一个 object-cache drop-in，因此此插件不管理 Redis 对象缓存。"
 
-#: includes/class-admin.php:1103
+#: includes/class-admin.php:1128
 msgid "detected"
 msgstr "已检测到"
 
-#: includes/class-admin.php:1104
+#: includes/class-admin.php:1129
 msgid "not detected"
 msgstr "未检测到"
 
-#: includes/class-admin.php:1108
+#: includes/class-admin.php:1133
 msgid "phpredis extension missing"
 msgstr "缺少 phpredis 扩展"
 
-#: includes/class-admin.php:1110
+#: includes/class-admin.php:1135
 msgid "installed, not storing anything"
 msgstr "已安装，未存储任何内容"
 
-#: includes/class-admin.php:1112
+#: includes/class-admin.php:1137
 msgid "active, managed by your host"
 msgstr "已启用，由您的托管主机管理"
 
-#: includes/class-admin.php:1114
+#: includes/class-admin.php:1139
 msgid "active"
 msgstr "有效"
 
-#: includes/class-admin.php:1116
+#: includes/class-admin.php:1141
 msgid "inactive"
 msgstr "未激活"
 
-#: includes/class-admin.php:1121
+#: includes/class-admin.php:1146
 msgid "LiteSpeed cache:"
 msgstr "LiteSpeed 缓存："
 
-#: includes/class-admin.php:1123
+#: includes/class-admin.php:1148
 msgid "Redis object cache:"
 msgstr "Redis 对象缓存："
 
@@ -2668,7 +2696,7 @@ msgstr "正在停用白标模式"
 
 #: includes/freemius-strings.php:868
 #: includes/freemius-strings.php:3739
-#: includes/mcp-kit/class-server.php:354
+#: includes/mcp-kit/class-oauth.php:1206
 msgid "Disconnect"
 msgstr "断开连接"
 
@@ -5595,54 +5623,70 @@ msgstr "%s前"
 msgid "The action could not be completed. Try again, and if it keeps failing, contact the site administrator."
 msgstr "该操作无法完成。请重试，如果仍然失败，请与站点管理员联系。"
 
-#: includes/mcp-kit/class-oauth.php:726
-#: includes/mcp-kit/class-oauth.php:737
+#: includes/mcp-kit/class-oauth.php:727
+#: includes/mcp-kit/class-oauth.php:738
 msgid "Connect an AI app"
 msgstr "连接 AI 应用"
 
-#: includes/mcp-kit/class-oauth.php:739
-#: includes/mcp-kit/class-oauth.php:745
-#: includes/mcp-kit/class-oauth.php:786
+#: includes/mcp-kit/class-oauth.php:740
+#: includes/mcp-kit/class-oauth.php:746
+#: includes/mcp-kit/class-oauth.php:787
 msgid "This connection request has expired. Go back to the app and start connecting again."
 msgstr "此连接请求已过期。请返回该应用程序并重新开始连接。"
 
 #. translators: 1: the AI app's name, 2: the plugin's MCP server name, 3: the WordPress user's display name.
-#: includes/mcp-kit/class-oauth.php:753
+#: includes/mcp-kit/class-oauth.php:754
 #, php-format
 msgid "%1$s is asking to use %2$s on this site as %3$s. It can do only what your WordPress account is allowed to do, and you can disconnect it at any time from the AI agents (MCP) settings."
 msgstr "%1$s 正请求在此站点上作为 %3$s 使用 %2$s。它只能执行您的 WordPress 账户有权执行的操作，并且您可以随时在 AI 代理 (MCP) 设置中将其断开连接。"
 
 #. translators: 1: the AI app's name, 2: a domain name.
-#: includes/mcp-kit/class-oauth.php:756
+#: includes/mcp-kit/class-oauth.php:757
 #, php-format
 msgid "%1$s identified itself from %2$s."
 msgstr "%1$s 从 %2$s 识别了自身。"
 
 #. translators: 1: the AI app's name, 2: a domain name.
-#: includes/mcp-kit/class-oauth.php:759
+#: includes/mcp-kit/class-oauth.php:760
 #, php-format
 msgid "%1$s registered itself automatically. Only continue if you started this from %2$s."
 msgstr "%1$s 已自动注册。仅在您是从 %2$s 发起此操作时才继续。"
 
-#: includes/mcp-kit/class-oauth.php:763
+#: includes/mcp-kit/class-oauth.php:764
 msgid "Your account cannot use these tools on this site. Ask an administrator."
 msgstr "您的账户不能在此站点上使用这些工具。请联系管理员。"
 
 #. translators: %s: a domain name.
-#: includes/mcp-kit/class-oauth.php:766
+#: includes/mcp-kit/class-oauth.php:767
 #, php-format
 msgid "After you answer you will go back to %s."
 msgstr "回答后，您将返回%s。"
 
 #. translators: %s: the AI app's name.
-#: includes/mcp-kit/class-oauth.php:771
+#: includes/mcp-kit/class-oauth.php:772
 #, php-format
 msgid "Allow %s"
 msgstr "允许 %s"
 
-#: includes/mcp-kit/class-oauth.php:772
+#: includes/mcp-kit/class-oauth.php:773
 msgid "Do not allow"
 msgstr "不允许"
+
+#: includes/mcp-kit/class-oauth.php:1194
+msgid "Claude and ChatGPT: sign in instead"
+msgstr "Claude 和 ChatGPT：请改为登录"
+
+#: includes/mcp-kit/class-oauth.php:1195
+msgid "Add the connection address as a custom connector in Claude, or as a custom MCP server in ChatGPT. They open this site so you can approve them; no password to copy."
+msgstr "将连接地址作为自定义连接器添加到 Claude，或作为自定义 MCP 服务器添加到 ChatGPT。它们会打开此站点以供您批准；无需复制密码。"
+
+#: includes/mcp-kit/class-oauth.php:1197
+msgid "AI apps connected to your account:"
+msgstr "已连接到您账户的 AI 应用程序："
+
+#: includes/mcp-kit/class-oauth.php:1212
+msgid "Other AI apps: an application password"
+msgstr "其他 AI 应用程序：应用程序密码"
 
 #: includes/mcp-kit/class-rest-bridge.php:351
 msgid "A required value is missing or has the wrong form. Check the ability's input schema."
@@ -5652,61 +5696,45 @@ msgstr "缺少必填值或其格式有误。请检查该能力的输入架构（
 msgid "The site refused the request."
 msgstr "该站点拒绝了请求。"
 
-#: includes/mcp-kit/class-server.php:124
+#: includes/mcp-kit/class-server.php:131
 msgid "Unknown tool."
 msgstr "未知工具。"
 
-#: includes/mcp-kit/class-server.php:323
+#: includes/mcp-kit/class-server.php:335
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "允许 Claude、Cursor 或 VS Code 等 AI 助手通过 MCP（模型上下文协议，Model Context Protocol）为您在此站点上工作。它们将作为 WordPress 用户登录（Claude 和 ChatGPT 通过在此处批准登录，其他助手则使用应用程序密码登录），并且只能执行该用户获准执行的操作。"
 
-#: includes/mcp-kit/class-server.php:325
+#: includes/mcp-kit/class-server.php:337
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "AI 智能体需要 WordPress 6.9 或更高版本。请更新 WordPress 以使用它们。"
 
-#: includes/mcp-kit/class-server.php:338
+#: includes/mcp-kit/class-server.php:350
 msgid "Connection address (MCP endpoint)"
 msgstr "连接地址 (MCP 端点)"
 
-#: includes/mcp-kit/class-server.php:342
-msgid "Claude and ChatGPT: sign in instead"
-msgstr "Claude 和 ChatGPT：请改为登录"
-
-#: includes/mcp-kit/class-server.php:343
-msgid "Add the connection address as a custom connector in Claude, or as a custom MCP server in ChatGPT. They open this site so you can approve them; no password to copy."
-msgstr "将连接地址作为自定义连接器添加到 Claude，或作为自定义 MCP 服务器添加到 ChatGPT。它们会打开此站点以供您批准；无需复制密码。"
-
-#: includes/mcp-kit/class-server.php:345
-msgid "AI apps connected to your account:"
-msgstr "已连接到您账户的 AI 应用程序："
-
-#: includes/mcp-kit/class-server.php:360
-msgid "Other AI apps: an application password"
-msgstr "其他 AI 应用程序：应用程序密码"
-
-#: includes/mcp-kit/class-server.php:362
+#: includes/mcp-kit/class-server.php:356
 msgid "Create an application password for your user"
 msgstr "为您的用户创建应用程序密码"
 
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:357
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "请将此内容以及您的用户名和该密码添加到您的 AI 应用的 MCP 设置中："
 
-#: includes/mcp-kit/class-server.php:365
+#: includes/mcp-kit/class-server.php:359
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code：请将相同的条目放在 .vscode/mcp.json 中的 \"servers\" 下，而不是 \"mcpServers\" 下。"
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:369
+#: includes/mcp-kit/class-server.php:363
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "AI 代理在此处可以使用的工具 (%d)："
 
-#: includes/mcp-kit/class-server.php:380
+#: includes/mcp-kit/class-server.php:374
 msgid "User guide: AI agents and MCP"
 msgstr "用户指南：AI 智能体与 MCP"
 
-#: includes/mcp-kit/class-server.php:383
+#: includes/mcp-kit/class-server.php:377
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "开发者文档：能力、REST 和 MCP"
 

@@ -236,12 +236,12 @@ msgid "Status"
 msgstr "Stare"
 
 #: includes/class-admin.php:175
-#: includes/class-admin.php:559
+#: includes/class-admin.php:584
 msgid "Page cache"
 msgstr "Memorie cache a paginii"
 
 #: includes/class-admin.php:179
-#: includes/class-admin.php:644
+#: includes/class-admin.php:669
 msgid "Object cache"
 msgstr "Memorie cache pentru obiecte"
 
@@ -262,8 +262,8 @@ msgid "Lighter pages"
 msgstr "Pagini mai ușoare"
 
 #: includes/class-admin.php:199
-#: includes/class-admin.php:532
-#: includes/mcp-kit/class-server.php:322
+#: includes/class-admin.php:557
+#: includes/mcp-kit/class-server.php:334
 msgid "AI agents (MCP)"
 msgstr "Agenți AI (MCP)"
 
@@ -525,392 +525,420 @@ msgid "One https:// address per line: servers your pages load from (a CDN, a pay
 msgstr "O adresă https:// pe linie: servere de pe care se încarcă paginile tale (un CDN, un script de plată sau de analiză)."
 
 #: includes/class-admin.php:506
+msgid "Lazy-load images"
+msgstr "Încarcă imaginile leneș"
+
+#: includes/class-admin.php:507
+msgid "Images further down the page load only when the visitor scrolls to them"
+msgstr "Imaginile din partea de jos a paginii se încarcă numai atunci când vizitatorul derulează până la ele"
+
+#: includes/class-admin.php:508
+msgid "The first images on the page still load at once, and the first of them is fetched first, so the top of the page does not get slower."
+msgstr "Primele imagini de pe pagină se încarcă în continuare deodată, iar prima dintre ele este preluată prima, astfel încât partea de sus a paginii să nu devină mai lentă."
+
+#: includes/class-admin.php:514
+msgid "Lazy-load videos and embeds"
+msgstr "Încarcă lent videoclipurile și conținutul încorporat"
+
+#: includes/class-admin.php:515
+msgid "YouTube, Vimeo, maps and other embeds load only when the visitor scrolls to them, and videos do not download before they are played"
+msgstr "YouTube, Vimeo, hărțile și alte elemente încorporate se încarcă numai atunci când vizitatorul derulează până la ele, iar videoclipurile nu se descarcă înainte de a fi redate"
+
+#: includes/class-admin.php:521
+msgid "Images to load at once"
+msgstr "Imagini de încărcat deodată"
+
+#: includes/class-admin.php:522
+msgid "How many images at the top of each page always load straight away (a logo and a main picture are usually 2)."
+msgstr "Câte imagini din partea de sus a fiecărei pagini se încarcă întotdeauna imediat (o siglă și o imagine principală sunt de obicei 2)."
+
+#: includes/class-admin.php:531
 msgid "CDN address"
 msgstr "Adresă CDN"
 
-#: includes/class-admin.php:507
+#: includes/class-admin.php:532
 msgid "For a pull CDN such as BunnyCDN or KeyCDN, for example https://cdn.example.com. Images, CSS, JavaScript and fonts under /wp-content/ and /wp-includes/ are served from it. Pages are not. Leave blank when Cloudflare proxies your whole site: it is already the CDN."
 msgstr "Pentru un CDN de tip pull precum BunnyCDN sau KeyCDN, de exemplu https://cdn.example.com. Imaginile, fișierele CSS, JavaScript și fonturile din /wp-content/ și /wp-includes/ sunt livrate de aici. Paginile nu sunt. Lasă necompletat când Cloudflare acționează ca proxy pentru întregul tău site: este deja CDN-ul."
 
-#: includes/class-admin.php:514
+#: includes/class-admin.php:539
 msgid "Keep on this site"
 msgstr "Păstrează pe acest site"
 
-#: includes/class-admin.php:515
+#: includes/class-admin.php:540
 msgid "Addresses containing any of these (one per line) are not moved to the CDN."
 msgstr "Adresele care conțin oricare dintre acestea (una pe linie) nu sunt mutate în CDN."
 
-#: includes/class-admin.php:533
-#: includes/mcp-kit/class-server.php:331
+#: includes/class-admin.php:558
+#: includes/mcp-kit/class-server.php:343
 msgid "Allow AI agents (MCP)"
 msgstr "Permite agenți AI (MCP)"
 
-#: includes/class-admin.php:534
-#: includes/mcp-kit/class-server.php:333
+#: includes/class-admin.php:559
+#: includes/mcp-kit/class-server.php:345
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "Dezactivat: uneltele de mai jos și rutele lor REST nu sunt înregistrate deloc."
 
-#: includes/class-admin.php:553
+#: includes/class-admin.php:578
 msgid "Full-page cache"
 msgstr "Cache pentru întreaga pagină"
 
-#: includes/class-admin.php:554
+#: includes/class-admin.php:579
 msgid "On a LiteSpeed server, pages are served by the web server before WordPress runs. On any other server, this plugin stores each page as a file and serves it before WordPress loads. This is where nearly all the speed comes from."
 msgstr "Pe un server LiteSpeed, paginile sunt servite de serverul web înainte ca WordPress să ruleze. Pe orice alt server, acest modul stochează fiecare pagină ca fișier și o servește înainte ca WordPress să se încarce. De aici provine aproape toată viteza."
 
-#: includes/class-admin.php:560
+#: includes/class-admin.php:585
 msgid "Cache pages for visitors who are not signed in"
 msgstr "Păstrează în memoria cache paginile pentru vizitatorii care nu sunt autentificați"
 
-#: includes/class-admin.php:566
+#: includes/class-admin.php:591
 msgid "How long a page stays cached"
 msgstr "Cât timp o pagină rămâne în memoria cache"
 
-#: includes/class-admin.php:567
+#: includes/class-admin.php:592
 msgid "Seconds. A week suits most sites; a news site publishing hourly wants far less."
 msgstr "Secunde. O săptămână este potrivită pentru majoritatea siturilor; un sit de știri care publică la fiecare oră are nevoie de mult mai puțin."
 
-#: includes/class-admin.php:576
+#: includes/class-admin.php:601
 msgid "How long a visitor’s browser keeps images and scripts"
 msgstr "Cât timp păstrează navigatorul unui vizitator imaginile și scripturile"
 
-#: includes/class-admin.php:577
+#: includes/class-admin.php:602
 msgid "Seconds. Applies to images, CSS and JavaScript only — never to pages. Set to 0 to leave this to your host."
 msgstr "Secunde. Se aplică numai pentru imagini, CSS și JavaScript — niciodată pentru pagini. Setează la 0 pentru a lăsa acest lucru în seama găzduirii tale."
 
-#: includes/class-admin.php:585
+#: includes/class-admin.php:610
 msgid "Signed-in visitors"
 msgstr "Vizitatori conectați"
 
-#: includes/class-admin.php:586
+#: includes/class-admin.php:611
 msgid "Never serve a cached page to a signed-in visitor"
 msgstr "Nu servi niciodată o pagină din memoria cache unui vizitator autentificat"
 
-#: includes/class-admin.php:587
+#: includes/class-admin.php:612
 msgid "On is the safe answer and the default. Turn it off only if you know every cached page is identical for every signed-in user — a membership site is the usual reason not to."
 msgstr "Activat este opțiunea sigură și valoarea implicită. Dezactivează-l doar dacă știi că fiecare pagină din memoria cache este identică pentru fiecare utilizator conectat — un site bazat pe abonament este motivul obișnuit pentru a nu face acest lucru."
 
-#: includes/class-admin.php:593
+#: includes/class-admin.php:618
 msgid "Different lifetimes for different content"
 msgstr "Durate de viață diferite pentru conținuturi diferite"
 
-#: includes/class-admin.php:594
+#: includes/class-admin.php:619
 msgid "For example: a shop’s product pages for an hour, while everything else stays a week."
 msgstr "De exemplu: paginile de produse ale unui magazin timp de o oră, în timp ce restul rămâne o săptămână."
 
-#: includes/class-admin.php:595
+#: includes/class-admin.php:620
 msgid "Add a rule"
 msgstr "Adaugă o regulă"
 
-#: includes/class-admin.php:602
+#: includes/class-admin.php:627
 msgid "Content type"
 msgstr "Tip de conținut"
 
-#: includes/class-admin.php:608
+#: includes/class-admin.php:633
 msgid "Seconds"
 msgstr "Secunde"
 
-#: includes/class-admin.php:629
-#: includes/class-admin.php:638
+#: includes/class-admin.php:654
+#: includes/class-admin.php:663
 msgid "Object cache (Redis)"
 msgstr "Cache de obiecte (Redis)"
 
-#: includes/class-admin.php:630
+#: includes/class-admin.php:655
 msgid "Your host runs a private Redis object cache for this site and keeps it configured. There is nothing to set up here; the status at the top of this screen shows whether it is working."
 msgstr "Gazda ta rulează o memorie cache de obiecte Redis privată pentru acest site și o menține configurată. Nu este nimic de configurat aici; starea din partea de sus a acestui ecran indică dacă funcționează."
 
-#: includes/class-admin.php:639
+#: includes/class-admin.php:664
 msgid "Caches the results of database queries. It helps most on a busy shop or a site with a lot of signed-in traffic, where the page cache cannot."
 msgstr "Memorează în cache rezultatele interogărilor bazei de date. Ajută cel mai mult la un magazin aglomerat sau la un site cu mult trafic de la utilizatori conectați, unde memoria cache a paginii nu poate ajuta."
 
-#: includes/class-admin.php:645
+#: includes/class-admin.php:670
 msgid "Install the Redis object-cache drop-in"
 msgstr "Instalează drop-in-ul pentru memoria cache de obiecte Redis"
 
-#: includes/class-admin.php:646
+#: includes/class-admin.php:671
 msgid "Needs the phpredis extension. If it is missing, the box above this screen says so."
 msgstr "Necesită extensia phpredis. Dacă lipsește, caseta de deasupra acestui ecran indică acest lucru."
 
-#: includes/class-admin.php:652
+#: includes/class-admin.php:677
 msgid "Redis host"
 msgstr "Gazdă Redis"
 
-#: includes/class-admin.php:659
+#: includes/class-admin.php:684
 msgid "Redis port"
 msgstr "Port Redis"
 
-#: includes/class-admin.php:668
+#: includes/class-admin.php:693
 msgid "Redis database"
 msgstr "Bază de date Redis"
 
-#: includes/class-admin.php:669
+#: includes/class-admin.php:694
 msgid "Give each site on a shared Redis its own number, or they will clear each other’s cache."
 msgstr "Alocă fiecărui site dintr-un Redis partajat propriul număr, altfel își vor goli reciproc memoria cache."
 
-#: includes/class-admin.php:678
+#: includes/class-admin.php:703
 msgid "Redis username"
 msgstr "Nume de utilizator Redis"
 
-#: includes/class-admin.php:679
+#: includes/class-admin.php:704
 msgid "Only for a Redis server with ACL users (Redis 6 or later). Leave blank to sign in with the password alone."
 msgstr "Doar pentru un server Redis cu utilizatori ACL (Redis 6 sau mai recent). Lasă necompletat pentru a te conecta doar cu parola."
 
-#: includes/class-admin.php:687
+#: includes/class-admin.php:712
 msgid "Redis password"
 msgstr "Parolă Redis"
 
-#: includes/class-admin.php:688
+#: includes/class-admin.php:713
 msgid "Leave blank if your Redis does not need one."
 msgstr "Lasă necompletat dacă instanța ta de Redis nu are nevoie de una."
 
-#: includes/class-admin.php:695
+#: includes/class-admin.php:720
 msgid "Serializer"
 msgstr "Serializator"
 
-#: includes/class-admin.php:696
+#: includes/class-admin.php:721
 msgid "igbinary stores the same data in less memory and reads it faster, when the PHP igbinary extension is installed. Changing it is safe at any time: each stored value is read in the format it was written in."
 msgstr "igbinary stochează aceleași date în mai puțină memorie și le citește mai rapid atunci când extensia PHP igbinary este instalată. Schimbarea acesteia este sigură în orice moment: fiecare valoare stocată este citită în formatul în care a fost scrisă."
 
-#: includes/class-admin.php:698
+#: includes/class-admin.php:723
 msgid "igbinary when available, otherwise PHP"
 msgstr "igbinary când este disponibil, altfel PHP"
 
-#: includes/class-admin.php:700
+#: includes/class-admin.php:725
 #: includes/class-status.php:183
 msgid "PHP (standard)"
 msgstr "PHP (standard)"
 
-#: includes/class-admin.php:708
+#: includes/class-admin.php:733
 msgid "Key prefix"
 msgstr "Prefix cheie"
 
-#: includes/class-admin.php:709
+#: includes/class-admin.php:734
 msgid "An alternative to a separate database number when you cannot have one."
 msgstr "O alternativă la un număr de bază de date separat atunci când nu poți avea unul."
 
-#: includes/class-admin.php:726
+#: includes/class-admin.php:751
 msgid "Smart auto-purge"
 msgstr "Curățare automată inteligentă"
 
-#: includes/class-admin.php:727
+#: includes/class-admin.php:752
 msgid "Clear affected pages automatically when content changes"
 msgstr "Golește automat paginile afectate când se modifică conținutul"
 
-#: includes/class-admin.php:733
+#: includes/class-admin.php:758
 msgid "After updates"
 msgstr "După actualizări"
 
-#: includes/class-admin.php:734
+#: includes/class-admin.php:759
 msgid "Refresh every page, a batch a minute, after a core, plugin or theme update"
 msgstr "Reîmprospătează fiecare pagină, câte un lot pe minut, după o actualizare a nucleului, a unui modul sau a unei teme"
 
-#: includes/class-admin.php:735
+#: includes/class-admin.php:760
 msgid "Updates, plugin activations, theme and menu changes never empty the cache at once any more: emptying it sends every visitor to WordPress in the same minute. The paced refresh rebuilds the site gradually instead."
 msgstr "Actualizările, activările de module și modificările de teme sau meniuri nu mai golesc memoria cache dintr-odată: golirea acesteia trimite fiecare vizitator către WordPress în același minut. În schimb, reîmprospătarea ritmată reconstruiește site-ul treptat."
 
-#: includes/class-admin.php:741
+#: includes/class-admin.php:766
 msgid "Pages refreshed per minute"
 msgstr "Pagini reîmprospătate pe minut"
 
-#: includes/class-admin.php:742
+#: includes/class-admin.php:767
 msgid "The refresh always reaches the end of the site; this only sets its pace."
 msgstr "Reîmprospătarea ajunge întotdeauna la sfârșitul site-ului; aceasta îi setează doar ritmul."
 
-#: includes/class-admin.php:750
+#: includes/class-admin.php:775
 msgid "Pause the refresh above this server load"
 msgstr "Întrerupe reîmprospătarea peste această încărcare a serverului"
 
-#: includes/class-admin.php:751
+#: includes/class-admin.php:776
 msgid "The one-minute load average. 0 means 1.5 × the number of CPU cores."
 msgstr "Încărcarea medie pe un minut. 0 înseamnă de 1,5 × numărul de nuclee CPU."
 
-#: includes/class-admin.php:759
+#: includes/class-admin.php:784
 msgid "After a comment"
 msgstr "După un comentariu"
 
-#: includes/class-admin.php:760
+#: includes/class-admin.php:785
 msgid "Clear a post’s page when a comment on it is approved"
 msgstr "Golește pagina unei articole când un comentariu la acesta este aprobat"
 
-#: includes/class-admin.php:761
+#: includes/class-admin.php:786
 msgid "Turn this off on a very busy comment section, where it can clear the same page hundreds of times an hour."
 msgstr "Dezactivează această opțiune pentru o secțiune de comentarii foarte activă, unde poate goli aceeași pagină de sute de ori pe oră."
 
-#: includes/class-admin.php:776
+#: includes/class-admin.php:801
 msgid "Never cache these"
 msgstr "Nu stoca niciodată în cache"
 
-#: includes/class-admin.php:777
+#: includes/class-admin.php:802
 msgid "Sensible WordPress and WooCommerce defaults are always applied — cart, checkout, my-account and any signed-in session are never cached, whatever is below."
 msgstr "Setările implicite adecvate pentru WordPress și WooCommerce sunt aplicate întotdeauna — cart, checkout, my-account și orice sesiune conectată nu sunt niciodată memorate în cache, indiferent de ce se află mai jos."
 
-#: includes/class-admin.php:783
+#: includes/class-admin.php:808
 #: includes/class-status.php:222
 msgid "Addresses"
 msgstr "Adrese"
 
-#: includes/class-admin.php:784
+#: includes/class-admin.php:809
 msgid "One path per line, for example <code>/basket</code>. A trailing <code>*</code> matches everything under it."
 msgstr "O singură cale pe linie, de exemplu <code>/basket</code>. Un <code>*</code> la sfârșit se potrivește cu tot ce se află sub el."
 
-#: includes/class-admin.php:792
+#: includes/class-admin.php:817
 msgid "Query parameters"
 msgstr "Parametri de interogare"
 
-#: includes/class-admin.php:793
+#: includes/class-admin.php:818
 msgid "A page carrying one of these is never cached — for example a one-time preview token."
 msgstr "O pagină care conține unul dintre acestea nu este stocată niciodată în memoria cache — de exemplu, un token de previzualizare de unică folosință."
 
-#: includes/class-admin.php:801
+#: includes/class-admin.php:826
 msgid "Cookies"
 msgstr "Module cookie"
 
-#: includes/class-admin.php:802
+#: includes/class-admin.php:827
 msgid "A visitor carrying one of these is always served a fresh page."
 msgstr "Unui vizitator care poartă unul dintre acestea i se servește întotdeauna o pagină nouă."
 
-#: includes/class-admin.php:831
+#: includes/class-admin.php:856
 msgid "Every cached page has been discarded. They will be rebuilt as visitors arrive."
 msgstr "Fiecare pagină din memoria cache a fost eliminată. Vor fi recreate pe măsură ce sosesc vizitatorii."
 
-#: includes/class-admin.php:857
+#: includes/class-admin.php:882
 msgid "The object cache is installed, but it is not storing anything."
 msgstr "Memoria cache a obiectelor este instalată, dar nu stochează nimic."
 
-#: includes/class-admin.php:872
+#: includes/class-admin.php:897
 msgid "The page cache is on, but pages are not being stored yet."
 msgstr "Memoria cache a paginilor este activată, dar paginile nu sunt încă stocate."
 
-#: includes/class-admin.php:873
+#: includes/class-admin.php:898
 msgid "WordPress has not loaded the page-cache drop-in yet. It starts on the next page load; if it does not, check that WP_CACHE is true in wp-config.php."
 msgstr "WordPress nu a încărcat încă drop-in-ul pentru memoria cache a paginii. Acesta va porni la următoarea încărcare a paginii; dacă nu pornește, verifică dacă WP_CACHE este setat la true în wp-config.php."
 
-#: includes/class-admin.php:882
+#: includes/class-admin.php:907
 msgid "The object cache is on, but this server has no Redis support."
 msgstr "Memoria cache pentru obiecte este activată, dar acest server nu are suport pentru Redis."
 
-#: includes/class-admin.php:883
+#: includes/class-admin.php:908
 msgid "The phpredis extension is not installed, so the drop-in cannot be used and WordPress is falling back to its own in-memory cache. Ask your host to enable phpredis."
 msgstr "Extensia phpredis nu este instalată, prin urmare drop-in nu poate fi utilizat, iar WordPress revine la propria memorie cache din memorie. Cere-i gazdei tale să activeze phpredis."
 
-#: includes/class-admin.php:891
+#: includes/class-admin.php:916
 msgid "Nothing is being cached."
 msgstr "Nimic nu este stocat în memoria cache."
 
-#: includes/class-admin.php:892
+#: includes/class-admin.php:917
 msgid "Both caches are switched off, so this plugin is not making the site any faster."
 msgstr "Ambele memorii cache sunt dezactivate, așa că acest modul nu face site-ul mai rapid."
 
-#: includes/class-admin.php:899
+#: includes/class-admin.php:924
 msgid "Caching is active on this site."
 msgstr "Salvarea în memoria cache este activă pe acest site."
 
-#: includes/class-admin.php:934
+#: includes/class-admin.php:959
 msgid "Redis refused the username or password. Check the Redis credentials in wp-config.php or on this screen."
 msgstr "Redis a refuzat numele de utilizator sau parola. Verifică datele de autentificare Redis în wp-config.php sau pe acest ecran."
 
-#: includes/class-admin.php:936
+#: includes/class-admin.php:961
 msgid "Redis accepted the login but does not allow this site to store its keys. The Redis user needs permission for this site's key prefix."
 msgstr "Redis a acceptat autentificarea, dar nu permite acestui site să își stocheze cheile. Utilizatorul Redis are nevoie de permisiune pentru prefixul de cheie al acestui site."
 
-#: includes/class-admin.php:938
+#: includes/class-admin.php:963
 msgid "Redis refused the database number. Check the Redis database setting."
 msgstr "Redis a refuzat numărul bazei de date. Verifică setarea bazei de date Redis."
 
-#: includes/class-admin.php:940
+#: includes/class-admin.php:965
 msgid "Redis is out of memory and is refusing new data."
 msgstr "Redis a rămas fără memorie și refuză date noi."
 
-#: includes/class-admin.php:942
+#: includes/class-admin.php:967
 msgid "The phpredis extension is not installed, so WordPress is using its own in-memory cache. Ask your host to enable phpredis."
 msgstr "Extensia phpredis nu este instalată, așa că WordPress folosește propriul cache din memorie. Cere-i gazdei tale să activeze phpredis."
 
-#: includes/class-admin.php:944
+#: includes/class-admin.php:969
 msgid "WP_REDIS_DISABLED is set in wp-config.php, so the object cache is switched off."
 msgstr "WP_REDIS_DISABLED este setat în wp-config.php, prin urmare memoria cache a obiectelor este dezactivată."
 
-#: includes/class-admin.php:946
+#: includes/class-admin.php:971
 msgid "The Redis server could not be reached. Check the Redis host and port, and that Redis is running."
 msgstr "Serverul Redis nu a putut fi accesat. Verifică gazda și portul Redis și asigură-te că Redis rulează."
 
-#: includes/class-admin.php:948
+#: includes/class-admin.php:973
 msgid "Redis did not return the value that was just written to it. Check the Redis server's logs."
 msgstr "Redis nu a returnat valoarea care tocmai a fost scrisă în el. Verifică jurnalele serverului Redis."
 
-#: includes/class-admin.php:963
+#: includes/class-admin.php:988
 #: includes/class-status.php:137
 msgid "Pages are served by"
 msgstr "Paginile sunt furnizate de"
 
-#: includes/class-admin.php:965
+#: includes/class-admin.php:990
 msgid "LiteSpeed — pages are cached by the web server"
 msgstr "LiteSpeed — paginile sunt stocate în memoria cache de către serverul web"
 
-#: includes/class-admin.php:969
+#: includes/class-admin.php:994
 msgid "Pages stored on disk"
 msgstr "Pagini stocate pe disc"
 
-#: includes/class-admin.php:973
+#: includes/class-admin.php:998
 msgid "Redis support"
 msgstr "Suport Redis"
 
-#: includes/class-admin.php:975
+#: includes/class-admin.php:1000
 msgid "phpredis is installed"
 msgstr "phpredis este instalat"
 
-#: includes/class-admin.php:976
+#: includes/class-admin.php:1001
 msgid "phpredis is not installed"
 msgstr "phpredis nu este instalat"
 
-#: includes/class-admin.php:979
+#: includes/class-admin.php:1004
 msgid "Page lifetime"
 msgstr "Durată de viață a paginii"
 
-#: includes/class-admin.php:1055
+#: includes/class-admin.php:1080
 msgid "You are not allowed to purge the cache."
 msgstr "Nu ai permisiunea de a curăța memoria cache."
 
-#: includes/class-admin.php:1061
+#: includes/class-admin.php:1086
 msgid "Cache purge requested."
 msgstr "Golirea memoriei cache a fost solicitată."
 
-#: includes/class-admin.php:1089
+#: includes/class-admin.php:1114
 msgid "Zinn® Cache: another object-cache drop-in is installed, so the Redis object cache is not managed by this plugin."
 msgstr "Zinn® Cache: este instalat un alt drop-in object-cache, prin urmare memoria cache a obiectelor Redis nu este gestionată de acest modul."
 
-#: includes/class-admin.php:1103
+#: includes/class-admin.php:1128
 msgid "detected"
 msgstr "Detectat"
 
-#: includes/class-admin.php:1104
+#: includes/class-admin.php:1129
 msgid "not detected"
 msgstr "Nedetectat"
 
-#: includes/class-admin.php:1108
+#: includes/class-admin.php:1133
 msgid "phpredis extension missing"
 msgstr "Lipsește extensia phpredis"
 
-#: includes/class-admin.php:1110
+#: includes/class-admin.php:1135
 msgid "installed, not storing anything"
 msgstr "instalat, nu stochează nimic"
 
-#: includes/class-admin.php:1112
+#: includes/class-admin.php:1137
 msgid "active, managed by your host"
 msgstr "activ, gestionat de gazda ta"
 
-#: includes/class-admin.php:1114
+#: includes/class-admin.php:1139
 msgid "active"
 msgstr "Activ"
 
-#: includes/class-admin.php:1116
+#: includes/class-admin.php:1141
 msgid "inactive"
 msgstr "Inactiv"
 
-#: includes/class-admin.php:1121
+#: includes/class-admin.php:1146
 msgid "LiteSpeed cache:"
 msgstr "Cache LiteSpeed:"
 
-#: includes/class-admin.php:1123
+#: includes/class-admin.php:1148
 msgid "Redis object cache:"
 msgstr "Cache de obiecte Redis:"
 
@@ -2669,7 +2697,7 @@ msgstr "Se dezactivează modul white-label"
 
 #: includes/freemius-strings.php:868
 #: includes/freemius-strings.php:3739
-#: includes/mcp-kit/class-server.php:354
+#: includes/mcp-kit/class-oauth.php:1206
 msgid "Disconnect"
 msgstr "Deconectează"
 
@@ -5596,54 +5624,70 @@ msgstr "acum %s"
 msgid "The action could not be completed. Try again, and if it keeps failing, contact the site administrator."
 msgstr "Acțiunea nu a putut fi finalizată. Încearcă din nou, iar dacă eșuează în continuare, contactează administratorul site-ului."
 
-#: includes/mcp-kit/class-oauth.php:726
-#: includes/mcp-kit/class-oauth.php:737
+#: includes/mcp-kit/class-oauth.php:727
+#: includes/mcp-kit/class-oauth.php:738
 msgid "Connect an AI app"
 msgstr "Conectează o aplicație AI"
 
-#: includes/mcp-kit/class-oauth.php:739
-#: includes/mcp-kit/class-oauth.php:745
-#: includes/mcp-kit/class-oauth.php:786
+#: includes/mcp-kit/class-oauth.php:740
+#: includes/mcp-kit/class-oauth.php:746
+#: includes/mcp-kit/class-oauth.php:787
 msgid "This connection request has expired. Go back to the app and start connecting again."
 msgstr "Această solicitare de conectare a expirat. Întoarce-te la aplicație și începe conectarea din nou."
 
 #. translators: 1: the AI app's name, 2: the plugin's MCP server name, 3: the WordPress user's display name.
-#: includes/mcp-kit/class-oauth.php:753
+#: includes/mcp-kit/class-oauth.php:754
 #, php-format
 msgid "%1$s is asking to use %2$s on this site as %3$s. It can do only what your WordPress account is allowed to do, and you can disconnect it at any time from the AI agents (MCP) settings."
 msgstr "%1$s solicită să folosească %2$s pe acest site ca %3$s. Poate face doar ceea ce are voie să facă contul tău de WordPress și îl poți deconecta oricând din setările pentru agenți AI (MCP)."
 
 #. translators: 1: the AI app's name, 2: a domain name.
-#: includes/mcp-kit/class-oauth.php:756
+#: includes/mcp-kit/class-oauth.php:757
 #, php-format
 msgid "%1$s identified itself from %2$s."
 msgstr "%1$s s-a identificat din %2$s."
 
 #. translators: 1: the AI app's name, 2: a domain name.
-#: includes/mcp-kit/class-oauth.php:759
+#: includes/mcp-kit/class-oauth.php:760
 #, php-format
 msgid "%1$s registered itself automatically. Only continue if you started this from %2$s."
 msgstr "%1$s s-a înregistrat automat. Continuă doar dacă ai inițiat această acțiune din %2$s."
 
-#: includes/mcp-kit/class-oauth.php:763
+#: includes/mcp-kit/class-oauth.php:764
 msgid "Your account cannot use these tools on this site. Ask an administrator."
 msgstr "Contul tău nu poate folosi aceste unelte pe acest site. Întreabă un administrator."
 
 #. translators: %s: a domain name.
-#: includes/mcp-kit/class-oauth.php:766
+#: includes/mcp-kit/class-oauth.php:767
 #, php-format
 msgid "After you answer you will go back to %s."
 msgstr "După ce răspunzi, te vei întoarce la %s."
 
 #. translators: %s: the AI app's name.
-#: includes/mcp-kit/class-oauth.php:771
+#: includes/mcp-kit/class-oauth.php:772
 #, php-format
 msgid "Allow %s"
 msgstr "Permite %s"
 
-#: includes/mcp-kit/class-oauth.php:772
+#: includes/mcp-kit/class-oauth.php:773
 msgid "Do not allow"
 msgstr "Nu permite"
+
+#: includes/mcp-kit/class-oauth.php:1194
+msgid "Claude and ChatGPT: sign in instead"
+msgstr "Claude și ChatGPT: conectează-te în schimb"
+
+#: includes/mcp-kit/class-oauth.php:1195
+msgid "Add the connection address as a custom connector in Claude, or as a custom MCP server in ChatGPT. They open this site so you can approve them; no password to copy."
+msgstr "Adaugă adresa de conexiune ca un conector personalizat în Claude sau ca un server MCP personalizat în ChatGPT. Acestea deschid acest site pentru a le putea aproba; nu există nicio parolă de copiat."
+
+#: includes/mcp-kit/class-oauth.php:1197
+msgid "AI apps connected to your account:"
+msgstr "Aplicații AI conectate la contul tău:"
+
+#: includes/mcp-kit/class-oauth.php:1212
+msgid "Other AI apps: an application password"
+msgstr "Alte aplicații de IA: o parolă de aplicație"
 
 #: includes/mcp-kit/class-rest-bridge.php:351
 msgid "A required value is missing or has the wrong form. Check the ability's input schema."
@@ -5653,61 +5697,45 @@ msgstr "Lipsește o valoare obligatorie sau are un format incorect. Verifică sc
 msgid "The site refused the request."
 msgstr "Site-ul a refuzat cererea."
 
-#: includes/mcp-kit/class-server.php:124
+#: includes/mcp-kit/class-server.php:131
 msgid "Unknown tool."
 msgstr "Instrument necunoscut."
 
-#: includes/mcp-kit/class-server.php:323
+#: includes/mcp-kit/class-server.php:335
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "Permite asistenților AI precum Claude, Cursor sau VS Code să lucreze pentru tine pe acest site prin MCP (Model Context Protocol). Aceștia se autentifică drept utilizator WordPress (Claude și ChatGPT prin aprobarea lor aici, alții cu o parolă de aplicație) și pot face doar ceea ce are permisiunea acel utilizator să facă."
 
-#: includes/mcp-kit/class-server.php:325
+#: includes/mcp-kit/class-server.php:337
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "Agenții AI necesită WordPress 6.9 sau o versiune ulterioară. Actualizează WordPress pentru a-i utiliza."
 
-#: includes/mcp-kit/class-server.php:338
+#: includes/mcp-kit/class-server.php:350
 msgid "Connection address (MCP endpoint)"
 msgstr "Adresă de conexiune (punct final MCP)"
 
-#: includes/mcp-kit/class-server.php:342
-msgid "Claude and ChatGPT: sign in instead"
-msgstr "Claude și ChatGPT: conectează-te în schimb"
-
-#: includes/mcp-kit/class-server.php:343
-msgid "Add the connection address as a custom connector in Claude, or as a custom MCP server in ChatGPT. They open this site so you can approve them; no password to copy."
-msgstr "Adaugă adresa de conexiune ca un conector personalizat în Claude sau ca un server MCP personalizat în ChatGPT. Acestea deschid acest site pentru a le putea aproba; nu există nicio parolă de copiat."
-
-#: includes/mcp-kit/class-server.php:345
-msgid "AI apps connected to your account:"
-msgstr "Aplicații AI conectate la contul tău:"
-
-#: includes/mcp-kit/class-server.php:360
-msgid "Other AI apps: an application password"
-msgstr "Alte aplicații de IA: o parolă de aplicație"
-
-#: includes/mcp-kit/class-server.php:362
+#: includes/mcp-kit/class-server.php:356
 msgid "Create an application password for your user"
 msgstr "Creează o parolă de aplicație pentru utilizatorul tău"
 
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:357
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "Adaugă acest lucru în setările MCP ale aplicației tale de IA, cu numele tău de utilizator și acea parolă:"
 
-#: includes/mcp-kit/class-server.php:365
+#: includes/mcp-kit/class-server.php:359
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code: pune aceeași intrare sub „servers” în .vscode/mcp.json, nu sub „mcpServers”."
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:369
+#: includes/mcp-kit/class-server.php:363
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "Instrumente pe care un agent AI le poate folosi aici (%d):"
 
-#: includes/mcp-kit/class-server.php:380
+#: includes/mcp-kit/class-server.php:374
 msgid "User guide: AI agents and MCP"
 msgstr "Ghid de utilizare: agenți AI și MCP"
 
-#: includes/mcp-kit/class-server.php:383
+#: includes/mcp-kit/class-server.php:377
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "Documentație pentru dezvoltatori: abilități, REST și MCP"
 

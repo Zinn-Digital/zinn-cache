@@ -236,12 +236,12 @@ msgid "Status"
 msgstr "Durum"
 
 #: includes/class-admin.php:175
-#: includes/class-admin.php:559
+#: includes/class-admin.php:584
 msgid "Page cache"
 msgstr "Sayfa önbelleği"
 
 #: includes/class-admin.php:179
-#: includes/class-admin.php:644
+#: includes/class-admin.php:669
 msgid "Object cache"
 msgstr "Nesne önbelleği"
 
@@ -262,8 +262,8 @@ msgid "Lighter pages"
 msgstr "Daha hafif sayfalar"
 
 #: includes/class-admin.php:199
-#: includes/class-admin.php:532
-#: includes/mcp-kit/class-server.php:322
+#: includes/class-admin.php:557
+#: includes/mcp-kit/class-server.php:334
 msgid "AI agents (MCP)"
 msgstr "YZ aracıları (MCP)"
 
@@ -525,393 +525,421 @@ msgid "One https:// address per line: servers your pages load from (a CDN, a pay
 msgstr "Her satıra bir https:// adresi: sayfalarınızın yüklendiği sunucular (bir CDN, ödeme veya analiz betiği)."
 
 #: includes/class-admin.php:506
+msgid "Lazy-load images"
+msgstr "Görselleri gecikmeli yükleyin"
+
+#: includes/class-admin.php:507
+msgid "Images further down the page load only when the visitor scrolls to them"
+msgstr "Sayfanın daha altındaki görseller, yalnızca ziyaretçi sayfayı onlara doğru kaydırdığında yüklenir"
+
+#: includes/class-admin.php:508
+msgid "The first images on the page still load at once, and the first of them is fetched first, so the top of the page does not get slower."
+msgstr "Sayfadaki ilk görseller yine de tek seferde yüklenir ve bunların ilki öncelikli olarak getirilir, böylece sayfanın üst kısmı yavaşlamaz."
+
+#: includes/class-admin.php:514
+msgid "Lazy-load videos and embeds"
+msgstr "Videoları ve gömmeleri gecikmeli yükleyin"
+
+#: includes/class-admin.php:515
+msgid "YouTube, Vimeo, maps and other embeds load only when the visitor scrolls to them, and videos do not download before they are played"
+msgstr "YouTube, Vimeo, haritalar ve diğer gömülü içerikler yalnızca ziyaretçi bunlara doğru kaydırdığında yüklenir ve videolar oynatılmadan önce indirilmez"
+
+#: includes/class-admin.php:521
+msgid "Images to load at once"
+msgstr "Bir kerede yüklenecek görseller"
+
+#: includes/class-admin.php:522
+msgid "How many images at the top of each page always load straight away (a logo and a main picture are usually 2)."
+msgstr "Her sayfanın üst kısmında her zaman hemen yüklenen görsel sayısı (logo ve ana görsel genellikle 2 tanedir)."
+
+#: includes/class-admin.php:531
 msgid "CDN address"
 msgstr "CDN adresi"
 
-#: includes/class-admin.php:507
+#: includes/class-admin.php:532
 msgid "For a pull CDN such as BunnyCDN or KeyCDN, for example https://cdn.example.com. Images, CSS, JavaScript and fonts under /wp-content/ and /wp-includes/ are served from it. Pages are not. Leave blank when Cloudflare proxies your whole site: it is already the CDN."
 msgstr "BunnyCDN veya KeyCDN gibi bir pull CDN için, örneğin https://cdn.example.com. /wp-content/ ve /wp-includes/ altındaki görseller, CSS, JavaScript ve yazı tipleri buradan sunulur. Sayfalar sunulmaz. Cloudflare tüm sitenizi proxy'lediğinde boş bırakın: o zaten CDN'dir."
 
-#: includes/class-admin.php:514
+#: includes/class-admin.php:539
 msgid "Keep on this site"
 msgstr "Bu sitede tutun"
 
-#: includes/class-admin.php:515
+#: includes/class-admin.php:540
 msgid "Addresses containing any of these (one per line) are not moved to the CDN."
 msgstr "Bunlardan herhangi birini içeren adresler (her satıra bir tane) CDN'ye taşınmaz."
 
-#: includes/class-admin.php:533
-#: includes/mcp-kit/class-server.php:331
+#: includes/class-admin.php:558
+#: includes/mcp-kit/class-server.php:343
 msgid "Allow AI agents (MCP)"
 msgstr "YZ aracılarına izin ver (MCP)"
 
-#: includes/class-admin.php:534
-#: includes/mcp-kit/class-server.php:333
+#: includes/class-admin.php:559
+#: includes/mcp-kit/class-server.php:345
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "Kapalı: Aşağıdaki araçlar ve bunların REST yolları hiç kaydedilmemiştir."
 
-#: includes/class-admin.php:553
+#: includes/class-admin.php:578
 msgid "Full-page cache"
 msgstr "Tam sayfa önbelleği"
 
-#: includes/class-admin.php:554
+#: includes/class-admin.php:579
 msgid "On a LiteSpeed server, pages are served by the web server before WordPress runs. On any other server, this plugin stores each page as a file and serves it before WordPress loads. This is where nearly all the speed comes from."
 msgstr "Bir LiteSpeed sunucusunda sayfalar, WordPress çalışmadan önce web sunucusu tarafından sunulur. Diğer herhangi bir sunucuda bu eklenti, her sayfayı bir dosya olarak depolar ve WordPress yüklenmeden önce sunar. Hızın neredeyse tamamı buradan gelir."
 
-#: includes/class-admin.php:560
+#: includes/class-admin.php:585
 msgid "Cache pages for visitors who are not signed in"
 msgstr "Giriş yapmamış ziyaretçiler için sayfaları önbelleğe alın"
 
-#: includes/class-admin.php:566
+#: includes/class-admin.php:591
 msgid "How long a page stays cached"
 msgstr "Bir sayfanın önbellekte kalma süresi"
 
-#: includes/class-admin.php:567
+#: includes/class-admin.php:592
 msgid "Seconds. A week suits most sites; a news site publishing hourly wants far less."
 msgstr "Saniye. Çoğu site için bir hafta uygundur; saat başı yayın yapan bir haber sitesi ise çok daha azını ister."
 
-#: includes/class-admin.php:576
+#: includes/class-admin.php:601
 msgid "How long a visitor’s browser keeps images and scripts"
 msgstr "Bir ziyaretçinin tarayıcısının görselleri ve komut dosyalarını ne kadar süreyle saklayacağı"
 
-#: includes/class-admin.php:577
+#: includes/class-admin.php:602
 msgid "Seconds. Applies to images, CSS and JavaScript only — never to pages. Set to 0 to leave this to your host."
 msgstr "Saniye. Yalnızca görsellere, CSS ve JavaScript dosyalarına uygulanır; sayfalara asla uygulanmaz. Bunu barındırıcınıza bırakmak için 0 olarak ayarlayın."
 
-#: includes/class-admin.php:585
+#: includes/class-admin.php:610
 msgid "Signed-in visitors"
 msgstr "Giriş yapmış ziyaretçiler"
 
-#: includes/class-admin.php:586
+#: includes/class-admin.php:611
 msgid "Never serve a cached page to a signed-in visitor"
 msgstr "Giriş yapmış bir ziyaretçiye hiçbir zaman önbelleğe alınmış bir sayfa sunmayın"
 
-#: includes/class-admin.php:587
+#: includes/class-admin.php:612
 msgid "On is the safe answer and the default. Turn it off only if you know every cached page is identical for every signed-in user — a membership site is the usual reason not to."
 msgstr "\"Açık\" güvenli yanıttır ve varsayılandır. Yalnızca önbelleğe alınmış her sayfanın oturum açmış her kullanıcı için aynı olduğunu biliyorsanız kapatın; üyelik siteleri genellikle bunu yapmamanın nedenidir."
 
-#: includes/class-admin.php:593
+#: includes/class-admin.php:618
 msgid "Different lifetimes for different content"
 msgstr "Farklı içerikler için farklı kullanım ömürleri"
 
-#: includes/class-admin.php:594
+#: includes/class-admin.php:619
 msgid "For example: a shop’s product pages for an hour, while everything else stays a week."
 msgstr "Örneğin: bir mağazanın ürün sayfaları bir saatliğine, diğer her şey ise bir haftalığına kalır."
 
-#: includes/class-admin.php:595
+#: includes/class-admin.php:620
 msgid "Add a rule"
 msgstr "Kural ekleyin"
 
-#: includes/class-admin.php:602
+#: includes/class-admin.php:627
 msgid "Content type"
 msgstr "İçerik türü"
 
-#: includes/class-admin.php:608
+#: includes/class-admin.php:633
 msgid "Seconds"
 msgstr "Saniye"
 
-#: includes/class-admin.php:629
-#: includes/class-admin.php:638
+#: includes/class-admin.php:654
+#: includes/class-admin.php:663
 msgid "Object cache (Redis)"
 msgstr "Nesne önbelleği (Redis)"
 
-#: includes/class-admin.php:630
+#: includes/class-admin.php:655
 msgid "Your host runs a private Redis object cache for this site and keeps it configured. There is nothing to set up here; the status at the top of this screen shows whether it is working."
 msgstr "Sunucunuz bu site için özel bir Redis nesne önbelleği çalıştırır ve bunu yapılandırılmış halde tutar. Burada ayarlamanız gereken bir şey yoktur; bu ekranın üst kısmındaki durum çalışıp çalışmadığını gösterir."
 
-#: includes/class-admin.php:639
+#: includes/class-admin.php:664
 msgid "Caches the results of database queries. It helps most on a busy shop or a site with a lot of signed-in traffic, where the page cache cannot."
 msgstr "Veritabanı sorgularının sonuçlarını önbelleğe alır. Sayfa önbelleğinin yardımcı olamadığı yoğun bir mağazada veya oturum açmış kullanıcı trafiği yüksek bir sitede en çok faydayı sağlar."
 
-#: includes/class-admin.php:645
+#: includes/class-admin.php:670
 msgid "Install the Redis object-cache drop-in"
 msgstr "Redis nesne önbelleği drop-in eklentisini yükleyin"
 
-#: includes/class-admin.php:646
+#: includes/class-admin.php:671
 msgid "Needs the phpredis extension. If it is missing, the box above this screen says so."
 msgstr "phpredis eklentisi gereklidir. Eksikse, bu ekranın üstündeki kutuda belirtilir."
 
-#: includes/class-admin.php:652
+#: includes/class-admin.php:677
 msgid "Redis host"
 msgstr "Redis sunucusu"
 
-#: includes/class-admin.php:659
+#: includes/class-admin.php:684
 msgid "Redis port"
 msgstr "Redis bağlantı noktası"
 
-#: includes/class-admin.php:668
+#: includes/class-admin.php:693
 msgid "Redis database"
 msgstr "Redis veritabanı"
 
 #. zinn-i18n: human translation — the machine translator refused this string
-#: includes/class-admin.php:669
+#: includes/class-admin.php:694
 msgid "Give each site on a shared Redis its own number, or they will clear each other’s cache."
 msgstr "Paylaşılan bir Redis üzerindeki her siteye kendi numarasını verin; aksi halde siteler birbirlerinin önbelleğini temizler."
 
-#: includes/class-admin.php:678
+#: includes/class-admin.php:703
 msgid "Redis username"
 msgstr "Redis kullanıcı adı"
 
-#: includes/class-admin.php:679
+#: includes/class-admin.php:704
 msgid "Only for a Redis server with ACL users (Redis 6 or later). Leave blank to sign in with the password alone."
 msgstr "Yalnızca ACL kullanıcıları olan bir Redis sunucusu içindir (Redis 6 veya üstü). Yalnızca parola ile oturum açmak için boş bırakın."
 
-#: includes/class-admin.php:687
+#: includes/class-admin.php:712
 msgid "Redis password"
 msgstr "Redis parolası"
 
-#: includes/class-admin.php:688
+#: includes/class-admin.php:713
 msgid "Leave blank if your Redis does not need one."
 msgstr "Redis sunucunuz için gerekli değilse boş bırakın."
 
-#: includes/class-admin.php:695
+#: includes/class-admin.php:720
 msgid "Serializer"
 msgstr "Serileştirici"
 
-#: includes/class-admin.php:696
+#: includes/class-admin.php:721
 msgid "igbinary stores the same data in less memory and reads it faster, when the PHP igbinary extension is installed. Changing it is safe at any time: each stored value is read in the format it was written in."
 msgstr "PHP igbinary uzantısı yüklendiğinde igbinary, aynı verileri daha az bellekte depolar ve daha hızlı okur. Bunu dilediğiniz zaman değiştirmek güvenlidir: depolanan her değer, yazıldığı biçimde okunur."
 
-#: includes/class-admin.php:698
+#: includes/class-admin.php:723
 msgid "igbinary when available, otherwise PHP"
 msgstr "Mümkünse igbinary, aksi takdirde PHP"
 
-#: includes/class-admin.php:700
+#: includes/class-admin.php:725
 #: includes/class-status.php:183
 msgid "PHP (standard)"
 msgstr "PHP (standart)"
 
-#: includes/class-admin.php:708
+#: includes/class-admin.php:733
 msgid "Key prefix"
 msgstr "Anahtar ön eki"
 
-#: includes/class-admin.php:709
+#: includes/class-admin.php:734
 msgid "An alternative to a separate database number when you cannot have one."
 msgstr "Ayrı bir veritabanı numarasına sahip olamadığınız durumlar için bir alternatif."
 
-#: includes/class-admin.php:726
+#: includes/class-admin.php:751
 msgid "Smart auto-purge"
 msgstr "Akıllı otomatik temizleme"
 
-#: includes/class-admin.php:727
+#: includes/class-admin.php:752
 msgid "Clear affected pages automatically when content changes"
 msgstr "İçerik değiştiğinde etkilenen sayfaları otomatik olarak temizleyin"
 
-#: includes/class-admin.php:733
+#: includes/class-admin.php:758
 msgid "After updates"
 msgstr "Güncellemelerden sonra"
 
-#: includes/class-admin.php:734
+#: includes/class-admin.php:759
 msgid "Refresh every page, a batch a minute, after a core, plugin or theme update"
 msgstr "Çekirdek, eklenti veya tema güncellemesinden sonra her sayfayı dakikada bir grup olacak şekilde yenileyin"
 
-#: includes/class-admin.php:735
+#: includes/class-admin.php:760
 msgid "Updates, plugin activations, theme and menu changes never empty the cache at once any more: emptying it sends every visitor to WordPress in the same minute. The paced refresh rebuilds the site gradually instead."
 msgstr "Güncellemeler, eklenti etkinleştirmeleri, tema ve menü değişiklikleri artık önbelleği bir kerede boşaltmaz: önbelleği boşaltmak, tüm ziyaretçileri aynı dakika içinde WordPress'e yönlendirir. Bunun yerine aşamalı yenileme, siteyi kademeli olarak yeniden oluşturur."
 
-#: includes/class-admin.php:741
+#: includes/class-admin.php:766
 msgid "Pages refreshed per minute"
 msgstr "Dakika başına yenilenen sayfa sayısı"
 
-#: includes/class-admin.php:742
+#: includes/class-admin.php:767
 msgid "The refresh always reaches the end of the site; this only sets its pace."
 msgstr "Yenileme her zaman sitenin sonuna ulaşır; bu yalnızca hızını belirler."
 
-#: includes/class-admin.php:750
+#: includes/class-admin.php:775
 msgid "Pause the refresh above this server load"
 msgstr "Bu sunucu yükünün üzerinde yenilemeyi duraklatın"
 
-#: includes/class-admin.php:751
+#: includes/class-admin.php:776
 msgid "The one-minute load average. 0 means 1.5 × the number of CPU cores."
 msgstr "Bir dakikalık ortalama yük. 0, CPU çekirdeği sayısının 1,5 katı anlamına gelir."
 
-#: includes/class-admin.php:759
+#: includes/class-admin.php:784
 msgid "After a comment"
 msgstr "Bir yorumdan sonra"
 
-#: includes/class-admin.php:760
+#: includes/class-admin.php:785
 msgid "Clear a post’s page when a comment on it is approved"
 msgstr "Bir yazıya yapılan yorum onaylandığında o yazının sayfasını temizleyin"
 
-#: includes/class-admin.php:761
+#: includes/class-admin.php:786
 msgid "Turn this off on a very busy comment section, where it can clear the same page hundreds of times an hour."
 msgstr "Aynı sayfayı saatte yüzlerce kez temizleyebileceği çok yoğun bir yorum bölümünde bunu kapatın."
 
-#: includes/class-admin.php:776
+#: includes/class-admin.php:801
 msgid "Never cache these"
 msgstr "Bunları asla önbelleğe alma"
 
-#: includes/class-admin.php:777
+#: includes/class-admin.php:802
 msgid "Sensible WordPress and WooCommerce defaults are always applied — cart, checkout, my-account and any signed-in session are never cached, whatever is below."
 msgstr "Her zaman mantıklı WordPress ve WooCommerce varsayılanları uygulanır — aşağıda ne olursa olsun cart, checkout, my-account ve oturum açılmış hiçbir oturum asla önbelleğe alınmaz."
 
-#: includes/class-admin.php:783
+#: includes/class-admin.php:808
 #: includes/class-status.php:222
 msgid "Addresses"
 msgstr "Adresler"
 
-#: includes/class-admin.php:784
+#: includes/class-admin.php:809
 msgid "One path per line, for example <code>/basket</code>. A trailing <code>*</code> matches everything under it."
 msgstr "Her satıra bir yol, örneğin <code>/basket</code>. Sondaki <code>*</code> altındaki her şeyle eşleşir."
 
-#: includes/class-admin.php:792
+#: includes/class-admin.php:817
 msgid "Query parameters"
 msgstr "Sorgu parametreleri"
 
-#: includes/class-admin.php:793
+#: includes/class-admin.php:818
 msgid "A page carrying one of these is never cached — for example a one-time preview token."
 msgstr "Bunlardan birini içeren bir sayfa asla önbelleğe alınmaz — örneğin tek kullanımlık bir önizleme belirteci."
 
-#: includes/class-admin.php:801
+#: includes/class-admin.php:826
 msgid "Cookies"
 msgstr "Çerezler"
 
-#: includes/class-admin.php:802
+#: includes/class-admin.php:827
 msgid "A visitor carrying one of these is always served a fresh page."
 msgstr "Bunlardan birini taşıyan bir ziyaretçiye her zaman yeni bir sayfa sunulur."
 
-#: includes/class-admin.php:831
+#: includes/class-admin.php:856
 msgid "Every cached page has been discarded. They will be rebuilt as visitors arrive."
 msgstr "Önbelleğe alınan her sayfa silindi. Ziyaretçiler geldikçe yeniden oluşturulacaklar."
 
-#: includes/class-admin.php:857
+#: includes/class-admin.php:882
 msgid "The object cache is installed, but it is not storing anything."
 msgstr "Nesne önbelleği yüklendi, ancak hiçbir şey depolamıyor."
 
-#: includes/class-admin.php:872
+#: includes/class-admin.php:897
 msgid "The page cache is on, but pages are not being stored yet."
 msgstr "Sayfa önbelleği açık, ancak sayfalar henüz depolanmıyor."
 
-#: includes/class-admin.php:873
+#: includes/class-admin.php:898
 msgid "WordPress has not loaded the page-cache drop-in yet. It starts on the next page load; if it does not, check that WP_CACHE is true in wp-config.php."
 msgstr "WordPress henüz sayfa önbelleği drop-in eklentisini yüklemedi. Bir sonraki sayfa yüklemesinde başlayacaktır; başlamazsa, wp-config.php dosyasında WP_CACHE değerinin true olduğunu kontrol edin."
 
-#: includes/class-admin.php:882
+#: includes/class-admin.php:907
 msgid "The object cache is on, but this server has no Redis support."
 msgstr "Nesne önbelleği etkin, ancak bu sunucuda Redis desteği yok."
 
-#: includes/class-admin.php:883
+#: includes/class-admin.php:908
 msgid "The phpredis extension is not installed, so the drop-in cannot be used and WordPress is falling back to its own in-memory cache. Ask your host to enable phpredis."
 msgstr "phpredis eklentisi yüklü değil, bu nedenle drop-in kullanılamıyor ve WordPress kendi bellek içi önbelleğine geri dönüyor. Barındırma sağlayıcınızdan phpredis eklentisini etkinleştirmesini isteyiniz."
 
-#: includes/class-admin.php:891
+#: includes/class-admin.php:916
 msgid "Nothing is being cached."
 msgstr "Önbelleğe hiçbir şey alınmıyor."
 
-#: includes/class-admin.php:892
+#: includes/class-admin.php:917
 msgid "Both caches are switched off, so this plugin is not making the site any faster."
 msgstr "Her iki önbellek de kapalı, bu nedenle bu eklenti siteyi daha hızlı hale getirmiyor."
 
-#: includes/class-admin.php:899
+#: includes/class-admin.php:924
 msgid "Caching is active on this site."
 msgstr "Bu sitede önbellekleme etkindir."
 
-#: includes/class-admin.php:934
+#: includes/class-admin.php:959
 msgid "Redis refused the username or password. Check the Redis credentials in wp-config.php or on this screen."
 msgstr "Redis kullanıcı adını veya parolayı reddetti. wp-config.php dosyasındaki veya bu ekrandaki Redis kimlik bilgilerini kontrol edin."
 
-#: includes/class-admin.php:936
+#: includes/class-admin.php:961
 msgid "Redis accepted the login but does not allow this site to store its keys. The Redis user needs permission for this site's key prefix."
 msgstr "Redis girişi kabul etti ancak bu sitenin anahtarlarını depolamasına izin vermiyor. Redis kullanıcısının bu sitenin anahtar öneki için izne ihtiyacı var."
 
-#: includes/class-admin.php:938
+#: includes/class-admin.php:963
 msgid "Redis refused the database number. Check the Redis database setting."
 msgstr "Redis veritabanı numarasını reddetti. Redis veritabanı ayarını kontrol edin."
 
-#: includes/class-admin.php:940
+#: includes/class-admin.php:965
 msgid "Redis is out of memory and is refusing new data."
 msgstr "Redis belleği tükendi ve yeni verileri reddediyor."
 
-#: includes/class-admin.php:942
+#: includes/class-admin.php:967
 msgid "The phpredis extension is not installed, so WordPress is using its own in-memory cache. Ask your host to enable phpredis."
 msgstr "phpredis eklentisi yüklü değil, bu nedenle WordPress kendi bellek içi önbelleğini kullanıyor. Barındırma sağlayıcınızdan phpredis eklentisini etkinleştirmesini isteyin."
 
-#: includes/class-admin.php:944
+#: includes/class-admin.php:969
 msgid "WP_REDIS_DISABLED is set in wp-config.php, so the object cache is switched off."
 msgstr "wp-config.php dosyasında WP_REDIS_DISABLED ayarlandığından nesne önbelleği kapatıldı."
 
-#: includes/class-admin.php:946
+#: includes/class-admin.php:971
 msgid "The Redis server could not be reached. Check the Redis host and port, and that Redis is running."
 msgstr "Redis sunucusuna ulaşılamadı. Redis ana bilgisayarını ve bağlantı noktasını, ayrıca Redis'in çalışıp çalışmadığını kontrol edin."
 
-#: includes/class-admin.php:948
+#: includes/class-admin.php:973
 msgid "Redis did not return the value that was just written to it. Check the Redis server's logs."
 msgstr "Redis, az önce kendisine yazılan değeri döndürmedi. Redis sunucusunun günlüklerini kontrol edin."
 
-#: includes/class-admin.php:963
+#: includes/class-admin.php:988
 #: includes/class-status.php:137
 msgid "Pages are served by"
 msgstr "Sayfalar şunun tarafından sunulur:"
 
-#: includes/class-admin.php:965
+#: includes/class-admin.php:990
 msgid "LiteSpeed — pages are cached by the web server"
 msgstr "LiteSpeed — sayfalar web sunucusu tarafından önbelleğe alınır"
 
-#: includes/class-admin.php:969
+#: includes/class-admin.php:994
 msgid "Pages stored on disk"
 msgstr "Diskte depolanan sayfalar"
 
-#: includes/class-admin.php:973
+#: includes/class-admin.php:998
 msgid "Redis support"
 msgstr "Redis desteği"
 
-#: includes/class-admin.php:975
+#: includes/class-admin.php:1000
 msgid "phpredis is installed"
 msgstr "phpredis kurulu"
 
-#: includes/class-admin.php:976
+#: includes/class-admin.php:1001
 msgid "phpredis is not installed"
 msgstr "phpredis kurulu değil"
 
-#: includes/class-admin.php:979
+#: includes/class-admin.php:1004
 msgid "Page lifetime"
 msgstr "Sayfa ömrü"
 
-#: includes/class-admin.php:1055
+#: includes/class-admin.php:1080
 msgid "You are not allowed to purge the cache."
 msgstr "Önbelleği temizleme izniniz yok."
 
-#: includes/class-admin.php:1061
+#: includes/class-admin.php:1086
 msgid "Cache purge requested."
 msgstr "Önbellek temizleme istendi."
 
-#: includes/class-admin.php:1089
+#: includes/class-admin.php:1114
 msgid "Zinn® Cache: another object-cache drop-in is installed, so the Redis object cache is not managed by this plugin."
 msgstr "Zinn® Cache: Başka bir object-cache drop-in bileşeni yüklü olduğundan, Redis nesne önbelleği bu eklenti tarafından yönetilmiyor."
 
-#: includes/class-admin.php:1103
+#: includes/class-admin.php:1128
 msgid "detected"
 msgstr "Algılandı"
 
-#: includes/class-admin.php:1104
+#: includes/class-admin.php:1129
 msgid "not detected"
 msgstr "Algılanmadı"
 
-#: includes/class-admin.php:1108
+#: includes/class-admin.php:1133
 msgid "phpredis extension missing"
 msgstr "phpredis uzantısı eksik"
 
-#: includes/class-admin.php:1110
+#: includes/class-admin.php:1135
 msgid "installed, not storing anything"
 msgstr "yüklendi, hiçbir şey depolamıyor"
 
-#: includes/class-admin.php:1112
+#: includes/class-admin.php:1137
 msgid "active, managed by your host"
 msgstr "etkin, barındırıcınız tarafından yönetiliyor"
 
-#: includes/class-admin.php:1114
+#: includes/class-admin.php:1139
 msgid "active"
 msgstr "Etkin"
 
-#: includes/class-admin.php:1116
+#: includes/class-admin.php:1141
 msgid "inactive"
 msgstr "Etkin değil"
 
-#: includes/class-admin.php:1121
+#: includes/class-admin.php:1146
 msgid "LiteSpeed cache:"
 msgstr "LiteSpeed önbelleği:"
 
-#: includes/class-admin.php:1123
+#: includes/class-admin.php:1148
 msgid "Redis object cache:"
 msgstr "Redis nesne önbelleği:"
 
@@ -2669,7 +2697,7 @@ msgstr "White-label modu devre dışı bırakılıyor"
 
 #: includes/freemius-strings.php:868
 #: includes/freemius-strings.php:3739
-#: includes/mcp-kit/class-server.php:354
+#: includes/mcp-kit/class-oauth.php:1206
 msgid "Disconnect"
 msgstr "Bağlantıyı kes"
 
@@ -5596,54 +5624,70 @@ msgstr "%s önce"
 msgid "The action could not be completed. Try again, and if it keeps failing, contact the site administrator."
 msgstr "İşlem tamamlanamadı. Yeniden deneyin ve sorun devam ederse site yöneticisiyle iletişime geçin."
 
-#: includes/mcp-kit/class-oauth.php:726
-#: includes/mcp-kit/class-oauth.php:737
+#: includes/mcp-kit/class-oauth.php:727
+#: includes/mcp-kit/class-oauth.php:738
 msgid "Connect an AI app"
 msgstr "Bir Yapay Zekâ Uygulaması Bağlayın"
 
-#: includes/mcp-kit/class-oauth.php:739
-#: includes/mcp-kit/class-oauth.php:745
-#: includes/mcp-kit/class-oauth.php:786
+#: includes/mcp-kit/class-oauth.php:740
+#: includes/mcp-kit/class-oauth.php:746
+#: includes/mcp-kit/class-oauth.php:787
 msgid "This connection request has expired. Go back to the app and start connecting again."
 msgstr "Bu bağlantı isteğinin süresi doldu. Uygulamaya geri dönün ve yeniden bağlanmaya başlayın."
 
 #. translators: 1: the AI app's name, 2: the plugin's MCP server name, 3: the WordPress user's display name.
-#: includes/mcp-kit/class-oauth.php:753
+#: includes/mcp-kit/class-oauth.php:754
 #, php-format
 msgid "%1$s is asking to use %2$s on this site as %3$s. It can do only what your WordPress account is allowed to do, and you can disconnect it at any time from the AI agents (MCP) settings."
 msgstr "%1$s, bu sitede %3$s olarak %2$s uygulamasını kullanmak istiyor. Yalnızca WordPress hesabınızın yapmasına izin verilen işlemleri yapabilir ve dilediğiniz zaman AI aracıları (MCP) ayarlarından bağlantısını kesebilirsiniz."
 
 #. translators: 1: the AI app's name, 2: a domain name.
-#: includes/mcp-kit/class-oauth.php:756
+#: includes/mcp-kit/class-oauth.php:757
 #, php-format
 msgid "%1$s identified itself from %2$s."
 msgstr "%1$s kendisini %2$s kaynağından tanımladı."
 
 #. translators: 1: the AI app's name, 2: a domain name.
-#: includes/mcp-kit/class-oauth.php:759
+#: includes/mcp-kit/class-oauth.php:760
 #, php-format
 msgid "%1$s registered itself automatically. Only continue if you started this from %2$s."
 msgstr "%1$s kendisini otomatik olarak kaydetti. Yalnızca bunu %2$s üzerinden başlattıysanız devam edin."
 
-#: includes/mcp-kit/class-oauth.php:763
+#: includes/mcp-kit/class-oauth.php:764
 msgid "Your account cannot use these tools on this site. Ask an administrator."
 msgstr "Hesabınız bu sitede bu araçları kullanamaz. Bir yöneticiye sorun."
 
 #. translators: %s: a domain name.
-#: includes/mcp-kit/class-oauth.php:766
+#: includes/mcp-kit/class-oauth.php:767
 #, php-format
 msgid "After you answer you will go back to %s."
 msgstr "Cevap verdikten sonra %s sayfasına geri döneceksiniz."
 
 #. translators: %s: the AI app's name.
-#: includes/mcp-kit/class-oauth.php:771
+#: includes/mcp-kit/class-oauth.php:772
 #, php-format
 msgid "Allow %s"
 msgstr "%s öğesine izin ver"
 
-#: includes/mcp-kit/class-oauth.php:772
+#: includes/mcp-kit/class-oauth.php:773
 msgid "Do not allow"
 msgstr "İzin verme"
+
+#: includes/mcp-kit/class-oauth.php:1194
+msgid "Claude and ChatGPT: sign in instead"
+msgstr "Claude ve ChatGPT: bunun yerine oturum açın"
+
+#: includes/mcp-kit/class-oauth.php:1195
+msgid "Add the connection address as a custom connector in Claude, or as a custom MCP server in ChatGPT. They open this site so you can approve them; no password to copy."
+msgstr "Bağlantı adresini Claude içinde özel bir bağlayıcı olarak veya ChatGPT içinde özel bir MCP sunucusu olarak ekleyin. Onaylayabilmeniz için bu siteyi açarlar; kopyalanacak bir parola yoktur."
+
+#: includes/mcp-kit/class-oauth.php:1197
+msgid "AI apps connected to your account:"
+msgstr "Hesabınıza bağlı yapay zekâ uygulamaları:"
+
+#: includes/mcp-kit/class-oauth.php:1212
+msgid "Other AI apps: an application password"
+msgstr "Diğer yapay zeka uygulamaları: bir uygulama parolası"
 
 #: includes/mcp-kit/class-rest-bridge.php:351
 msgid "A required value is missing or has the wrong form. Check the ability's input schema."
@@ -5653,61 +5697,45 @@ msgstr "Gerekli bir değer eksik veya yanlış biçimde. Yeteneğin giriş şema
 msgid "The site refused the request."
 msgstr "Site isteği reddetti."
 
-#: includes/mcp-kit/class-server.php:124
+#: includes/mcp-kit/class-server.php:131
 msgid "Unknown tool."
 msgstr "Bilinmeyen araç."
 
-#: includes/mcp-kit/class-server.php:323
+#: includes/mcp-kit/class-server.php:335
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "Claude, Cursor veya VS Code gibi yapay zeka asistanlarının MCP (Model Context Protocol) aracılığıyla bu sitede sizin için çalışmasına izin verin. Bir WordPress kullanıcısı olarak oturum açarlar (Claude ve ChatGPT buradan onaylanarak, diğerleri bir uygulama parolası ile) ve yalnızca o kullanıcının yapmasına izin verilen şeyleri yapabilirler."
 
-#: includes/mcp-kit/class-server.php:325
+#: includes/mcp-kit/class-server.php:337
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "Yapay zeka aracıları için WordPress 6.9 veya daha yenisi gerekir. Bunları kullanmak için WordPress'i güncelleyin."
 
-#: includes/mcp-kit/class-server.php:338
+#: includes/mcp-kit/class-server.php:350
 msgid "Connection address (MCP endpoint)"
 msgstr "Bağlantı adresi (MCP uç noktası)"
 
-#: includes/mcp-kit/class-server.php:342
-msgid "Claude and ChatGPT: sign in instead"
-msgstr "Claude ve ChatGPT: bunun yerine oturum açın"
-
-#: includes/mcp-kit/class-server.php:343
-msgid "Add the connection address as a custom connector in Claude, or as a custom MCP server in ChatGPT. They open this site so you can approve them; no password to copy."
-msgstr "Bağlantı adresini Claude içinde özel bir bağlayıcı olarak veya ChatGPT içinde özel bir MCP sunucusu olarak ekleyin. Onaylayabilmeniz için bu siteyi açarlar; kopyalanacak bir parola yoktur."
-
-#: includes/mcp-kit/class-server.php:345
-msgid "AI apps connected to your account:"
-msgstr "Hesabınıza bağlı yapay zekâ uygulamaları:"
-
-#: includes/mcp-kit/class-server.php:360
-msgid "Other AI apps: an application password"
-msgstr "Diğer yapay zeka uygulamaları: bir uygulama parolası"
-
-#: includes/mcp-kit/class-server.php:362
+#: includes/mcp-kit/class-server.php:356
 msgid "Create an application password for your user"
 msgstr "Kullanıcınız için bir uygulama parolası oluşturun"
 
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:357
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "Bunu, kullanıcı adınız ve bu parolayla birlikte AI uygulamanızın MCP ayarlarına ekleyin:"
 
-#: includes/mcp-kit/class-server.php:365
+#: includes/mcp-kit/class-server.php:359
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code: aynı girdiyi .vscode/mcp.json içinde \"mcpServers\" altına değil, \"servers\" altına yerleştirin."
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:369
+#: includes/mcp-kit/class-server.php:363
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "Bir yapay zeka aracısının burada kullanabileceği araçlar (%d):"
 
-#: includes/mcp-kit/class-server.php:380
+#: includes/mcp-kit/class-server.php:374
 msgid "User guide: AI agents and MCP"
 msgstr "Kullanım kılavuzu: Yapay zeka aracıları ve MCP"
 
-#: includes/mcp-kit/class-server.php:383
+#: includes/mcp-kit/class-server.php:377
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "Geliştirici belgeleri: yetenekler, REST ve MCP"
 

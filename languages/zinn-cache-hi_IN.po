@@ -236,12 +236,12 @@ msgid "Status"
 msgstr "स्थिति"
 
 #: includes/class-admin.php:175
-#: includes/class-admin.php:559
+#: includes/class-admin.php:584
 msgid "Page cache"
 msgstr "पेज कैश"
 
 #: includes/class-admin.php:179
-#: includes/class-admin.php:644
+#: includes/class-admin.php:669
 msgid "Object cache"
 msgstr "ऑब्जेक्ट कैश"
 
@@ -262,8 +262,8 @@ msgid "Lighter pages"
 msgstr "हल्के पृष्ठ"
 
 #: includes/class-admin.php:199
-#: includes/class-admin.php:532
-#: includes/mcp-kit/class-server.php:322
+#: includes/class-admin.php:557
+#: includes/mcp-kit/class-server.php:334
 msgid "AI agents (MCP)"
 msgstr "एआई एजेंट्स (MCP)"
 
@@ -525,392 +525,420 @@ msgid "One https:// address per line: servers your pages load from (a CDN, a pay
 msgstr "प्रति पंक्ति एक https:// पता: वे सर्वर जिनसे आपके पृष्ठ लोड होते हैं (एक CDN, भुगतान या एनालिटिक्स स्क्रिप्ट)।"
 
 #: includes/class-admin.php:506
+msgid "Lazy-load images"
+msgstr "चित्रों को आवश्यकता पड़ने पर लोड करें"
+
+#: includes/class-admin.php:507
+msgid "Images further down the page load only when the visitor scrolls to them"
+msgstr "पृष्ठ के निचले हिस्से की छवियां केवल तभी लोड होती हैं जब आगंतुक स्क्रॉल करके उन तक पहुंचता है"
+
+#: includes/class-admin.php:508
+msgid "The first images on the page still load at once, and the first of them is fetched first, so the top of the page does not get slower."
+msgstr "पृष्ठ पर पहली छवियां अभी भी एक साथ लोड होती हैं, और उनमें से पहली छवि सबसे पहले प्राप्त की जाती है, ताकि पृष्ठ का शीर्ष भाग धीमा न हो।"
+
+#: includes/class-admin.php:514
+msgid "Lazy-load videos and embeds"
+msgstr "वीडियो और एम्बेड को लेज़ी-लोड करें"
+
+#: includes/class-admin.php:515
+msgid "YouTube, Vimeo, maps and other embeds load only when the visitor scrolls to them, and videos do not download before they are played"
+msgstr "YouTube, Vimeo, मानचित्र और अन्य एम्बेड केवल तभी लोड होते हैं जब विज़िटर उन तक स्क्रॉल करते हैं, और वीडियो चलाए जाने से पहले डाउनलोड नहीं होते हैं"
+
+#: includes/class-admin.php:521
+msgid "Images to load at once"
+msgstr "एक बार में लोड की जाने वाली छवियां"
+
+#: includes/class-admin.php:522
+msgid "How many images at the top of each page always load straight away (a logo and a main picture are usually 2)."
+msgstr "प्रत्येक पृष्ठ के शीर्ष पर कितनी छवियां हमेशा तुरंत लोड होती हैं (एक लोगो और एक मुख्य चित्र आमतौर पर 2 होते हैं)।"
+
+#: includes/class-admin.php:531
 msgid "CDN address"
 msgstr "CDN पता"
 
-#: includes/class-admin.php:507
+#: includes/class-admin.php:532
 msgid "For a pull CDN such as BunnyCDN or KeyCDN, for example https://cdn.example.com. Images, CSS, JavaScript and fonts under /wp-content/ and /wp-includes/ are served from it. Pages are not. Leave blank when Cloudflare proxies your whole site: it is already the CDN."
 msgstr "BunnyCDN या KeyCDN जैसे पुल CDN के लिए, उदाहरण के लिए https://cdn.example.com। /wp-content/ और /wp-includes/ के अंतर्गत छवियां, CSS, JavaScript और फ़ॉन्ट इससे वितरित किए जाते हैं। पृष्ठ नहीं। जब Cloudflare आपकी पूरी साइट को प्रॉक्सी करता है तो इसे खाली छोड़ दें: यह पहले से ही CDN है।"
 
-#: includes/class-admin.php:514
+#: includes/class-admin.php:539
 msgid "Keep on this site"
 msgstr "इस साइट पर बनाए रखें"
 
-#: includes/class-admin.php:515
+#: includes/class-admin.php:540
 msgid "Addresses containing any of these (one per line) are not moved to the CDN."
 msgstr "इनमें से किसी को भी शामिल करने वाले पते (प्रति पंक्ति एक) CDN पर स्थानांतरित नहीं किए जाते हैं।"
 
-#: includes/class-admin.php:533
-#: includes/mcp-kit/class-server.php:331
+#: includes/class-admin.php:558
+#: includes/mcp-kit/class-server.php:343
 msgid "Allow AI agents (MCP)"
 msgstr "AI एजेंटों को अनुमति दें (MCP)"
 
-#: includes/class-admin.php:534
-#: includes/mcp-kit/class-server.php:333
+#: includes/class-admin.php:559
+#: includes/mcp-kit/class-server.php:345
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "बंद: नीचे दिए गए उपकरण और उनके REST मार्ग बिल्कुल भी पंजीकृत नहीं हैं।"
 
-#: includes/class-admin.php:553
+#: includes/class-admin.php:578
 msgid "Full-page cache"
 msgstr "पूर्ण पृष्ठ कैश"
 
-#: includes/class-admin.php:554
+#: includes/class-admin.php:579
 msgid "On a LiteSpeed server, pages are served by the web server before WordPress runs. On any other server, this plugin stores each page as a file and serves it before WordPress loads. This is where nearly all the speed comes from."
 msgstr "LiteSpeed सर्वर पर, WordPress चलने से पहले वेब सर्वर द्वारा पृष्ठ प्रस्तुत किए जाते हैं। किसी अन्य सर्वर पर, यह प्लगइन प्रत्येक पृष्ठ को एक फ़ाइल के रूप में संग्रहीत करता है और WordPress लोड होने से पहले इसे प्रस्तुत करता है। लगभग पूरी गति यहीं से आती है।"
 
-#: includes/class-admin.php:560
+#: includes/class-admin.php:585
 msgid "Cache pages for visitors who are not signed in"
 msgstr "साइन इन न करने वाले विज़िटर्स के लिए पृष्ठों को कैश करें"
 
-#: includes/class-admin.php:566
+#: includes/class-admin.php:591
 msgid "How long a page stays cached"
 msgstr "कोई पृष्ठ कितने समय तक कैश मेमोरी में रहेगा"
 
-#: includes/class-admin.php:567
+#: includes/class-admin.php:592
 msgid "Seconds. A week suits most sites; a news site publishing hourly wants far less."
 msgstr "सेकंड। अधिकांश साइटों के लिए एक सप्ताह उपयुक्त है; हर घंटे सामग्री प्रकाशित करने वाली समाचार साइट को इससे बहुत कम समय की आवश्यकता होती है।"
 
-#: includes/class-admin.php:576
+#: includes/class-admin.php:601
 msgid "How long a visitor’s browser keeps images and scripts"
 msgstr "किसी आगंतुक का ब्राउज़र छवियों और स्क्रिप्ट्स को कितनी देर तक रखता है"
 
-#: includes/class-admin.php:577
+#: includes/class-admin.php:602
 msgid "Seconds. Applies to images, CSS and JavaScript only — never to pages. Set to 0 to leave this to your host."
 msgstr "सेकंड। केवल छवियों, CSS और JavaScript पर लागू होता है — पृष्ठों पर कभी नहीं। इसे अपने होस्ट पर छोड़ने के लिए 0 पर सेट करें।"
 
-#: includes/class-admin.php:585
+#: includes/class-admin.php:610
 msgid "Signed-in visitors"
 msgstr "साइन-इन किए गए आगंतुक"
 
-#: includes/class-admin.php:586
+#: includes/class-admin.php:611
 msgid "Never serve a cached page to a signed-in visitor"
 msgstr "साइन-इन किए गए आगंतुक को कभी भी कैश्ड पृष्ठ प्रस्तुत न करें"
 
-#: includes/class-admin.php:587
+#: includes/class-admin.php:612
 msgid "On is the safe answer and the default. Turn it off only if you know every cached page is identical for every signed-in user — a membership site is the usual reason not to."
 msgstr "चालू रखना सुरक्षित विकल्प और डिफ़ॉल्ट है। इसे केवल तभी बंद करें जब आप जानते हों कि प्रत्येक कैश किया गया पृष्ठ प्रत्येक साइन-इन किए गए उपयोगकर्ता के लिए समान है — सदस्यता साइट आमतौर पर ऐसा न करने का सामान्य कारण होती है।"
 
-#: includes/class-admin.php:593
+#: includes/class-admin.php:618
 msgid "Different lifetimes for different content"
 msgstr "विभिन्न सामग्रियों के लिए भिन्न जीवनकाल"
 
-#: includes/class-admin.php:594
+#: includes/class-admin.php:619
 msgid "For example: a shop’s product pages for an hour, while everything else stays a week."
 msgstr "उदाहरण के लिए: किसी दुकान के उत्पाद पृष्ठ एक घंटे के लिए, जबकि बाकी सब कुछ एक सप्ताह तक रहता है।"
 
-#: includes/class-admin.php:595
+#: includes/class-admin.php:620
 msgid "Add a rule"
 msgstr "नियम जोड़ें"
 
-#: includes/class-admin.php:602
+#: includes/class-admin.php:627
 msgid "Content type"
 msgstr "सामग्री का प्रकार"
 
-#: includes/class-admin.php:608
+#: includes/class-admin.php:633
 msgid "Seconds"
 msgstr "सेकंड"
 
-#: includes/class-admin.php:629
-#: includes/class-admin.php:638
+#: includes/class-admin.php:654
+#: includes/class-admin.php:663
 msgid "Object cache (Redis)"
 msgstr "ऑब्जेक्ट कैश (Redis)"
 
-#: includes/class-admin.php:630
+#: includes/class-admin.php:655
 msgid "Your host runs a private Redis object cache for this site and keeps it configured. There is nothing to set up here; the status at the top of this screen shows whether it is working."
 msgstr "आपका होस्ट इस साइट के लिए एक निजी Redis ऑब्जेक्ट कैश चलाता है और इसे कॉन्फ़िगर रखता है। यहाँ कुछ भी सेटअप करने की आवश्यकता नहीं है; इस स्क्रीन के शीर्ष पर मौजूद स्थिति दिखाती है कि यह काम कर रहा है या नहीं।"
 
-#: includes/class-admin.php:639
+#: includes/class-admin.php:664
 msgid "Caches the results of database queries. It helps most on a busy shop or a site with a lot of signed-in traffic, where the page cache cannot."
 msgstr "डेटाबेस प्रश्नों के परिणामों को कैश करता है। यह किसी व्यस्त दुकान या साइन-इन किए गए भारी ट्रैफ़िक वाली साइट पर सबसे अधिक मदद करता है, जहां पेज कैश मदद नहीं कर सकता है।"
 
-#: includes/class-admin.php:645
+#: includes/class-admin.php:670
 msgid "Install the Redis object-cache drop-in"
 msgstr "Redis ऑब्जेक्ट-कैश ड्रॉप-इन इंस्टॉल करें"
 
-#: includes/class-admin.php:646
+#: includes/class-admin.php:671
 msgid "Needs the phpredis extension. If it is missing, the box above this screen says so."
 msgstr "phpredis एक्सटेंशन की आवश्यकता है। यदि यह गायब है, तो इस स्क्रीन के ऊपर दिया गया बॉक्स यह बताता है।"
 
-#: includes/class-admin.php:652
+#: includes/class-admin.php:677
 msgid "Redis host"
 msgstr "Redis होस्ट"
 
-#: includes/class-admin.php:659
+#: includes/class-admin.php:684
 msgid "Redis port"
 msgstr "Redis पोर्ट"
 
-#: includes/class-admin.php:668
+#: includes/class-admin.php:693
 msgid "Redis database"
 msgstr "Redis डेटाबेस"
 
-#: includes/class-admin.php:669
+#: includes/class-admin.php:694
 msgid "Give each site on a shared Redis its own number, or they will clear each other’s cache."
 msgstr "साझा Redis पर प्रत्येक साइट को उसका अपना नंबर दें, अन्यथा वे एक-दूसरे के कैश को साफ़ कर देंगे।"
 
-#: includes/class-admin.php:678
+#: includes/class-admin.php:703
 msgid "Redis username"
 msgstr "Redis उपयोगकर्ता नाम"
 
-#: includes/class-admin.php:679
+#: includes/class-admin.php:704
 msgid "Only for a Redis server with ACL users (Redis 6 or later). Leave blank to sign in with the password alone."
 msgstr "केवल ACL उपयोगकर्ताओं वाले Redis सर्वर के लिए (Redis 6 या बाद का)। केवल पासवर्ड से साइन इन करने के लिए खाली छोड़ दें।"
 
-#: includes/class-admin.php:687
+#: includes/class-admin.php:712
 msgid "Redis password"
 msgstr "Redis पासवर्ड"
 
-#: includes/class-admin.php:688
+#: includes/class-admin.php:713
 msgid "Leave blank if your Redis does not need one."
 msgstr "यदि आपके Redis को इसकी आवश्यकता नहीं है तो खाली छोड़ दें।"
 
-#: includes/class-admin.php:695
+#: includes/class-admin.php:720
 msgid "Serializer"
 msgstr "क्रमबद्धकर्ता"
 
-#: includes/class-admin.php:696
+#: includes/class-admin.php:721
 msgid "igbinary stores the same data in less memory and reads it faster, when the PHP igbinary extension is installed. Changing it is safe at any time: each stored value is read in the format it was written in."
 msgstr "जब PHP igbinary एक्सटेंशन इंस्टॉल होता है, तो igbinary उसी डेटा को कम मेमोरी में संग्रहीत करता है और उसे तेज़ी से पढ़ता है। इसे किसी भी समय बदलना सुरक्षित है: प्रत्येक संग्रहीत मान उसी प्रारूप में पढ़ा जाता है जिसमें उसे लिखा गया था।"
 
-#: includes/class-admin.php:698
+#: includes/class-admin.php:723
 msgid "igbinary when available, otherwise PHP"
 msgstr "उपलब्ध होने पर igbinary, अन्यथा PHP"
 
-#: includes/class-admin.php:700
+#: includes/class-admin.php:725
 #: includes/class-status.php:183
 msgid "PHP (standard)"
 msgstr "PHP (मानक)"
 
-#: includes/class-admin.php:708
+#: includes/class-admin.php:733
 msgid "Key prefix"
 msgstr "कुंजी उपसर्ग"
 
-#: includes/class-admin.php:709
+#: includes/class-admin.php:734
 msgid "An alternative to a separate database number when you cannot have one."
 msgstr "अलग डेटाबेस नंबर का एक विकल्प जब आपके पास वह नहीं हो सकता।"
 
-#: includes/class-admin.php:726
+#: includes/class-admin.php:751
 msgid "Smart auto-purge"
 msgstr "स्मार्ट स्वतः-निकासी"
 
-#: includes/class-admin.php:727
+#: includes/class-admin.php:752
 msgid "Clear affected pages automatically when content changes"
 msgstr "सामग्री बदलने पर प्रभावित पृष्ठों को स्वचालित रूप से साफ़ करें"
 
-#: includes/class-admin.php:733
+#: includes/class-admin.php:758
 msgid "After updates"
 msgstr "अपडेट के बाद"
 
-#: includes/class-admin.php:734
+#: includes/class-admin.php:759
 msgid "Refresh every page, a batch a minute, after a core, plugin or theme update"
 msgstr "कोर, प्लगइन या थीम अपडेट के बाद हर पेज को, प्रति मिनट एक बैच में रीफ़्रेश करें"
 
-#: includes/class-admin.php:735
+#: includes/class-admin.php:760
 msgid "Updates, plugin activations, theme and menu changes never empty the cache at once any more: emptying it sends every visitor to WordPress in the same minute. The paced refresh rebuilds the site gradually instead."
 msgstr "अपडेट, प्लगइन सक्रियण, थीम और मेनू परिवर्तन अब कभी भी कैश को एक साथ खाली नहीं करते हैं: इसे खाली करने से प्रत्येक विज़िटर उसी मिनट में WordPress पर पहुँच जाता है। इसके बजाय गतिबद्ध रीफ़्रेश साइट को धीरे-धीरे पुनः बनाता है।"
 
-#: includes/class-admin.php:741
+#: includes/class-admin.php:766
 msgid "Pages refreshed per minute"
 msgstr "प्रति मिनट रीफ़्रेश किए गए पृष्ठ"
 
-#: includes/class-admin.php:742
+#: includes/class-admin.php:767
 msgid "The refresh always reaches the end of the site; this only sets its pace."
 msgstr "रीफ़्रेश हमेशा साइट के अंत तक पहुँचता है; यह केवल इसकी गति निर्धारित करता है।"
 
-#: includes/class-admin.php:750
+#: includes/class-admin.php:775
 msgid "Pause the refresh above this server load"
 msgstr "इस सर्वर लोड से अधिक होने पर रीफ़्रेश रोकें"
 
-#: includes/class-admin.php:751
+#: includes/class-admin.php:776
 msgid "The one-minute load average. 0 means 1.5 × the number of CPU cores."
 msgstr "एक मिनट का औसत लोड। 0 का अर्थ है CPU कोर की संख्या का 1.5 गुना।"
 
-#: includes/class-admin.php:759
+#: includes/class-admin.php:784
 msgid "After a comment"
 msgstr "टिप्पणी के बाद"
 
-#: includes/class-admin.php:760
+#: includes/class-admin.php:785
 msgid "Clear a post’s page when a comment on it is approved"
 msgstr "किसी पोस्ट पर टिप्पणी स्वीकृत होने पर उसका पृष्ठ साफ़ करें"
 
-#: includes/class-admin.php:761
+#: includes/class-admin.php:786
 msgid "Turn this off on a very busy comment section, where it can clear the same page hundreds of times an hour."
 msgstr "अत्यधिक व्यस्त टिप्पणी अनुभाग में इसे बंद करें, जहाँ यह एक ही पृष्ठ को प्रति घंटे सैकड़ों बार साफ़ कर सकता है।"
 
-#: includes/class-admin.php:776
+#: includes/class-admin.php:801
 msgid "Never cache these"
 msgstr "इन्हें कभी भी कैश न करें"
 
-#: includes/class-admin.php:777
+#: includes/class-admin.php:802
 msgid "Sensible WordPress and WooCommerce defaults are always applied — cart, checkout, my-account and any signed-in session are never cached, whatever is below."
 msgstr "WordPress और WooCommerce के उचित डिफ़ॉल्ट हमेशा लागू किए जाते हैं — नीचे चाहे कुछ भी हो, cart, checkout, my-account और किसी भी साइन-इन सत्र को कभी भी कैश नहीं किया जाता है।"
 
-#: includes/class-admin.php:783
+#: includes/class-admin.php:808
 #: includes/class-status.php:222
 msgid "Addresses"
 msgstr "पते"
 
-#: includes/class-admin.php:784
+#: includes/class-admin.php:809
 msgid "One path per line, for example <code>/basket</code>. A trailing <code>*</code> matches everything under it."
 msgstr "प्रति पंक्ति एक पथ, उदाहरण के लिए <code>/basket</code>। अंत में दिया गया <code>*</code> इसके अंतर्गत आने वाली हर चीज़ से मेल खाता है।"
 
-#: includes/class-admin.php:792
+#: includes/class-admin.php:817
 msgid "Query parameters"
 msgstr "क्वेरी पैरामीटर"
 
-#: includes/class-admin.php:793
+#: includes/class-admin.php:818
 msgid "A page carrying one of these is never cached — for example a one-time preview token."
 msgstr "इनमें से किसी एक को रखने वाला पृष्ठ कभी भी कैश नहीं किया जाता है — उदाहरण के लिए एक बार इस्तेमाल होने वाला पूर्वावलोकन टोकन।"
 
-#: includes/class-admin.php:801
+#: includes/class-admin.php:826
 msgid "Cookies"
 msgstr "कुकीज़"
 
-#: includes/class-admin.php:802
+#: includes/class-admin.php:827
 msgid "A visitor carrying one of these is always served a fresh page."
 msgstr "इनमें से कोई एक रखने वाले विज़िटर को हमेशा एक नया पृष्ठ दिखाया जाता है।"
 
-#: includes/class-admin.php:831
+#: includes/class-admin.php:856
 msgid "Every cached page has been discarded. They will be rebuilt as visitors arrive."
 msgstr "प्रत्येक कैश किया गया पृष्ठ हटा दिया गया है। आगंतुकों के आने पर उन्हें फिर से बनाया जाएगा।"
 
-#: includes/class-admin.php:857
+#: includes/class-admin.php:882
 msgid "The object cache is installed, but it is not storing anything."
 msgstr "ऑब्जेक्ट कैश स्थापित है, लेकिन यह कुछ भी संग्रहीत नहीं कर रहा है।"
 
-#: includes/class-admin.php:872
+#: includes/class-admin.php:897
 msgid "The page cache is on, but pages are not being stored yet."
 msgstr "पेज कैश सक्रिय है, लेकिन पेज अभी संग्रहीत नहीं किए जा रहे हैं।"
 
-#: includes/class-admin.php:873
+#: includes/class-admin.php:898
 msgid "WordPress has not loaded the page-cache drop-in yet. It starts on the next page load; if it does not, check that WP_CACHE is true in wp-config.php."
 msgstr "WordPress ने अभी तक पेज-कैश ड्रॉप-इन लोड नहीं किया है। यह अगले पेज लोड पर शुरू होगा; यदि ऐसा नहीं होता है, तो जांचें कि wp-config.php में WP_CACHE की वैल्यू true है।"
 
-#: includes/class-admin.php:882
+#: includes/class-admin.php:907
 msgid "The object cache is on, but this server has no Redis support."
 msgstr "ऑब्जेक्ट कैश चालू है, लेकिन इस सर्वर में Redis समर्थन नहीं है।"
 
-#: includes/class-admin.php:883
+#: includes/class-admin.php:908
 msgid "The phpredis extension is not installed, so the drop-in cannot be used and WordPress is falling back to its own in-memory cache. Ask your host to enable phpredis."
 msgstr "phpredis एक्सटेंशन इंस्टॉल नहीं है, इसलिए drop-in का उपयोग नहीं किया जा सकता है और WordPress अपने स्वयं के इन-मेमोरी कैश पर वापस जा रहा है। अपने होस्ट से phpredis को सक्षम करने के लिए कहें।"
 
-#: includes/class-admin.php:891
+#: includes/class-admin.php:916
 msgid "Nothing is being cached."
 msgstr "कुछ भी कैश नहीं किया जा रहा है।"
 
-#: includes/class-admin.php:892
+#: includes/class-admin.php:917
 msgid "Both caches are switched off, so this plugin is not making the site any faster."
 msgstr "दोनों कैश बंद हैं, इसलिए यह प्लगइन साइट को तेज़ नहीं बना रहा है।"
 
-#: includes/class-admin.php:899
+#: includes/class-admin.php:924
 msgid "Caching is active on this site."
 msgstr "इस साइट पर कैशिंग सक्रिय है।"
 
-#: includes/class-admin.php:934
+#: includes/class-admin.php:959
 msgid "Redis refused the username or password. Check the Redis credentials in wp-config.php or on this screen."
 msgstr "Redis ने उपयोगकर्ता नाम या पासवर्ड अस्वीकार कर दिया। wp-config.php में या इस स्क्रीन पर Redis क्रेडेंशियल की जाँच करें।"
 
-#: includes/class-admin.php:936
+#: includes/class-admin.php:961
 msgid "Redis accepted the login but does not allow this site to store its keys. The Redis user needs permission for this site's key prefix."
 msgstr "Redis ने लॉगिन स्वीकार कर लिया है लेकिन इस साइट को अपनी कुंजियों को संग्रहीत करने की अनुमति नहीं देता है। Redis उपयोगकर्ता को इस साइट के कुंजी उपसर्ग के लिए अनुमति की आवश्यकता है।"
 
-#: includes/class-admin.php:938
+#: includes/class-admin.php:963
 msgid "Redis refused the database number. Check the Redis database setting."
 msgstr "Redis ने डेटाबेस संख्या को अस्वीकार कर दिया। कृपया Redis डेटाबेस सेटिंग की जाँच करें।"
 
-#: includes/class-admin.php:940
+#: includes/class-admin.php:965
 msgid "Redis is out of memory and is refusing new data."
 msgstr "Redis में मेमोरी समाप्त हो गई है और यह नए डेटा को अस्वीकार कर रहा है।"
 
-#: includes/class-admin.php:942
+#: includes/class-admin.php:967
 msgid "The phpredis extension is not installed, so WordPress is using its own in-memory cache. Ask your host to enable phpredis."
 msgstr "phpredis एक्सटेंशन इंस्टॉल नहीं है, इसलिए WordPress अपने स्वयं के इन-मेमोरी कैश का उपयोग कर रहा है। अपने होस्ट से phpredis सक्षम करने के लिए कहें।"
 
-#: includes/class-admin.php:944
+#: includes/class-admin.php:969
 msgid "WP_REDIS_DISABLED is set in wp-config.php, so the object cache is switched off."
 msgstr "wp-config.php में WP_REDIS_DISABLED सेट है, इसलिए ऑब्जेक्ट कैश बंद है।"
 
-#: includes/class-admin.php:946
+#: includes/class-admin.php:971
 msgid "The Redis server could not be reached. Check the Redis host and port, and that Redis is running."
 msgstr "Redis सर्वर से संपर्क नहीं किया जा सका। Redis होस्ट और पोर्ट की जाँच करें, और सुनिश्चित करें कि Redis चल रहा है।"
 
-#: includes/class-admin.php:948
+#: includes/class-admin.php:973
 msgid "Redis did not return the value that was just written to it. Check the Redis server's logs."
 msgstr "Redis ने वह मान वापस नहीं किया जो अभी इसमें लिखा गया था। Redis सर्वर के लॉग की जाँच करें।"
 
-#: includes/class-admin.php:963
+#: includes/class-admin.php:988
 #: includes/class-status.php:137
 msgid "Pages are served by"
 msgstr "पृष्ठ इनके द्वारा प्रस्तुत किए जाते हैं"
 
-#: includes/class-admin.php:965
+#: includes/class-admin.php:990
 msgid "LiteSpeed — pages are cached by the web server"
 msgstr "LiteSpeed — पृष्ठ वेब सर्वर द्वारा कैश किए जाते हैं"
 
-#: includes/class-admin.php:969
+#: includes/class-admin.php:994
 msgid "Pages stored on disk"
 msgstr "डिस्क पर संग्रहीत पृष्ठ"
 
-#: includes/class-admin.php:973
+#: includes/class-admin.php:998
 msgid "Redis support"
 msgstr "Redis समर्थन"
 
-#: includes/class-admin.php:975
+#: includes/class-admin.php:1000
 msgid "phpredis is installed"
 msgstr "phpredis स्थापित है"
 
-#: includes/class-admin.php:976
+#: includes/class-admin.php:1001
 msgid "phpredis is not installed"
 msgstr "phpredis स्थापित नहीं है"
 
-#: includes/class-admin.php:979
+#: includes/class-admin.php:1004
 msgid "Page lifetime"
 msgstr "पृष्ठ जीवनकाल"
 
-#: includes/class-admin.php:1055
+#: includes/class-admin.php:1080
 msgid "You are not allowed to purge the cache."
 msgstr "आपको कैश खाली करने की अनुमति नहीं है।"
 
-#: includes/class-admin.php:1061
+#: includes/class-admin.php:1086
 msgid "Cache purge requested."
 msgstr "कैश पर्ज करने का अनुरोध किया गया।"
 
-#: includes/class-admin.php:1089
+#: includes/class-admin.php:1114
 msgid "Zinn® Cache: another object-cache drop-in is installed, so the Redis object cache is not managed by this plugin."
 msgstr "Zinn® Cache: एक अन्य object-cache drop-in स्थापित है, इसलिए Redis ऑब्जेक्ट कैश इस प्लगइन द्वारा प्रबंधित नहीं है।"
 
-#: includes/class-admin.php:1103
+#: includes/class-admin.php:1128
 msgid "detected"
 msgstr "पहचाना गया"
 
-#: includes/class-admin.php:1104
+#: includes/class-admin.php:1129
 msgid "not detected"
 msgstr "पहचाना नहीं गया"
 
-#: includes/class-admin.php:1108
+#: includes/class-admin.php:1133
 msgid "phpredis extension missing"
 msgstr "phpredis एक्सटेंशन मौजूद नहीं है"
 
-#: includes/class-admin.php:1110
+#: includes/class-admin.php:1135
 msgid "installed, not storing anything"
 msgstr "स्थापित, कुछ भी संग्रहीत नहीं कर रहा है"
 
-#: includes/class-admin.php:1112
+#: includes/class-admin.php:1137
 msgid "active, managed by your host"
 msgstr "सक्रिय, आपके होस्ट द्वारा प्रबंधित"
 
-#: includes/class-admin.php:1114
+#: includes/class-admin.php:1139
 msgid "active"
 msgstr "सक्रिय"
 
-#: includes/class-admin.php:1116
+#: includes/class-admin.php:1141
 msgid "inactive"
 msgstr "निष्क्रिय"
 
-#: includes/class-admin.php:1121
+#: includes/class-admin.php:1146
 msgid "LiteSpeed cache:"
 msgstr "LiteSpeed कैश:"
 
-#: includes/class-admin.php:1123
+#: includes/class-admin.php:1148
 msgid "Redis object cache:"
 msgstr "Redis ऑब्जेक्ट कैश:"
 
@@ -2668,7 +2696,7 @@ msgstr "व्हाइट-लेबल मोड अक्षम किया �
 
 #: includes/freemius-strings.php:868
 #: includes/freemius-strings.php:3739
-#: includes/mcp-kit/class-server.php:354
+#: includes/mcp-kit/class-oauth.php:1206
 msgid "Disconnect"
 msgstr "डिस्कनेक्ट करें"
 
@@ -5595,54 +5623,70 @@ msgstr "%s पहले"
 msgid "The action could not be completed. Try again, and if it keeps failing, contact the site administrator."
 msgstr "कार्रवाई पूरी नहीं हो सकी। पुन: प्रयास करें, और यदि विफलता जारी रहती है, तो साइट व्यवस्थापक से संपर्क करें।"
 
-#: includes/mcp-kit/class-oauth.php:726
-#: includes/mcp-kit/class-oauth.php:737
+#: includes/mcp-kit/class-oauth.php:727
+#: includes/mcp-kit/class-oauth.php:738
 msgid "Connect an AI app"
 msgstr "एक AI ऐप कनेक्ट करें"
 
-#: includes/mcp-kit/class-oauth.php:739
-#: includes/mcp-kit/class-oauth.php:745
-#: includes/mcp-kit/class-oauth.php:786
+#: includes/mcp-kit/class-oauth.php:740
+#: includes/mcp-kit/class-oauth.php:746
+#: includes/mcp-kit/class-oauth.php:787
 msgid "This connection request has expired. Go back to the app and start connecting again."
 msgstr "इस कनेक्शन अनुरोध की समय-सीमा समाप्त हो गई है। ऐप पर वापस जाएँ और फिर से कनेक्ट करना शुरू करें।"
 
 #. translators: 1: the AI app's name, 2: the plugin's MCP server name, 3: the WordPress user's display name.
-#: includes/mcp-kit/class-oauth.php:753
+#: includes/mcp-kit/class-oauth.php:754
 #, php-format
 msgid "%1$s is asking to use %2$s on this site as %3$s. It can do only what your WordPress account is allowed to do, and you can disconnect it at any time from the AI agents (MCP) settings."
 msgstr "%1$s इस साइट पर %3$s के रूप में %2$s का उपयोग करने का अनुरोध कर रहा है। यह केवल वही कर सकता है जो आपके WordPress खाते को करने की अनुमति है, और आप इसे किसी भी समय AI एजेंट (MCP) सेटिंग्स से डिस्कनेक्ट कर सकते हैं।"
 
 #. translators: 1: the AI app's name, 2: a domain name.
-#: includes/mcp-kit/class-oauth.php:756
+#: includes/mcp-kit/class-oauth.php:757
 #, php-format
 msgid "%1$s identified itself from %2$s."
 msgstr "%1$s ने %2$s से अपनी पहचान बताई।"
 
 #. translators: 1: the AI app's name, 2: a domain name.
-#: includes/mcp-kit/class-oauth.php:759
+#: includes/mcp-kit/class-oauth.php:760
 #, php-format
 msgid "%1$s registered itself automatically. Only continue if you started this from %2$s."
 msgstr "%1$s ने स्वचालित रूप से अपना पंजीकरण कर लिया है। यदि आपने इसे %2$s से शुरू किया है, तभी जारी रखें।"
 
-#: includes/mcp-kit/class-oauth.php:763
+#: includes/mcp-kit/class-oauth.php:764
 msgid "Your account cannot use these tools on this site. Ask an administrator."
 msgstr "आपका खाता इस साइट पर इन उपकरणों का उपयोग नहीं कर सकता है। किसी व्यवस्थापक से पूछें।"
 
 #. translators: %s: a domain name.
-#: includes/mcp-kit/class-oauth.php:766
+#: includes/mcp-kit/class-oauth.php:767
 #, php-format
 msgid "After you answer you will go back to %s."
 msgstr "उत्तर देने के बाद आप %s पर वापस चले जाएंगे।"
 
 #. translators: %s: the AI app's name.
-#: includes/mcp-kit/class-oauth.php:771
+#: includes/mcp-kit/class-oauth.php:772
 #, php-format
 msgid "Allow %s"
 msgstr "%s की अनुमति दें"
 
-#: includes/mcp-kit/class-oauth.php:772
+#: includes/mcp-kit/class-oauth.php:773
 msgid "Do not allow"
 msgstr "अनुमति न दें"
+
+#: includes/mcp-kit/class-oauth.php:1194
+msgid "Claude and ChatGPT: sign in instead"
+msgstr "Claude और ChatGPT: इसके बजाय साइन इन करें"
+
+#: includes/mcp-kit/class-oauth.php:1195
+msgid "Add the connection address as a custom connector in Claude, or as a custom MCP server in ChatGPT. They open this site so you can approve them; no password to copy."
+msgstr "कनेक्शन का पता Claude में एक कस्टम कनेक्टर के रूप में, या ChatGPT में एक कस्टम MCP सर्वर के रूप में जोड़ें। वे इस साइट को खोलते हैं ताकि आप उन्हें स्वीकृति दे सकें; कॉपी करने के लिए कोई पासवर्ड नहीं है।"
+
+#: includes/mcp-kit/class-oauth.php:1197
+msgid "AI apps connected to your account:"
+msgstr "आपके खाते से जुड़े AI ऐप्स:"
+
+#: includes/mcp-kit/class-oauth.php:1212
+msgid "Other AI apps: an application password"
+msgstr "अन्य एआई ऐप्स: एक एप्लिकेशन पासवर्ड"
 
 #: includes/mcp-kit/class-rest-bridge.php:351
 msgid "A required value is missing or has the wrong form. Check the ability's input schema."
@@ -5652,61 +5696,45 @@ msgstr "एक आवश्यक मान अनुपलब्ध है य�
 msgid "The site refused the request."
 msgstr "साइट ने अनुरोध अस्वीकार कर दिया।"
 
-#: includes/mcp-kit/class-server.php:124
+#: includes/mcp-kit/class-server.php:131
 msgid "Unknown tool."
 msgstr "अज्ञात टूल।"
 
-#: includes/mcp-kit/class-server.php:323
+#: includes/mcp-kit/class-server.php:335
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "Claude, Cursor या VS Code जैसे AI सहायकों को MCP (Model Context Protocol) के माध्यम से इस साइट पर आपके लिए काम करने की अनुमति दें। वे एक WordPress उपयोगकर्ता के रूप में साइन इन करते हैं (Claude और ChatGPT को यहाँ स्वीकृत करके, अन्य एक एप्लिकेशन पासवर्ड के साथ) और केवल वही कर सकते हैं जो उस उपयोगकर्ता को करने की अनुमति है।"
 
-#: includes/mcp-kit/class-server.php:325
+#: includes/mcp-kit/class-server.php:337
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "AI एजेंटों के लिए WordPress 6.9 या बाद के संस्करण की आवश्यकता है। उनका उपयोग करने के लिए WordPress को अपडेट करें।"
 
-#: includes/mcp-kit/class-server.php:338
+#: includes/mcp-kit/class-server.php:350
 msgid "Connection address (MCP endpoint)"
 msgstr "कनेक्शन पता (MCP एंडपॉइंट)"
 
-#: includes/mcp-kit/class-server.php:342
-msgid "Claude and ChatGPT: sign in instead"
-msgstr "Claude और ChatGPT: इसके बजाय साइन इन करें"
-
-#: includes/mcp-kit/class-server.php:343
-msgid "Add the connection address as a custom connector in Claude, or as a custom MCP server in ChatGPT. They open this site so you can approve them; no password to copy."
-msgstr "कनेक्शन का पता Claude में एक कस्टम कनेक्टर के रूप में, या ChatGPT में एक कस्टम MCP सर्वर के रूप में जोड़ें। वे इस साइट को खोलते हैं ताकि आप उन्हें स्वीकृति दे सकें; कॉपी करने के लिए कोई पासवर्ड नहीं है।"
-
-#: includes/mcp-kit/class-server.php:345
-msgid "AI apps connected to your account:"
-msgstr "आपके खाते से जुड़े AI ऐप्स:"
-
-#: includes/mcp-kit/class-server.php:360
-msgid "Other AI apps: an application password"
-msgstr "अन्य एआई ऐप्स: एक एप्लिकेशन पासवर्ड"
-
-#: includes/mcp-kit/class-server.php:362
+#: includes/mcp-kit/class-server.php:356
 msgid "Create an application password for your user"
 msgstr "अपने उपयोगकर्ता के लिए एक ऐप्लिकेशन पासवर्ड बनाएं"
 
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:357
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "अपने उपयोगकर्ता नाम और उस पासवर्ड के साथ, इसे अपने AI ऐप की MCP सेटिंग्स में जोड़ें:"
 
-#: includes/mcp-kit/class-server.php:365
+#: includes/mcp-kit/class-server.php:359
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code: वही प्रविष्टि .vscode/mcp.json में \"servers\" के अंतर्गत रखें, \"mcpServers\" के अंतर्गत नहीं।"
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:369
+#: includes/mcp-kit/class-server.php:363
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "उपकरण जिनका उपयोग एक AI एजेंट यहाँ कर सकता है (%d):"
 
-#: includes/mcp-kit/class-server.php:380
+#: includes/mcp-kit/class-server.php:374
 msgid "User guide: AI agents and MCP"
 msgstr "उपयोगकर्ता गाइड: AI एजेंट्स और MCP"
 
-#: includes/mcp-kit/class-server.php:383
+#: includes/mcp-kit/class-server.php:377
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "डेवलपर दस्तावेज़: क्षमताएं, REST और MCP"
 

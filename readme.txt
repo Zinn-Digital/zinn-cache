@@ -7,7 +7,7 @@ Tags: cache, page cache, nginx, varnish, redis
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.13.2
+Stable tag: 1.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,17 +21,17 @@ It is installed for you on sites hosted with Zinn Digital® and works the same o
 
 **What it does**
 
-* **Page cache on any server.** On a LiteSpeed server it stamps `X-LiteSpeed-Cache-Control` and `X-LiteSpeed-Tag` headers so the web server serves full pages without hitting PHP or MySQL. On any other server it stores each complete page as a file under `wp-content/cache/zinn-cache/` and serves it from `advanced-cache.php` before WordPress loads (it sets `WP_CACHE` in `wp-config.php` while the page cache is on). Only visitors who are not signed in are served stored pages, and only addresses with no query string (tracking parameters such as `utm_source` are ignored). If the third-party LiteSpeed Cache plugin is present, page caching is deferred to it instead.
+* **Page cache on any server.** On LiteSpeed it stamps `X-LiteSpeed-Cache-Control` and `X-LiteSpeed-Tag` headers so the server serves full pages without PHP or MySQL. Elsewhere it stores each page as a file under `wp-content/cache/zinn-cache/` and serves it from `advanced-cache.php` before WordPress loads (it sets `WP_CACHE` in `wp-config.php` while on). Only signed-out visitors and addresses with no query string get stored pages (`utm_*` tracking parameters are ignored). If the LiteSpeed Cache plugin is active, page caching defers to it.
 * **Smart auto-purge.** When content changes — a post or page is saved, trashed or deleted, a comment is added or moderated, a taxonomy term is edited — only the affected pages and the listings they appear on (home, archives, categories, tags, author) are purged, on every cache layer: LiteSpeed by cache tag, the disk cache, nginx, Varnish, Apache and Cloudflare by address. A site-wide change starts the paced refresh described below. Mirroring purges to a control panel is described under External services.
-* **Redis object cache.** A one-click toggle installs a self-contained Redis object-cache drop-in (requires the phpredis extension), offloading repeated database reads. It signs in with a plain password or a Redis 6+ ACL username and password, honours the usual `WP_REDIS_*` constants (including an array `WP_REDIS_PASSWORD`, `WP_REDIS_PATH` and `WP_REDIS_MAXTTL`), and proves itself with a write-and-read round trip: if Redis refuses the login or the data, the settings screen says why. It never overwrites another caching plugin's drop-in, refreshes its own after an update, and falls back to an in-memory cache if Redis is unreachable. Choose the igbinary serializer (when installed) or PHP's own; switching between them is safe.
+* **Redis object cache.** A one-click toggle installs a self-contained Redis object-cache drop-in (requires phpredis) to offload repeated database reads. It signs in with a password or a Redis 6+ ACL user, honours the usual `WP_REDIS_*` constants, proves itself with a write-and-read round trip (and says why if Redis refuses), never overwrites another plugin's drop-in, and falls back to memory if Redis is unreachable. Serializer: igbinary or PHP's own; switching is safe.
 * **Host-managed object cache.** A host that installs this drop-in for its customers (as Zinn Digital® does) defines `ZINN_CACHE_MANAGED_OBJECT_CACHE`; the plugin then never removes it and shows the cache as managed. A host whose Redis users may not run `SCAN` can define `ZINN_CACHE_FLUSH_SOCKET`, the path of a local helper that deletes only the calling site's keys, so "Flush cache" keeps working.
-* **Server caches in front of WordPress: nginx, Varnish, Apache.** Zinn® Cache detects an nginx `proxy_cache`/`fastcgi_cache`, Varnish, Apache `mod_cache` or LiteSpeed in front of the site and keeps its own disk cache out of the way. Tell it how to reach the cache and it purges changed pages there: nginx by a purge request (the `ngx_cache_purge` module), by deleting the cache files when WordPress can read the cache folder, or by writing the changed addresses to a folder your host's purger reads; Varnish by `PURGE` or `BAN`; Apache's disk cache by deleting the entry files. Signed-in visitors, excluded addresses and form posts are sent `Cache-Control: private, no-store`, so a server cache never keeps one person's page for the next.
+* **Server caches in front of WordPress: nginx, Varnish, Apache.** It detects an nginx `proxy_cache`/`fastcgi_cache`, Varnish, Apache `mod_cache` or LiteSpeed in front of the site, keeps its own disk cache out of the way and purges changed pages there: nginx by purge request (`ngx_cache_purge`), by deleting the cache files or through a folder your host's purger reads; Varnish by `PURGE` or `BAN`; Apache by deleting the entry files. Signed-in visitors, excluded addresses and form posts get `Cache-Control: private, no-store`.
 * **Cloudflare purge.** With a zone ID and an API token limited to Cache Purge, changed pages are purged from Cloudflare's edge by address, in batches, from WP-Cron so editors never wait on it. Emptying the whole zone is off unless you allow it.
 * **Paced refresh instead of "purge everything".** A site-wide change (an update, a plugin, the theme, a menu or a site setting) no longer empties the cache at once. Zinn® Cache refreshes a batch a minute instead (100 pages by default), newest first, to the end, and pauses while the server is busy. "Empty all now" is still there when you want it.
 * **Status screen and per-address purge.** One screen shows what serves your pages, what the last check saw in front of the site, each cache's size where readable, the purge queue, the paced refresh and recent purges with each layer's answer. Purge any address, sample the hit ratio, or start and stop a refresh.
 * **Purge from the admin bar, even on a phone.** Purge this page or everything in one click; on phones the menu is an icon.
 * **Autosave and an activity log.** Settings save a moment after each change (the Save changes button stays). The Status screen lists the last 100 changes: who changed which setting (by name, never its value), who emptied the whole cache and when a paced refresh started.
-* **Lighter pages.** Control the WordPress Heartbeat, show text at once while Google Fonts load (`display=swap`), connect early to the servers your pages use, and serve images, CSS, JavaScript and fonts from a pull CDN address.
+* **Lighter pages.** Lazy-load images, iframes and videos below the fold (native, no JavaScript; `data-no-lazy` opts out), control the WordPress Heartbeat, show text at once while Google Fonts load (`display=swap`), connect early to the servers your pages use, and serve images, CSS, JavaScript and fonts from a pull CDN address.
 * **Safe cache exclusions.** Sensible WordPress, WooCommerce and Easy Digital Downloads defaults: cart, checkout, my-account, REST/AJAX, preview, search and logged-in or session-cookie requests are never cached. Extra path, query-key, and cookie-prefix rules can be added per site.
 
 **Remote purging**
@@ -237,6 +237,9 @@ The object cache is optional. If the phpredis extension is missing the toggle is
 With WP-CLI: `wp zinn-cache purge all` empties every cached page, `wp zinn-cache purge url https://example.com/pricing/` (or just `/pricing/`) empties those pages, and `wp zinn-cache purge post 42` empties a post's page and the lists it appears on. Each prints how many stored pages it removed. On a LiteSpeed server the purge is sent to the server with the next request, which the command makes itself.
 
 == Changelog ==
+
+= 1.14.0 =
+* Lazy-loading (Lighter pages): images further down the page, iframes and embeds load only when the visitor scrolls to them, and videos do not download before they are played. The first images on a page still load at once and the first is fetched first. Native browser lazy-loading, no JavaScript added.
 
 = 1.13.2 =
 * The readme states 58 bundled languages (pt_PT, ANS-259; W012).
