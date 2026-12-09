@@ -362,7 +362,22 @@ final class Purge_Controller {
 	private function plan_for_post( WP_Post $post ): array {
 		$post_id = (int) $post->ID;
 
-		$urls = array( home_url( '/' ) );
+		// WPML: the home page of the post's own language too (each language has its own address).
+		// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own documented filters.
+		$wpml_languages = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) );
+		$wpml_details   = apply_filters( 'wpml_post_language_details', null, $post_id );
+		// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		$post_language = is_array( $wpml_details ) && isset( $wpml_details['language_code'] ) ? (string) $wpml_details['language_code'] : '';
+		$urls          = Purge_Planner::home_urls( home_url( '/' ), $wpml_languages, $post_language );
+
+		/**
+		 * Extend the home pages purged when a post changes (a landing page, a language switcher home).
+		 *
+		 * @param string[] $home_urls Home page addresses about to be purged.
+		 * @param int      $post_id   The post that changed.
+		 */
+		$extra = apply_filters( 'zinn_cache_post_change_home_urls', $urls, $post_id );
+		$urls  = is_array( $extra ) ? array_values( array_filter( array_map( 'strval', $extra ) ) ) : $urls;
 
 		$permalink = get_permalink( $post_id );
 		if ( is_string( $permalink ) ) {

@@ -209,18 +209,43 @@ final class Frontend_Tweaks {
 		}
 		$exclude = array_values( array_filter( array_map( 'trim', $exclude ) ) );
 		$pattern = '#(?:https?:)?//' . preg_quote( $host, '#' ) . '(/(?:wp-content|wp-includes)/[^"\'\s<>()]+?\.(?:' . self::STATIC_TYPES . ')(?:\?[^"\'\s<>()]*)?)(?=["\'\s<>(),])#i';
-		$out     = preg_replace_callback(
-			$pattern,
-			static function ( array $m ) use ( $cdn, $exclude ): string {
-				foreach ( $exclude as $needle ) {
-					if ( str_contains( $m[0], $needle ) ) {
-						return $m[0];
-					}
+		$swap    = static function ( array $m ) use ( $cdn, $exclude ): string {
+			foreach ( $exclude as $needle ) {
+				if ( Exclusions::needle_matches( $m[0], $needle ) ) {
+					return $m[0];
 				}
-				return $cdn . $m[1];
-			},
-			$html
-		);
-		return is_string( $out ) ? $out : $html;
+			}
+			return $cdn . $m[1];
+		};
+		// Split into tags and text, so a tag carrying the avoid class is passed over whole.
+		$parts = preg_split( '/(<[a-z][^>]*>)/i', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		if ( ! is_array( $parts ) ) {
+			return $html;
+		}
+		$result = '';
+		foreach ( $parts as $part ) {
+			if ( '<' === substr( $part, 0, 1 ) && self::has_avoid_class( $part ) ) {
+				$result .= $part;
+				continue;
+			}
+			$moved   = preg_replace_callback( $pattern, $swap, $part );
+			$result .= is_string( $moved ) ? $moved : $part;
+		}
+		return $result;
+	}
+
+	/**
+	 * Whether a tag carries the class that keeps it off the CDN: `zinn-no-cdn`, or `avoid-wphbcdn`
+	 * (the Hummingbird class, so moving here needs no edit to content).
+	 *
+	 * @param string $tag One opening tag.
+	 * @return bool
+	 */
+	private static function has_avoid_class( string $tag ): bool {
+		if ( ! preg_match( '/\sclass\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $tag, $m ) ) {
+			return false;
+		}
+		$classes = preg_split( '/\s+/', trim( $m[1] . ( $m[2] ?? '' ) ) );
+		return is_array( $classes ) && ( in_array( 'zinn-no-cdn', $classes, true ) || in_array( 'avoid-wphbcdn', $classes, true ) );
 	}
 }

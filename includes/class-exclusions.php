@@ -125,6 +125,10 @@ final class Exclusions {
 	public static function build_rules( array $custom_uris = array(), array $custom_query = array(), array $custom_cookies = array() ): array {
 		$rules = self::default_rules();
 
+		// The advanced form (`regex:<pattern>`) is a pattern, not a path prefix: it is matched anywhere in the path.
+		$patterns                 = array_filter( $custom_uris, static fn( $uri ): bool => is_string( $uri ) && str_starts_with( $uri, 'regex:' ) );
+		$custom_uris              = array_diff( $custom_uris, $patterns );
+		$rules['uri_contains']    = array_values( array_unique( array_merge( $rules['uri_contains'], $patterns ) ) );
 		$rules['uri_prefixes']    = array_values( array_unique( array_merge( $rules['uri_prefixes'], $custom_uris ) ) );
 		$rules['query_keys']      = array_values( array_unique( array_merge( $rules['query_keys'], $custom_query ) ) );
 		$rules['cookie_prefixes'] = array_values( array_unique( array_merge( $rules['cookie_prefixes'], $custom_cookies ) ) );
@@ -151,7 +155,7 @@ final class Exclusions {
 		}
 
 		foreach ( ( $rules['uri_contains'] ?? array() ) as $needle ) {
-			if ( '' !== $needle && str_contains( $path, $needle ) ) {
+			if ( '' !== $needle && self::needle_matches( $path, $needle ) ) {
 				return true;
 			}
 		}
@@ -164,6 +168,31 @@ final class Exclusions {
 		}
 
 		return self::has_stateful_cookie( $cookie_names, $rules['cookie_prefixes'] ?? array() );
+	}
+
+	/**
+	 * Whether an exclusion keyword matches a subject.
+	 *
+	 * A plain keyword is a substring. The advanced form `regex:<pattern>` is a regular expression
+	 * (the pattern is written without delimiters). A broken pattern matches nothing: a typo in an
+	 * exclusion list never breaks a page.
+	 *
+	 * @param string $subject Address or path being tested.
+	 * @param string $needle  Keyword, or `regex:<pattern>`.
+	 * @return bool
+	 */
+	public static function needle_matches( string $subject, string $needle ): bool {
+		if ( ! str_starts_with( $needle, 'regex:' ) ) {
+			return '' !== $needle && str_contains( $subject, $needle );
+		}
+		$pattern = substr( $needle, 6 );
+		if ( '' === $pattern ) {
+			return false;
+		}
+		// The pattern is wrapped in a delimiter chosen so that it cannot occur inside it.
+		$regex = '~' . str_replace( '~', '\~', $pattern ) . '~u';
+		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A broken pattern must be silent: it matches nothing.
+		return 1 === @preg_match( $regex, $subject );
 	}
 
 	/**

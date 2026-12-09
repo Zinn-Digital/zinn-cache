@@ -7,7 +7,7 @@ Tags: cache, page cache, nginx, varnish, redis
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.16.2
+Stable tag: 1.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,6 +242,12 @@ The object cache is optional. If the phpredis extension is missing the toggle is
 With WP-CLI: `wp zinn-cache purge all` empties every cached page, `wp zinn-cache purge url https://example.com/pricing/` (or just `/pricing/`) empties those pages, and `wp zinn-cache purge post 42` empties a post's page and the lists it appears on. Each prints how many stored pages it removed. On a LiteSpeed server the purge is sent to the server with the next request, which the command makes itself.
 
 == Changelog ==
+
+= 1.17.0 =
+* Keep one image off the CDN with the class zinn-no-cdn (the Hummingbird class avoid-wphbcdn works too).
+* Advanced exclusions: a line starting regex: matches by pattern, in the CDN list and in the never-cache addresses.
+* Multisite: subsites use the network Cloudflare token (ZINN_CACHE_CLOUDFLARE_API_TOKEN or the network option), so each only sets its zone.
+* WPML: a post change also purges the home page of its own language; new filter zinn_cache_post_change_home_urls.
 
 = 1.16.2 =
 * Tested up to WordPress 7.2.

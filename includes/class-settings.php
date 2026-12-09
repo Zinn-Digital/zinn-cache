@@ -27,6 +27,11 @@ final class Settings {
 	public const OPTION = 'zinn_cache_settings';
 
 	/**
+	 * Network option holding the Cloudflare API token every subsite may use (multisite).
+	 */
+	public const NETWORK_TOKEN_OPTION = 'zinn_cache_network_cloudflare_token';
+
+	/**
 	 * Minimum acceptable full-page cache TTL, in seconds.
 	 */
 	public const TTL_MIN = 60;
@@ -335,7 +340,35 @@ final class Settings {
 			$stored = array();
 		}
 
-		return array_merge( self::defaults(), $stored );
+		$settings = array_merge( self::defaults(), $stored );
+
+		if ( function_exists( 'is_multisite' ) && is_multisite() ) {
+			$network = defined( 'ZINN_CACHE_CLOUDFLARE_API_TOKEN' ) ? (string) constant( 'ZINN_CACHE_CLOUDFLARE_API_TOKEN' ) : (string) get_site_option( self::NETWORK_TOKEN_OPTION, '' );
+			return self::with_network_token( $settings, true, $network );
+		}
+
+		return $settings;
+	}
+
+	/**
+	 * Let a multisite subsite use the network's Cloudflare API token, so each subsite only
+	 * names its own zone. A token typed on the subsite always wins. Pure.
+	 *
+	 * The token comes from the `ZINN_CACHE_CLOUDFLARE_API_TOKEN` constant (wp-config.php) or, failing
+	 * that, the network option `zinn_cache_network_cloudflare_token` (set with
+	 * `wp site option update` / `wp zinn-cache` on the network).
+	 *
+	 * @param array<string,mixed> $settings    Settings of the current site.
+	 * @param bool                $multisite   Whether this is a multisite network.
+	 * @param string              $network_raw The network-level token, uncleaned.
+	 * @return array<string,mixed>
+	 */
+	public static function with_network_token( array $settings, bool $multisite, string $network_raw ): array {
+		if ( ! $multisite || '' !== (string) ( $settings['cloudflare_api_token'] ?? '' ) ) {
+			return $settings;
+		}
+		$settings['cloudflare_api_token'] = (string) preg_replace( '/[^A-Za-z0-9_\-]/', '', $network_raw );
+		return $settings;
 	}
 
 	/**

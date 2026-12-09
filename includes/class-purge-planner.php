@@ -99,6 +99,31 @@ final class Purge_Planner {
 	}
 
 	/**
+	 * The home pages a post change must purge: the site home, plus (WPML) the home page of the
+	 * post's own language, or of every language when the post's language is unknown. Pure.
+	 *
+	 * @param string                                $home      The site home URL.
+	 * @param array<string,array{url?:string}>|null $languages WPML active languages keyed by code (`wpml_active_languages`), or empty.
+	 * @param string                                $post_lang The post's language code, or ''.
+	 * @return string[]
+	 */
+	public static function home_urls( string $home, $languages, string $post_lang ): array {
+		$urls = array( $home );
+		if ( ! is_array( $languages ) ) {
+			return $urls;
+		}
+		foreach ( $languages as $code => $language ) {
+			if ( '' !== $post_lang && (string) $code !== $post_lang ) {
+				continue;
+			}
+			if ( is_array( $language ) && ! empty( $language['url'] ) && is_string( $language['url'] ) ) {
+				$urls[] = $language['url'];
+			}
+		}
+		return array_values( array_unique( $urls ) );
+	}
+
+	/**
 	 * Trim, drop fragments/empties, and de-duplicate a URL list.
 	 *
 	 * @param string[] $urls Raw URL list.
