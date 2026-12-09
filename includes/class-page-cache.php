@@ -158,6 +158,24 @@ final class Page_Cache {
 	}
 
 	/**
+	 * Whether a page is in the cache right now (the admin bar's "Identify cached pages").
+	 *
+	 * @param string $url Absolute URL of a front-end page.
+	 * @return bool
+	 */
+	public static function is_cached( string $url ): bool {
+		$parts = wp_parse_url( $url );
+		if ( ! is_array( $parts ) || empty( $parts['host'] ) ) {
+			return false;
+		}
+		$host_dir = self::host_dir( (string) $parts['host'] );
+		if ( '' === $host_dir ) {
+			return false;
+		}
+		return is_file( self::root() . '/pages/' . $host_dir . '/' . self::page_key( (string) ( $parts['path'] ?? '/' ) ) . '.html' );
+	}
+
+	/**
 	 * Delete the pages at these URLs.
 	 *
 	 * @param string[] $urls Absolute URLs.

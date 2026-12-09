@@ -91,9 +91,10 @@ final class Admin_Bar {
 	 * @param string $page_url    The front-end page being viewed, or '' in wp-admin.
 	 * @param string $return_url  Where to come back to after a purge.
 	 * @param string $purged      Which purge just ran ('page', 'all' or '').
+	 * @param ?bool  $cached      Whether this page is in the cache; null leaves the status line out.
 	 * @return array<int,array<string,mixed>> Arguments for `WP_Admin_Bar::add_node()`, parent first.
 	 */
-	public static function nodes( bool $allowed, string $page_url, string $return_url, string $purged ): array {
+	public static function nodes( bool $allowed, string $page_url, string $return_url, string $purged, ?bool $cached = null ): array {
 		if ( ! $allowed ) {
 			return array();
 		}
@@ -115,6 +116,14 @@ final class Admin_Bar {
 				),
 			),
 		);
+		if ( '' !== $page_url && null !== $cached ) {
+			$nodes[] = array(
+				'parent' => self::NODE,
+				'id'     => self::NODE . '-status',
+				'title'  => $cached ? esc_html__( 'This page is cached', 'zinn-cache' ) : esc_html__( 'This page is not cached yet', 'zinn-cache' ),
+				'meta'   => array( 'class' => $cached ? 'zinn-cache-is-cached' : 'zinn-cache-not-cached' ),
+			);
+		}
 		if ( '' !== $page_url ) {
 			$nodes[] = array(
 				'parent' => self::NODE,
@@ -161,7 +170,7 @@ final class Admin_Bar {
 	 */
 	public function menu( $bar ): void {
 		$current = self::current_url();
-		foreach ( self::nodes( self::allowed(), is_admin() ? '' : $current, $current, self::purged_flag() ) as $node ) {
+		foreach ( self::nodes( self::allowed(), is_admin() ? '' : $current, $current, self::purged_flag(), is_admin() ? null : Page_Cache::is_cached( $current ) ) as $node ) {
 			$bar->add_node( $node );
 		}
 	}
