@@ -7,7 +7,7 @@ Tags: cache, page cache, nginx, varnish, redis
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.17.1
+Stable tag: 1.17.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,6 +242,10 @@ The object cache is optional. If the phpredis extension is missing the toggle is
 With WP-CLI: `wp zinn-cache purge all` empties every cached page, `wp zinn-cache purge url https://example.com/pricing/` (or just `/pricing/`) empties those pages, and `wp zinn-cache purge post 42` empties a post's page and the lists it appears on. Each prints how many stored pages it removed. On a LiteSpeed server the purge is sent to the server with the next request, which the command makes itself.
 
 == Changelog ==
+
+= 1.17.2 =
+* Exclusions: one search box finds any exclusion (cart, cookie, query parameter, built in or yours) and says when nothing matches.
+* The two admin bar strings added in 1.17.1 are now translated in every language.
 
 = 1.17.1 =
 * The admin bar now says whether the page you are viewing is cached ("This page is cached" or "This page is not cached yet").

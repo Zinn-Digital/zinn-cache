@@ -86,6 +86,12 @@ final class Admin {
 			return;
 		}
 		wp_enqueue_script( 'zinn-cache-status', plugins_url( 'assets/status.js', ZINN_CACHE_FILE ), array(), ZINN_CACHE_VERSION, true );
+		wp_enqueue_script( 'zinn-cache-exclsearch', plugins_url( 'assets/exclusions-search.js', ZINN_CACHE_FILE ), array(), ZINN_CACHE_VERSION, true );
+		wp_add_inline_script(
+			'zinn-cache-exclsearch',
+			'window.zinnCacheExclSearch = ' . wp_json_encode( self::exclusion_search_strings() ) . ';',
+			'before'
+		);
 		wp_add_inline_script(
 			'zinn-cache-status',
 			'window.zinnCacheStatus = ' . wp_json_encode( self::status_strings() ) . ';',
@@ -810,12 +816,56 @@ final class Admin {
 	}
 
 	/**
+	 * The words for the exclusion search box.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function exclusion_search_strings(): array {
+		return array(
+			'label' => __( 'Search every exclusion', 'zinn-cache' ),
+			/* translators: %d: number of exclusions found. */
+			'found' => __( '%d found', 'zinn-cache' ),
+			'none'  => __( 'Nothing matches: that address, parameter or cookie is not excluded.', 'zinn-cache' ),
+		);
+	}
+
+	/**
+	 * One box that searches the built-in and the site's own exclusions together (the script fills it in).
+	 *
+	 * @return string
+	 */
+	public static function exclusion_search_html(): string {
+		$groups  = array(
+			'address' => __( 'address', 'zinn-cache' ),
+			'query'   => __( 'query parameter', 'zinn-cache' ),
+			'cookie'  => __( 'cookie', 'zinn-cache' ),
+		);
+		$sources = array(
+			'built-in' => __( 'built in', 'zinn-cache' ),
+			'yours'    => __( 'yours', 'zinn-cache' ),
+		);
+		$entries = array();
+		foreach ( Exclusions::entries( Settings::get() ) as $e ) {
+			$entries[] = array(
+				'value'       => $e['value'],
+				'groupLabel'  => $groups[ $e['group'] ],
+				'sourceLabel' => $sources[ $e['source'] ],
+			);
+		}
+		return '<div class="zinn-cache-exclsearch" data-zinn-cache-exclsearch="1" data-entries="' . esc_attr( (string) wp_json_encode( $entries ) ) . '"></div>';
+	}
+
+	/**
 	 * What is never cached.
 	 *
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function exclusion_fields(): array {
 		return array(
+			array(
+				'type' => 'html',
+				'html' => self::exclusion_search_html(),
+			),
 			array(
 				'type'        => 'heading',
 				'label'       => __( 'Never cache these', 'zinn-cache' ),

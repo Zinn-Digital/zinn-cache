@@ -115,6 +115,46 @@ final class Exclusions {
 	}
 
 	/**
+	 * Every exclusion that applies to the site, flat, for the one search box on the Exclusions tab.
+	 *
+	 * Built-ins first, then the site's own, per list. A value that is both built-in and typed by the
+	 * site is listed once, as built-in.
+	 *
+	 * @param array<string,mixed> $settings The plugin settings (`exclude_uris`, `exclude_query_keys`, `exclude_cookies`).
+	 * @return array<int,array{group:string,source:string,value:string}>
+	 */
+	public static function entries( array $settings ): array {
+		$rules = self::default_rules();
+		$lists = array(
+			'address' => array( array_merge( $rules['uri_prefixes'], $rules['uri_contains'] ), (array) ( $settings['exclude_uris'] ?? array() ) ),
+			'query'   => array( $rules['query_keys'], (array) ( $settings['exclude_query_keys'] ?? array() ) ),
+			'cookie'  => array( $rules['cookie_prefixes'], (array) ( $settings['exclude_cookies'] ?? array() ) ),
+		);
+		$out   = array();
+		foreach ( $lists as $group => $pair ) {
+			$seen = array();
+			foreach ( array(
+				'built-in' => $pair[0],
+				'yours'    => $pair[1],
+			) as $source => $values ) {
+				foreach ( $values as $value ) {
+					$value = is_string( $value ) ? trim( $value ) : '';
+					if ( '' === $value || isset( $seen[ $value ] ) ) {
+						continue;
+					}
+					$seen[ $value ] = true;
+					$out[]          = array(
+						'group'  => $group,
+						'source' => $source,
+						'value'  => $value,
+					);
+				}
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * Merge the seeded defaults with site-specific custom entries.
 	 *
 	 * @param string[] $custom_uris     Extra path prefixes to exclude.
