@@ -7,7 +7,7 @@ Tags: cache, page cache, nginx, varnish, redis
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.17.3
+Stable tag: 1.17.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,6 +242,9 @@ The object cache is optional. If the phpredis extension is missing the toggle is
 With WP-CLI: `wp zinn-cache purge all` empties every cached page, `wp zinn-cache purge url https://example.com/pricing/` (or just `/pricing/`) empties those pages, and `wp zinn-cache purge post 42` empties a post's page and the lists it appears on. Each prints how many stored pages it removed. On a LiteSpeed server the purge is sent to the server with the next request, which the command makes itself.
 
 == Changelog ==
+
+= 1.17.4 =
+* Cloudflare Development Mode: when Cloudflare refuses (no zone or token saved, or the token lacks Zone Settings Edit) the REST route and the MCP ability answer 422 with the reason, instead of a 502 that Cloudflare's edge replaced with its own error page.
 
 = 1.17.3 =
 * Cloudflare Development Mode: Settings, Tools has on and off buttons (and `wp zinn-cache cloudflare dev-mode on|off`) that use the Cloudflare token you already saved. Cloudflare switches it off by itself after three hours.

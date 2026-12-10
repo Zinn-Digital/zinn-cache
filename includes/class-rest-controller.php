@@ -196,7 +196,8 @@ final class Rest_Controller {
 					'code'    => 'zinn_cache_cloudflare_refused',
 					'message' => $result['error'],
 				),
-				502
+				// 422, never 502: Cloudflare replaces an origin 5xx with its own error page, hiding this message.
+				422
 			);
 		}
 		return new WP_REST_Response( array( 'development_mode' => $on ? 'on' : 'off' ), 200 );
