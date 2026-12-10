@@ -188,9 +188,24 @@ final class Page_Cache {
 			if ( ! is_array( $parts ) || empty( $parts['host'] ) ) {
 				continue;
 			}
-			$count += self::delete_page( self::host_dir( (string) $parts['host'] ), self::page_key( (string) ( $parts['path'] ?? '/' ) ) );
+			$host_dir = self::host_dir( (string) $parts['host'] );
+			$path     = (string) ( $parts['path'] ?? '/' );
+			$count   += self::delete_page( $host_dir, self::page_key( $path ) );
+			// The same page cached under allow-listed query parameters goes with it.
+			$count += self::purge_tags( array( self::variant_tag( $host_dir, $path ) ) );
 		}
 		return $count;
+	}
+
+	/**
+	 * The tag every query-string variant of a page carries, so purging the page purges them all.
+	 *
+	 * @param string $host_dir Directory name of the host.
+	 * @param string $path     The page's URL path without a query string.
+	 * @return string
+	 */
+	public static function variant_tag( string $host_dir, string $path ): string {
+		return 'zcv:' . $host_dir . ':' . ( '' === $path ? '/' : $path );
 	}
 
 	/**
@@ -294,6 +309,7 @@ final class Page_Cache {
 			'enabled'         => ! empty( $settings['lscache_enabled'] ),
 			'rules'           => $rules,
 			'ignored'         => self::IGNORED_QUERY_KEYS,
+			'query_keys'      => array_values( array_map( 'strval', (array) ( $settings['cache_query_keys'] ?? array() ) ) ),
 			'exclusions_file' => ZINN_CACHE_DIR . 'includes/class-exclusions.php',
 		);
 		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export -- var_export() writes a PHP array literal the drop-in can include without a JSON parse on every request.
@@ -444,7 +460,8 @@ final class Page_Cache {
 			&& ( $config['exclusions_file'] ?? '' ) === ZINN_CACHE_DIR . 'includes/class-exclusions.php'
 			// A release that adds a tracking key (1.11.5: Google Ads' gbraid, wbraid, gad_*) must
 			// reach a config written by an older one, or those visits keep missing the cache.
-			&& ( $config['ignored'] ?? null ) === self::IGNORED_QUERY_KEYS;
+			&& ( $config['ignored'] ?? null ) === self::IGNORED_QUERY_KEYS
+			&& ( $config['query_keys'] ?? array() ) === array_values( array_map( 'strval', (array) ( $settings['cache_query_keys'] ?? array() ) ) );
 	}
 
 	/**

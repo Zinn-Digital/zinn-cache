@@ -133,6 +133,57 @@ final class Cloudflare extends Driver {
 	}
 
 	/**
+	 * Turn Cloudflare Development Mode on or off for the zone, with the token already stored for
+	 * purging. Cloudflare bypasses its cache for three hours and switches it off by itself.
+	 *
+	 * The token needs Zone → Zone Settings → Edit for this; a purge-only token is refused by
+	 * Cloudflare and that answer is returned as the reason, never the token.
+	 *
+	 * @param bool $on True to turn it on, false to turn it off.
+	 * @return array{ok:bool,error:string}
+	 */
+	public function set_development_mode( bool $on ): array {
+		if ( ! $this->is_configured() ) {
+			return array(
+				'ok'    => false,
+				'error' => __( 'Cloudflare needs a zone id and an API token.', 'zinn-cache' ),
+			);
+		}
+		$response = wp_remote_request(
+			self::API . $this->zone() . '/settings/development_mode',
+			array(
+				'method'  => 'PATCH',
+				'timeout' => 10,
+				'headers' => array(
+					'Authorization' => 'Bearer ' . $this->token(),
+					'Content-Type'  => 'application/json',
+				),
+				'body'    => (string) wp_json_encode( array( 'value' => $on ? 'on' : 'off' ) ),
+			)
+		);
+		if ( is_wp_error( $response ) ) {
+			return array(
+				'ok'    => false,
+				'error' => $response->get_error_message(),
+			);
+		}
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		$json = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+		if ( 200 === $code && is_array( $json ) && ! empty( $json['success'] ) ) {
+			return array(
+				'ok'    => true,
+				'error' => '',
+			);
+		}
+		$message = is_array( $json ) && isset( $json['errors'][0]['message'] ) ? sanitize_text_field( (string) $json['errors'][0]['message'] ) : '';
+		return array(
+			'ok'    => false,
+			/* translators: 1: HTTP status code, 2: Cloudflare's error message. */
+			'error' => sprintf( __( 'Cloudflare answered HTTP %1$d. %2$s', 'zinn-cache' ), $code, $message ),
+		);
+	}
+
+	/**
 	 * One purge call.
 	 *
 	 * @param array<string,mixed> $body Request body.

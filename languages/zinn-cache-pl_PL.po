@@ -252,13 +252,13 @@ msgid "Speed score"
 msgstr "Wynik szybkości"
 
 #: includes/class-admin.php:189
-#: includes/class-admin.php:610
+#: includes/class-admin.php:621
 #: includes/class-setup.php:217
 msgid "Page cache"
 msgstr "Pamięć podręczna stron"
 
 #: includes/class-admin.php:193
-#: includes/class-admin.php:695
+#: includes/class-admin.php:706
 msgid "Object cache"
 msgstr "Pamięć podręczna obiektów"
 
@@ -279,7 +279,7 @@ msgid "Lighter pages"
 msgstr "Lżejsze strony"
 
 #: includes/class-admin.php:213
-#: includes/class-admin.php:583
+#: includes/class-admin.php:594
 #: includes/mcp-kit/class-server.php:334
 msgid "AI agents (MCP)"
 msgstr "Agenci AI (MCP)"
@@ -292,726 +292,754 @@ msgstr "Opróżnij wszystko teraz"
 msgid "Every cached page is discarded at once, on every cache layer this plugin purges, and every visitor will reach WordPress until pages are rebuilt. Updates do not need this: they refresh pages gradually by themselves. Continue?"
 msgstr "Każda strona w pamięci podręcznej zostanie natychmiast usunięta na każdej warstwie pamięci podręcznej, którą czyści ta wtyczka, a każdy odwiedzający będzie trafiać do WordPressa, dopóki strony nie zostaną ponownie wygenerowane. Aktualizacje tego nie wymagają: same stopniowo odświeżają strony. Kontynuować?"
 
-#: includes/class-admin.php:254
+#: includes/class-admin.php:229
+msgid "Cloudflare Development Mode: on"
+msgstr "Tryb deweloperski Cloudflare: włączony"
+
+#: includes/class-admin.php:230
+msgid "Cloudflare will skip its cache for this site for three hours, then turn it back on by itself. Visitors reach your server directly meanwhile. Continue?"
+msgstr "Cloudflare pominie swoją pamięć podręczną dla tej witryny na trzy godziny, a następnie sam włączy ją z powrotem. W tym czasie odwiedzający będą łączyć się bezpośrednio z twoim serwerem. Kontynuować?"
+
+#: includes/class-admin.php:235
+msgid "Cloudflare Development Mode: off"
+msgstr "Tryb deweloperski Cloudflare: wyłączony"
+
+#: includes/class-admin.php:265
 msgid "not checked yet"
 msgstr "jeszcze nie sprawdzono"
 
-#: includes/class-admin.php:254
+#: includes/class-admin.php:265
 msgid "the check could not reach the site"
 msgstr "sprawdzenie nie mogło połączyć się z witryną"
 
-#: includes/class-admin.php:259
+#: includes/class-admin.php:270
 msgid "A page cache in front of WordPress"
 msgstr "Pamięć podręczna stron przed WordPress"
 
-#: includes/class-admin.php:260
+#: includes/class-admin.php:271
 msgid "Many hosts put nginx, Varnish or Apache’s own cache in front of WordPress. Those answer before PHP runs, so they are faster than any plugin; Zinn® Cache then does not add a second page cache behind them. It tells them which pages changed instead. On a LiteSpeed server nothing here is needed."
 msgstr "Wielu hostingodawców umieszcza nginx, Varnish lub własną pamięć podręczną Apache przed WordPress. Odpowiadają one, zanim uruchomi się PHP, więc są szybsze niż jakakolwiek wtyczka; Zinn® Cache nie dodaje wtedy za nimi drugiej pamięci podręcznej stron. Zamiast tego informuje je, które strony uległy zmianie. Na serwerze LiteSpeed nic tutaj nie jest potrzebne."
 
-#: includes/class-admin.php:265
+#: includes/class-admin.php:276
 msgid "Server page cache"
 msgstr "Pamięć podręczna stron na serwerze"
 
 #. translators: %s: what the last check saw.
-#: includes/class-admin.php:267
+#: includes/class-admin.php:278
 #, php-format
 msgid "Last check: %s. “Detect automatically” keeps Zinn® Cache’s own page cache out when a server cache is seen, but purges only reach a server cache you choose here, with how to reach it."
 msgstr "Ostatnie sprawdzenie: %s. Opcja „Wykryj automatycznie” wyłącza własną pamięć podręczną stron Zinn® Cache, gdy wykryta zostanie pamięć podręczna serwera, ale czyszczenie dotyczy tylko pamięci podręcznej serwera wybranej tutaj, wraz ze sposobem uzyskania do niej dostępu."
 
-#: includes/class-admin.php:269
+#: includes/class-admin.php:280
 #: includes/class-status.php:154
 msgid "Detect automatically"
 msgstr "Wykrywaj automatycznie"
 
-#: includes/class-admin.php:270
+#: includes/class-admin.php:281
 msgid "None — use Zinn® Cache’s page cache"
 msgstr "Brak — używaj pamięci podręcznej stron Zinn® Cache"
 
-#: includes/class-admin.php:271
+#: includes/class-admin.php:282
 msgid "nginx (proxy_cache or fastcgi_cache)"
 msgstr "nginx (proxy_cache lub fastcgi_cache)"
 
-#: includes/class-admin.php:273
+#: includes/class-admin.php:284
 msgid "Apache mod_cache (disk)"
 msgstr "Apache mod_cache (dysk)"
 
-#: includes/class-admin.php:280
+#: includes/class-admin.php:291
 msgid "Cache headers"
 msgstr "Nagłówki pamięci podręcznej"
 
-#: includes/class-admin.php:281
+#: includes/class-admin.php:292
 msgid "Tell the server cache how long a page may be kept (s-maxage), and mark personal pages private"
 msgstr "Poinformuj pamięć podręczną serwera, jak długo strona może być przechowywana (s-maxage), i oznacz strony osobiste jako private"
 
-#: includes/class-admin.php:282
+#: includes/class-admin.php:293
 msgid "Signed-in visitors, excluded addresses and form posts always get Cache-Control: private, no-store. This switch adds the shared-cache lifetime to pages that may be cached."
 msgstr "Zalogowani odwiedzający, wykluczone adresy i formularze zawsze otrzymują Cache-Control: private, no-store. Ten przełącznik dodaje czas życia współdzielonej pamięci podręcznej do stron, które mogą być buforowane."
 
-#: includes/class-admin.php:288
+#: includes/class-admin.php:299
 msgid "How to purge nginx"
 msgstr "Jak wyczyścić nginx"
 
-#: includes/class-admin.php:290
+#: includes/class-admin.php:301
 msgid "A purge request per page (the ngx_cache_purge module)"
 msgstr "Żądanie wyczyszczenia na stronę (moduł ngx_cache_purge)"
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:302
 msgid "Delete the cache files (WordPress can read the cache folder)"
 msgstr "Usuń pliki pamięci podręcznej (WordPress może odczytać katalog pamięci podręcznej)"
 
-#: includes/class-admin.php:292
+#: includes/class-admin.php:303
 msgid "Write the addresses to a folder for the host’s purger"
 msgstr "Zapisz adresy w folderze dla narzędzia czyszczącego hosta"
 
-#: includes/class-admin.php:300
+#: includes/class-admin.php:311
 msgid "Purge address"
 msgstr "Wyczyść adres"
 
-#: includes/class-admin.php:301
+#: includes/class-admin.php:312
 msgid "Leave blank for {scheme}://{host}/purge{request_uri}. Tokens: {scheme}, {host}, {path}, {request_uri}, {url}."
 msgstr "Pozostaw puste dla {scheme}://{host}/purge{request_uri}. Tokeny: {scheme}, {host}, {path}, {request_uri}, {url}."
 
-#: includes/class-admin.php:311
+#: includes/class-admin.php:322
 msgid "Request method"
 msgstr "Metoda żądania"
 
-#: includes/class-admin.php:325
+#: includes/class-admin.php:336
 msgid "Send purges to"
 msgstr "Wysyłaj czyszczenia do"
 
-#: includes/class-admin.php:326
+#: includes/class-admin.php:337
 msgid "For example http://127.0.0.1. Needed when a CDN is in front of nginx: a purge sent to the public address would reach the CDN, not nginx. The site’s host name goes in the Host header."
 msgstr "Na przykład http://127.0.0.1. Wymagane, gdy CDN znajduje się przed nginx: czyszczenie wysłane na adres publiczny dotarłoby do CDN, a nie do nginx. Nazwa hosta witryny trafia do nagłówka Host."
 
-#: includes/class-admin.php:336
+#: includes/class-admin.php:347
 msgid "Cache folder"
 msgstr "Folder pamięci podręcznej"
 
-#: includes/class-admin.php:337
+#: includes/class-admin.php:348
 msgid "The folder in proxy_cache_path or fastcgi_cache_path, for example /var/cache/nginx/site. Only nginx cache files in it are ever deleted."
 msgstr "Katalog w proxy_cache_path lub fastcgi_cache_path, na przykład /var/cache/nginx/site. Usuwane są wyłącznie znajdujące się w nim pliki pamięci podręcznej nginx."
 
-#: includes/class-admin.php:347
+#: includes/class-admin.php:358
 msgid "levels="
 msgstr "poziomy="
 
-#: includes/class-admin.php:348
+#: includes/class-admin.php:359
 msgid "The levels= value of the same line, usually 1:2."
 msgstr "Wartość levels= tego samego wiersza, zwykle 1:2."
 
-#: includes/class-admin.php:358
+#: includes/class-admin.php:369
 msgid "Cache key"
 msgstr "Klucz pamięci podręcznej"
 
-#: includes/class-admin.php:359
+#: includes/class-admin.php:370
 msgid "Your proxy_cache_key or fastcgi_cache_key. Leave blank for $scheme$request_method$host$request_uri."
 msgstr "Twój proxy_cache_key lub fastcgi_cache_key. Pozostaw puste dla $scheme$request_method$host$request_uri."
 
-#: includes/class-admin.php:370
+#: includes/class-admin.php:381
 msgid "Other key variables"
 msgstr "Inne kluczowe zmienne"
 
-#: includes/class-admin.php:371
+#: includes/class-admin.php:382
 msgid "For a variable of your own in the key, one per line as name=value1|value2 (an empty value allowed), for example encoding=gzip|. Every combination is purged."
 msgstr "Dla własnej zmiennej w kluczu, po jednej w wierszu jako name=value1|value2 (dozwolona jest pusta wartość), na przykład encoding=gzip|. Każda kombinacja jest usuwana."
 
-#: includes/class-admin.php:382
+#: includes/class-admin.php:393
 msgid "Spool folder"
 msgstr "Folder bufora"
 
-#: includes/class-admin.php:383
+#: includes/class-admin.php:394
 msgid "A folder outside the web root that your host’s purger reads. Each purge is one file with one address per line."
 msgstr "Folder poza katalogiem głównym sieci, z którego odczytuje narzędzie do czyszczenia twojego hosta. Każde czyszczenie to jeden plik zawierający jeden adres w wierszu."
 
-#: includes/class-admin.php:393
+#: includes/class-admin.php:404
 msgid "Varnish address"
 msgstr "Adres Varnish"
 
-#: includes/class-admin.php:400
+#: includes/class-admin.php:411
 msgid "Varnish port"
 msgstr "Port Varnish"
 
-#: includes/class-admin.php:409
+#: includes/class-admin.php:420
 msgid "Purge with"
 msgstr "Oczyść za pomocą"
 
-#: includes/class-admin.php:410
+#: includes/class-admin.php:421
 msgid "Your VCL must accept it from this server (an ACL in vcl_recv)."
 msgstr "Twój VCL musi to akceptować z tego serwera (ACL w vcl_recv)."
 
-#: includes/class-admin.php:421
+#: includes/class-admin.php:432
 msgid "CacheRoot"
 msgstr "Katalog główny pamięci podręcznej"
 
-#: includes/class-admin.php:422
+#: includes/class-admin.php:433
 msgid "The CacheRoot folder of mod_cache_disk."
 msgstr "Katalog CacheRoot modułu mod_cache_disk."
 
-#: includes/class-admin.php:429
+#: includes/class-admin.php:440
 msgid "CacheDirLevels"
 msgstr "Poziomy katalogu pamięci podręcznej"
 
-#: includes/class-admin.php:438
+#: includes/class-admin.php:449
 msgid "CacheDirLength"
 msgstr "Długość katalogu pamięci podręcznej"
 
-#: includes/class-admin.php:446
+#: includes/class-admin.php:457
 #: includes/class-status.php:148
 #: includes/server/class-cloudflare.php:48
 msgid "Cloudflare"
 msgstr "Cloudflare"
 
-#: includes/class-admin.php:447
+#: includes/class-admin.php:458
 msgid "When Cloudflare caches your pages (a Cache Everything rule or APO), changed pages are purged from its edge by address."
 msgstr "Gdy Cloudflare buforuje twoje strony (reguła Cache Everything lub APO), zmienione strony są usuwane z jego brzegu sieci według adresu."
 
-#: includes/class-admin.php:452
+#: includes/class-admin.php:463
 msgid "Cloudflare purge"
 msgstr "Czyszczenie pamięci podręcznej Cloudflare"
 
-#: includes/class-admin.php:453
+#: includes/class-admin.php:464
 msgid "Purge changed pages from Cloudflare"
 msgstr "Wyczyść zmienione strony z Cloudflare"
 
-#: includes/class-admin.php:459
+#: includes/class-admin.php:470
 msgid "Zone ID"
 msgstr "ID strefy"
 
-#: includes/class-admin.php:460
+#: includes/class-admin.php:471
 msgid "On the Overview page of your domain in Cloudflare."
 msgstr "Na stronie Przegląd swojej domeny w Cloudflare."
 
-#: includes/class-admin.php:469
+#: includes/class-admin.php:480
 msgid "API token"
 msgstr "Token API"
 
-#: includes/class-admin.php:470
+#: includes/class-admin.php:481
 msgid "Set in wp-config.php (ZINN_CACHE_CLOUDFLARE_TOKEN); that one is used."
 msgstr "Ustawiono w wp-config.php (ZINN_CACHE_CLOUDFLARE_TOKEN); ta wartość jest używana."
 
-#: includes/class-admin.php:470
+#: includes/class-admin.php:481
 msgid "Create a token with only Zone → Cache Purge → Purge, for this zone. It is never shown again or exported."
 msgstr "Utwórz token z uprawnieniem wyłącznie Zone → Cache Purge → Purge dla tej strefy. Nigdy więcej nie zostanie wyświetlony ani wyeksportowany."
 
-#: includes/class-admin.php:477
+#: includes/class-admin.php:488
 msgid "Empty all"
 msgstr "Opróżnij wszystko"
 
-#: includes/class-admin.php:478
+#: includes/class-admin.php:489
 msgid "Let “Empty all now” empty the whole Cloudflare zone too"
 msgstr "Pozwól, aby opcja „Opróżnij wszystko teraz” czyściła także całą strefę Cloudflare"
 
-#: includes/class-admin.php:479
+#: includes/class-admin.php:490
 msgid "Off by default: it empties every host name on the zone and sends every visitor to your server at once."
 msgstr "Domyślnie wyłączone: czyści każdą nazwę hosta w strefie i wysyła wszystkich odwiedzających na twój serwer jednocześnie."
 
-#: includes/class-admin.php:496
+#: includes/class-admin.php:507
 msgid "WordPress Heartbeat"
 msgstr "WordPress Heartbeat"
 
-#: includes/class-admin.php:497
+#: includes/class-admin.php:508
 msgid "The Heartbeat is the browser asking WordPress every 15–60 seconds whether anything changed (autosave, post locks). Each ask is a PHP request the page cache cannot serve."
 msgstr "Heartbeat to odpytywanie WordPressa przez przeglądarkę co 15–60 sekund o to, czy coś się zmieniło (autozapis, blokady wpisów). Każde takie zapytanie to żądanie PHP, którego pamięć podręczna stron nie może obsłużyć."
 
-#: includes/class-admin.php:499
+#: includes/class-admin.php:510
 msgid "Leave it as WordPress sets it"
 msgstr "Zostaw tak, jak ustawia to WordPress"
 
-#: includes/class-admin.php:500
+#: includes/class-admin.php:511
 msgid "Once a minute everywhere"
 msgstr "Raz na minutę wszędzie"
 
-#: includes/class-admin.php:501
+#: includes/class-admin.php:512
 msgid "Off on the public site, normal in the dashboard"
 msgstr "Wyłączone w witrynie publicznej, normalne w kokpicie"
 
-#: includes/class-admin.php:508
+#: includes/class-admin.php:519
 msgid "Web fonts"
 msgstr "Fonty internetowe"
 
-#: includes/class-admin.php:509
+#: includes/class-admin.php:520
 msgid "Show text at once while Google Fonts load (display=swap), and connect to the font server early"
 msgstr "Wyświetlaj tekst od razu podczas ładowania Google Fonts (display=swap) i łącz się wcześniej z serwerem czcionek"
 
-#: includes/class-admin.php:516
+#: includes/class-admin.php:527
 msgid "Connect early to"
 msgstr "Połącz się wcześniej z"
 
-#: includes/class-admin.php:517
+#: includes/class-admin.php:528
 msgid "One https:// address per line: servers your pages load from (a CDN, a payment or analytics script)."
 msgstr "Jeden adres https:// w wierszu: serwery, z których ładują się twoje strony (CDN, skrypt płatności lub analityki)."
 
-#: includes/class-admin.php:524
+#: includes/class-admin.php:535
 #: includes/class-setup.php:220
 msgid "Lazy-load images"
 msgstr "Wczytuj obrazki z opóźnieniem"
 
-#: includes/class-admin.php:525
+#: includes/class-admin.php:536
 msgid "Images further down the page load only when the visitor scrolls to them"
 msgstr "Obrazy znajdujące się niżej na stronie ładują się dopiero wtedy, gdy użytkownik do nich przewinie"
 
-#: includes/class-admin.php:526
+#: includes/class-admin.php:537
 msgid "The first images on the page still load at once, and the first of them is fetched first, so the top of the page does not get slower."
 msgstr "Pierwsze obrazy na stronie nadal ładują się jednocześnie, a pierwszy z nich jest pobierany jako pierwszy, dzięki czemu góra strony nie zwalnia."
 
-#: includes/class-admin.php:532
+#: includes/class-admin.php:543
 msgid "Lazy-load videos and embeds"
 msgstr "Wczytuj opóźnieniem filmy i osadzone elementy"
 
-#: includes/class-admin.php:533
+#: includes/class-admin.php:544
 msgid "YouTube, Vimeo, maps and other embeds load only when the visitor scrolls to them, and videos do not download before they are played"
 msgstr "YouTube, Vimeo, mapy i inne osadzone elementy ładują się dopiero, gdy odwiedzający do nich przewinie, a filmy nie są pobierane przed ich odtworzeniem"
 
-#: includes/class-admin.php:539
+#: includes/class-admin.php:550
 msgid "Images to load at once"
 msgstr "Obrazy do załadowania naraz"
 
-#: includes/class-admin.php:540
+#: includes/class-admin.php:551
 msgid "How many images at the top of each page always load straight away (a logo and a main picture are usually 2)."
 msgstr "Ile obrazów na górze każdej strony ładuje się zawsze od razu (logo i obraz główny to zazwyczaj 2)."
 
-#: includes/class-admin.php:549
+#: includes/class-admin.php:560
 #: includes/class-setup.php:223
 msgid "Local fonts"
 msgstr "Lokalne kroje pisma"
 
-#: includes/class-admin.php:550
+#: includes/class-admin.php:561
 msgid "Serve Google Fonts from this site instead of Google"
 msgstr "Serwuj Google Fonts z tej witryny zamiast z Google"
 
-#: includes/class-admin.php:551
+#: includes/class-admin.php:562
 msgid "Each Google Fonts stylesheet your theme or plugins load is copied once, with its font files, to the uploads folder, and pages then use the copy: one less connection before text shows, and visitors are not sent to Google. Until a copy is ready the page keeps Google's address. Switching this off deletes the copies."
 msgstr "Każdy arkusz stylów Google Fonts wczytywany przez twój motyw lub wtyczki jest kopiowany raz, wraz z plikami czcionek, do folderu uploads, a strony używają następnie tej kopii: jedno połączenie mniej przed wyświetleniem tekstu, a odwiedzający nie są wysyłani do Google. Dopóki kopia nie będzie gotowa, strona zachowuje adres Google. Wyłączenie tej opcji powoduje usunięcie kopii."
 
-#: includes/class-admin.php:557
+#: includes/class-admin.php:568
 msgid "CDN address"
 msgstr "Adres CDN"
 
-#: includes/class-admin.php:558
+#: includes/class-admin.php:569
 msgid "For a pull CDN such as BunnyCDN or KeyCDN, for example https://cdn.example.com. Images, CSS, JavaScript and fonts under /wp-content/ and /wp-includes/ are served from it. Pages are not. Leave blank when Cloudflare proxies your whole site: it is already the CDN."
 msgstr "Dla pull CDN, takiego jak BunnyCDN lub KeyCDN, na przykład https://cdn.example.com. Obrazy, CSS, JavaScript i czcionki w katalogach /wp-content/ oraz /wp-includes/ są serwowane z niego. Strony nie są. Pozostaw puste, jeśli Cloudflare obsługuje jako proxy całą twoją witrynę: jest już CDN-em."
 
-#: includes/class-admin.php:565
+#: includes/class-admin.php:576
 msgid "Keep on this site"
 msgstr "Zachowaj na tej witrynie"
 
-#: includes/class-admin.php:566
+#: includes/class-admin.php:577
 msgid "Addresses containing any of these (one per line) are not moved to the CDN. Advanced: <code>regex:/uploads/20\\d\\d/</code> matches a pattern. To keep one image off the CDN, give it the class <code>zinn-no-cdn</code> (or <code>avoid-wphbcdn</code>)."
 msgstr "Adresy zawierające dowolny z tych elementów (jeden w wierszu) nie są przenoszone do CDN. Zaawansowane: <code>regex:/uploads/20\\d\\d/</code> dopasowuje wzorzec. Aby wykluczyć pojedynczy obraz z CDN, nadaj mu klasę <code>zinn-no-cdn</code> (lub <code>avoid-wphbcdn</code>)."
 
-#: includes/class-admin.php:584
+#: includes/class-admin.php:595
 #: includes/mcp-kit/class-server.php:343
 msgid "Allow AI agents (MCP)"
 msgstr "Zezwalaj na agentów AI (MCP)"
 
-#: includes/class-admin.php:585
+#: includes/class-admin.php:596
 #: includes/mcp-kit/class-server.php:345
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "Wyłączone: poniższe narzędzia i ich trasy REST nie są w ogóle zarejestrowane."
 
-#: includes/class-admin.php:604
+#: includes/class-admin.php:615
 msgid "Full-page cache"
 msgstr "Pamięć podręczna całej strony"
 
-#: includes/class-admin.php:605
+#: includes/class-admin.php:616
 msgid "On a LiteSpeed server, pages are served by the web server before WordPress runs. On any other server, this plugin stores each page as a file and serves it before WordPress loads. This is where nearly all the speed comes from."
 msgstr "Na serwerze LiteSpeed strony są serwowane przez serwer WWW, zanim WordPress zostanie uruchomiony. Na każdym innym serwerze ta wtyczka zapisuje każdą stronę jako plik i serwuje ją, zanim WordPress się załaduje. To stąd pochodzi niemal cała prędkość."
 
-#: includes/class-admin.php:611
+#: includes/class-admin.php:622
 msgid "Cache pages for visitors who are not signed in"
 msgstr "Pamięć podręczna stron dla niezalogowanych użytkowników"
 
-#: includes/class-admin.php:617
+#: includes/class-admin.php:628
 msgid "How long a page stays cached"
 msgstr "Jak długo strona pozostaje w pamięci podręcznej"
 
-#: includes/class-admin.php:618
+#: includes/class-admin.php:629
 msgid "Seconds. A week suits most sites; a news site publishing hourly wants far less."
 msgstr "Sekundy. Jeden tydzień jest odpowiedni dla większości witryn; witryna z wiadomościami publikująca co godzinę wymaga znacznie krótszego czasu."
 
-#: includes/class-admin.php:627
+#: includes/class-admin.php:638
 msgid "How long a visitor’s browser keeps images and scripts"
 msgstr "Jak długo przeglądarka odwiedzającego przechowuje obrazy i skrypty"
 
-#: includes/class-admin.php:628
+#: includes/class-admin.php:639
 msgid "Seconds. Applies to images, CSS and JavaScript only — never to pages. Set to 0 to leave this to your host."
 msgstr "Sekundy. Dotyczy tylko obrazów, CSS i JavaScriptu — nigdy stron. Ustaw na 0, aby pozostawić to swojemu hostingodawcy."
 
-#: includes/class-admin.php:636
+#: includes/class-admin.php:647
 msgid "Signed-in visitors"
 msgstr "Zalogowani goście"
 
-#: includes/class-admin.php:637
+#: includes/class-admin.php:648
 msgid "Never serve a cached page to a signed-in visitor"
 msgstr "Nigdy nie serwuj strony z pamięci podręcznej zalogowanemu użytkownikowi"
 
-#: includes/class-admin.php:638
+#: includes/class-admin.php:649
 msgid "On is the safe answer and the default. Turn it off only if you know every cached page is identical for every signed-in user — a membership site is the usual reason not to."
 msgstr "Włączone to bezpieczny wybór i wartość domyślna. Wyłącz to tylko wtedy, gdy wiesz, że każda strona w pamięci podręcznej jest identyczna dla każdego zalogowanego użytkownika — witryna członkowska jest typowym powodem, aby tego nie robić."
 
-#: includes/class-admin.php:644
+#: includes/class-admin.php:655
 msgid "Different lifetimes for different content"
 msgstr "Różny czas eksploatacji dla różnych treści"
 
-#: includes/class-admin.php:645
+#: includes/class-admin.php:656
 msgid "For example: a shop’s product pages for an hour, while everything else stays a week."
 msgstr "Na przykład: strony produktów sklepu przez godzinę, podczas gdy wszystko inne pozostaje przez tydzień."
 
-#: includes/class-admin.php:646
+#: includes/class-admin.php:657
 msgid "Add a rule"
 msgstr "Dodaj regułę"
 
-#: includes/class-admin.php:653
+#: includes/class-admin.php:664
 msgid "Content type"
 msgstr "Typ zawartości"
 
-#: includes/class-admin.php:659
+#: includes/class-admin.php:670
 msgid "Seconds"
 msgstr "Sekundy"
 
-#: includes/class-admin.php:680
-#: includes/class-admin.php:689
+#: includes/class-admin.php:691
+#: includes/class-admin.php:700
 msgid "Object cache (Redis)"
 msgstr "Pamięć podręczna obiektów (Redis)"
 
-#: includes/class-admin.php:681
+#: includes/class-admin.php:692
 msgid "Your host runs a private Redis object cache for this site and keeps it configured. There is nothing to set up here; the status at the top of this screen shows whether it is working."
 msgstr "Twój hosting uruchamia prywatną pamięć podręczną obiektów Redis dla tej witryny i dba o jej konfigurację. Nie ma tu nic do konfigurowania; stan u góry tego ekranu wskazuje, czy funkcja działa."
 
-#: includes/class-admin.php:690
+#: includes/class-admin.php:701
 msgid "Caches the results of database queries. It helps most on a busy shop or a site with a lot of signed-in traffic, where the page cache cannot."
 msgstr "Buforuje wyniki zapytań do bazy danych. Pomaga najbardziej w przypadku obciążonego sklepu lub witryny o dużym ruchu zalogowanych użytkowników, gdzie pamięć podręczna stron nie wystarcza."
 
-#: includes/class-admin.php:696
+#: includes/class-admin.php:707
 msgid "Install the Redis object-cache drop-in"
 msgstr "Zainstaluj drop-in pamięci podręcznej obiektów Redis"
 
-#: includes/class-admin.php:697
+#: includes/class-admin.php:708
 msgid "Needs the phpredis extension. If it is missing, the box above this screen says so."
 msgstr "Wymaga rozszerzenia phpredis. Jeśli go brakuje, pole nad tym ekranem o tym informuje."
 
-#: includes/class-admin.php:703
+#: includes/class-admin.php:714
 msgid "Redis host"
 msgstr "Host Redis"
 
-#: includes/class-admin.php:710
+#: includes/class-admin.php:721
 msgid "Redis port"
 msgstr "Port Redis"
 
-#: includes/class-admin.php:719
+#: includes/class-admin.php:730
 msgid "Redis database"
 msgstr "Baza danych Redis"
 
-#: includes/class-admin.php:720
+#: includes/class-admin.php:731
 msgid "Give each site on a shared Redis its own number, or they will clear each other’s cache."
 msgstr "Przypisz każdej witrynie we współdzielonym Redis własny numer, w przeciwnym razie będą nawzajem czyścić swoją pamięć podręczną."
 
-#: includes/class-admin.php:729
+#: includes/class-admin.php:740
 msgid "Redis username"
 msgstr "Nazwa użytkownika Redis"
 
-#: includes/class-admin.php:730
+#: includes/class-admin.php:741
 msgid "Only for a Redis server with ACL users (Redis 6 or later). Leave blank to sign in with the password alone."
 msgstr "Tylko dla serwera Redis z użytkownikami ACL (Redis 6 lub nowszy). Pozostaw puste, aby zalogować się za pomocą samego hasła."
 
-#: includes/class-admin.php:738
+#: includes/class-admin.php:749
 msgid "Redis password"
 msgstr "Hasło Redis"
 
-#: includes/class-admin.php:739
+#: includes/class-admin.php:750
 msgid "Leave blank if your Redis does not need one."
 msgstr "Zostaw puste, jeśli twój Redis tego nie wymaga."
 
-#: includes/class-admin.php:746
+#: includes/class-admin.php:757
 msgid "Serializer"
 msgstr "Serializator"
 
-#: includes/class-admin.php:747
+#: includes/class-admin.php:758
 msgid "igbinary stores the same data in less memory and reads it faster, when the PHP igbinary extension is installed. Changing it is safe at any time: each stored value is read in the format it was written in."
 msgstr "igbinary przechowuje te same dane w mniejszej ilości pamięci i odczytuje je szybciej, gdy zainstalowane jest rozszerzenie PHP igbinary. Jego zmiana jest bezpieczna w dowolnym momencie: każda zapisana wartość jest odczytywana w formacie, w jakim została zapisana."
 
-#: includes/class-admin.php:749
+#: includes/class-admin.php:760
 msgid "igbinary when available, otherwise PHP"
 msgstr "igbinary jeśli jest dostępny, w przeciwnym razie PHP"
 
-#: includes/class-admin.php:751
+#: includes/class-admin.php:762
 #: includes/class-status.php:183
 msgid "PHP (standard)"
 msgstr "PHP (standardowy)"
 
-#: includes/class-admin.php:759
+#: includes/class-admin.php:770
 msgid "Key prefix"
 msgstr "Prefiks klucza"
 
-#: includes/class-admin.php:760
+#: includes/class-admin.php:771
 msgid "An alternative to a separate database number when you cannot have one."
 msgstr "Alternatywa dla osobnego numeru bazy danych, gdy nie możesz go mieć."
 
-#: includes/class-admin.php:777
+#: includes/class-admin.php:788
 msgid "Smart auto-purge"
 msgstr "Inteligentne automatyczne czyszczenie"
 
-#: includes/class-admin.php:778
+#: includes/class-admin.php:789
 msgid "Clear affected pages automatically when content changes"
 msgstr "Czyść zmienione strony automatycznie, gdy zmienia się zawartość"
 
-#: includes/class-admin.php:784
+#: includes/class-admin.php:795
 msgid "After updates"
 msgstr "Po aktualizacjach"
 
-#: includes/class-admin.php:785
+#: includes/class-admin.php:796
 msgid "Refresh every page, a batch a minute, after a core, plugin or theme update"
 msgstr "Odświeżaj każdą stronę, jedną partię na minutę, po aktualizacji silnika, wtyczki lub motywu"
 
-#: includes/class-admin.php:786
+#: includes/class-admin.php:797
 msgid "Updates, plugin activations, theme and menu changes never empty the cache at once any more: emptying it sends every visitor to WordPress in the same minute. The paced refresh rebuilds the site gradually instead."
 msgstr "Aktualizacje, aktywacje wtyczek oraz zmiany motywu i menu nie opróżniają już pamięci podręcznej za jednym razem: jej opróżnienie odsyła każdego odwiedzającego do WordPress w tej samej minucie. Zamiast tego miarowe odświeżanie odbudowuje witrynę stopniowo."
 
-#: includes/class-admin.php:792
+#: includes/class-admin.php:803
 msgid "Pages refreshed per minute"
 msgstr "Odświeżone strony na minutę"
 
-#: includes/class-admin.php:793
+#: includes/class-admin.php:804
 msgid "The refresh always reaches the end of the site; this only sets its pace."
 msgstr "Odświeżanie zawsze dociera do końca witryny; to ustawienie określa jedynie jego tempo."
 
-#: includes/class-admin.php:801
+#: includes/class-admin.php:812
 msgid "Pause the refresh above this server load"
 msgstr "Wstrzymaj odświeżanie powyżej tego obciążenia serwera"
 
-#: includes/class-admin.php:802
+#: includes/class-admin.php:813
 msgid "The one-minute load average. 0 means 1.5 × the number of CPU cores."
 msgstr "Średnie obciążenie z jednej minuty. 0 oznacza 1,5 × liczbę rdzeni procesora."
 
-#: includes/class-admin.php:810
+#: includes/class-admin.php:821
 msgid "After a comment"
 msgstr "Po komentarzu"
 
-#: includes/class-admin.php:811
+#: includes/class-admin.php:822
 msgid "Clear a post’s page when a comment on it is approved"
 msgstr "Wyczyść stronę wpisu, gdy komentarz do niego zostanie zatwierdzony"
 
-#: includes/class-admin.php:812
+#: includes/class-admin.php:823
 msgid "Turn this off on a very busy comment section, where it can clear the same page hundreds of times an hour."
 msgstr "Wyłącz to w bardzo aktywnej sekcji komentarzy, gdzie może czyścić tę samą stronę setki razy na godzinę."
 
-#: includes/class-admin.php:825
+#: includes/class-admin.php:836
 msgid "Search every exclusion"
 msgstr "Przeszukaj wszystkie wykluczenia"
 
 #. translators: %d: number of exclusions found.
-#: includes/class-admin.php:827
+#: includes/class-admin.php:838
 #, php-format
 msgid "%d found"
 msgstr "Znaleziono: %d"
 
-#: includes/class-admin.php:828
+#: includes/class-admin.php:839
 msgid "Nothing matches: that address, parameter or cookie is not excluded."
 msgstr "Brak dopasowań: ten adres, parametr lub ciasteczko nie są wykluczone."
 
-#: includes/class-admin.php:839
+#: includes/class-admin.php:850
 msgid "address"
 msgstr "Adres"
 
-#: includes/class-admin.php:840
+#: includes/class-admin.php:851
 msgid "query parameter"
 msgstr "parametr zapytania"
 
-#: includes/class-admin.php:841
+#: includes/class-admin.php:852
 msgid "cookie"
 msgstr "Ciasteczko"
 
-#: includes/class-admin.php:844
+#: includes/class-admin.php:855
 msgid "built in"
 msgstr "wbudowany"
 
-#: includes/class-admin.php:845
+#: includes/class-admin.php:856
 msgid "yours"
 msgstr "twój"
 
-#: includes/class-admin.php:871
+#: includes/class-admin.php:882
 msgid "Never cache these"
 msgstr "Nigdy nie buforuj tych"
 
-#: includes/class-admin.php:872
+#: includes/class-admin.php:883
 msgid "Sensible WordPress and WooCommerce defaults are always applied — cart, checkout, my-account and any signed-in session are never cached, whatever is below."
 msgstr "Zawsze stosowane są rozsądne wartości domyślne WordPress i WooCommerce — cart, checkout, my-account oraz każda sesja zalogowanego użytkownika nigdy nie są buforowane, niezależnie od tego, co znajduje się poniżej."
 
-#: includes/class-admin.php:878
+#: includes/class-admin.php:889
 #: includes/class-status.php:222
 msgid "Addresses"
 msgstr "Adresy"
 
-#: includes/class-admin.php:879
+#: includes/class-admin.php:890
 msgid "One path per line, for example <code>/basket</code>. A trailing <code>*</code> matches everything under it. Advanced: <code>regex:/shop/(cart|checkout)</code> matches a pattern anywhere in the path."
 msgstr "Jedna ścieżka w wierszu, na przykład <code>/basket</code>. Końcowy znak <code>*</code> pasuje do wszystkiego poniżej. Zaawansowane: <code>regex:/shop/(cart|checkout)</code> dopasowuje wzorzec w dowolnym miejscu ścieżki."
 
-#: includes/class-admin.php:887
+#: includes/class-admin.php:898
 msgid "Query parameters"
 msgstr "Parametry zapytania"
 
-#: includes/class-admin.php:888
+#: includes/class-admin.php:899
 msgid "A page carrying one of these is never cached — for example a one-time preview token."
 msgstr "Strona zawierająca jeden z tych elementów nigdy nie jest buforowana — na przykład jednorazowy token podglądu."
 
-#: includes/class-admin.php:896
+#: includes/class-admin.php:907
+msgid "Cached query parameters"
+msgstr "Zbuforowane parametry zapytania"
+
+#: includes/class-admin.php:908
+msgid "One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. Purging a page purges its variants."
+msgstr "Jedna nazwa parametru w wierszu, na przykład <code>currency</code>. Strona zawierająca tylko te parametry (oraz klucze śledzące, takie jak utm_source) jest buforowana jako osobna strona dla każdej wartości, więc <code>/shop/?currency=eur</code> i <code>/shop/?currency=usd</code> nie współdzielą jednej pamięci podręcznej. Wartości muszą być krótkim zwykłym tekstem; wszelkie inne parametry nadal omijają pamięć podręczną. Dotyczy własnej pamięci podręcznej stron tej wtyczki. Wyczyszczenie strony czyści również jej warianty."
+
+#: includes/class-admin.php:916
 msgid "Cookies"
 msgstr "Ciasteczka"
 
-#: includes/class-admin.php:897
+#: includes/class-admin.php:917
 msgid "A visitor carrying one of these is always served a fresh page."
 msgstr "Odwiedzający posiadający jeden z nich zawsze otrzymuje świeżą stronę."
 
-#: includes/class-admin.php:926
+#: includes/class-admin.php:946
 msgid "Every cached page has been discarded. They will be rebuilt as visitors arrive."
 msgstr "Każda strona w pamięci podręcznej została odrzucona. Zostaną one utworzone na nowo, gdy pojawią się odwiedzający."
 
-#: includes/class-admin.php:952
+#: includes/class-admin.php:985
+msgid "Cloudflare Development Mode is on. Cloudflare skips its cache for three hours, then turns it back on by itself."
+msgstr "Tryb deweloperski Cloudflare jest włączony. Cloudflare pomija pamięć podręczną przez trzy godziny, po czym automatycznie włącza ją z powrotem."
+
+#: includes/class-admin.php:986
+msgid "Cloudflare Development Mode is off. Cloudflare caches this site again."
+msgstr "Cloudflare Development Mode jest wyłączony. Cloudflare ponownie buforuje tę witrynę."
+
+#: includes/class-admin.php:1012
 msgid "The object cache is installed, but it is not storing anything."
 msgstr "Pamięć podręczna obiektów jest zainstalowana, ale niczego nie przechowuje."
 
-#: includes/class-admin.php:967
+#: includes/class-admin.php:1027
 msgid "The page cache is on, but pages are not being stored yet."
 msgstr "Pamięć podręczna stron jest włączona, ale strony nie są jeszcze zapisywane."
 
-#: includes/class-admin.php:968
+#: includes/class-admin.php:1028
 msgid "WordPress has not loaded the page-cache drop-in yet. It starts on the next page load; if it does not, check that WP_CACHE is true in wp-config.php."
 msgstr "WordPress nie załadował jeszcze drop-in pamięci podręcznej stron. Zostanie on uruchomiony przy następnym załadowaniu strony; jeśli tak się nie stanie, sprawdź, czy WP_CACHE ma wartość true w pliku wp-config.php."
 
-#: includes/class-admin.php:977
+#: includes/class-admin.php:1037
 msgid "The object cache is on, but this server has no Redis support."
 msgstr "Pamięć podręczna obiektów jest włączona, ale ten serwer nie obsługuje Redis."
 
-#: includes/class-admin.php:978
+#: includes/class-admin.php:1038
 msgid "The phpredis extension is not installed, so the drop-in cannot be used and WordPress is falling back to its own in-memory cache. Ask your host to enable phpredis."
 msgstr "Rozszerzenie phpredis nie jest zainstalowane, więc nie można użyć drop-in, a WordPress powraca do własnej pamięci podręcznej w pamięci RAM. Poproś swojego usługodawcę hostingowego o włączenie phpredis."
 
-#: includes/class-admin.php:986
+#: includes/class-admin.php:1046
 msgid "Nothing is being cached."
 msgstr "Nic nie jest buforowane w pamięci podręcznej."
 
-#: includes/class-admin.php:987
+#: includes/class-admin.php:1047
 msgid "Both caches are switched off, so this plugin is not making the site any faster."
 msgstr "Obie pamięci podręczne są wyłączone, więc ta wtyczka nie przyspiesza witryny."
 
-#: includes/class-admin.php:994
+#: includes/class-admin.php:1054
 msgid "Caching is active on this site."
 msgstr "Pamięć podręczna jest aktywna na tej witrynie."
 
-#: includes/class-admin.php:1029
+#: includes/class-admin.php:1089
 msgid "Redis refused the username or password. Check the Redis credentials in wp-config.php or on this screen."
 msgstr "Redis odrzucił nazwę użytkownika lub hasło. Sprawdź dane uwierzytelniające Redis w pliku wp-config.php lub na tym ekranie."
 
-#: includes/class-admin.php:1031
+#: includes/class-admin.php:1091
 msgid "Redis accepted the login but does not allow this site to store its keys. The Redis user needs permission for this site's key prefix."
 msgstr "Redis zaakceptował logowanie, ale nie zezwala tej witrynie na przechowywanie jej kluczy. Użytkownik Redis wymaga uprawnień do prefiksu kluczy tej witryny."
 
-#: includes/class-admin.php:1033
+#: includes/class-admin.php:1093
 msgid "Redis refused the database number. Check the Redis database setting."
 msgstr "Redis odrzucił numer bazy danych. Sprawdź ustawienia bazy danych Redis."
 
-#: includes/class-admin.php:1035
+#: includes/class-admin.php:1095
 msgid "Redis is out of memory and is refusing new data."
 msgstr "Pamięć Redis wyczerpała się i odrzuca nowe dane."
 
-#: includes/class-admin.php:1037
+#: includes/class-admin.php:1097
 msgid "The phpredis extension is not installed, so WordPress is using its own in-memory cache. Ask your host to enable phpredis."
 msgstr "Rozszerzenie phpredis nie jest zainstalowane, więc WordPress używa własnej pamięci podręcznej w pamięci RAM. Poproś swojego usługodawcę hostingowego o włączenie phpredis."
 
-#: includes/class-admin.php:1039
+#: includes/class-admin.php:1099
 msgid "WP_REDIS_DISABLED is set in wp-config.php, so the object cache is switched off."
 msgstr "Stała WP_REDIS_DISABLED jest ustawiona w pliku wp-config.php, więc pamięć podręczna obiektów jest wyłączona."
 
-#: includes/class-admin.php:1041
+#: includes/class-admin.php:1101
 msgid "The Redis server could not be reached. Check the Redis host and port, and that Redis is running."
 msgstr "Nie można połączyć się z serwerem Redis. Sprawdź host i port Redis oraz to, czy Redis działa."
 
-#: includes/class-admin.php:1043
+#: includes/class-admin.php:1103
 msgid "Redis did not return the value that was just written to it. Check the Redis server's logs."
 msgstr "Redis nie zwrócił wartości, która została przed chwilą do niego zapisana. Sprawdź dzienniki serwera Redis."
 
-#: includes/class-admin.php:1058
+#: includes/class-admin.php:1118
 #: includes/class-status.php:137
 msgid "Pages are served by"
 msgstr "Strony są obsługiwane przez"
 
-#: includes/class-admin.php:1060
+#: includes/class-admin.php:1120
 msgid "LiteSpeed — pages are cached by the web server"
 msgstr "LiteSpeed — strony są buforowane przez serwer WWW"
 
-#: includes/class-admin.php:1064
+#: includes/class-admin.php:1124
 msgid "Pages stored on disk"
 msgstr "Strony zapisane na dysku"
 
-#: includes/class-admin.php:1068
+#: includes/class-admin.php:1128
 msgid "Redis support"
 msgstr "Obsługa Redis"
 
-#: includes/class-admin.php:1070
+#: includes/class-admin.php:1130
 msgid "phpredis is installed"
 msgstr "phpredis jest zainstalowany"
 
-#: includes/class-admin.php:1071
+#: includes/class-admin.php:1131
 msgid "phpredis is not installed"
 msgstr "phpredis nie jest zainstalowany"
 
-#: includes/class-admin.php:1074
+#: includes/class-admin.php:1134
 msgid "Page lifetime"
 msgstr "Czas życia strony"
 
-#: includes/class-admin.php:1150
+#: includes/class-admin.php:1210
 msgid "You are not allowed to purge the cache."
 msgstr "Nie masz uprawnień do wyczyszczenia pamięci podręcznej."
 
-#: includes/class-admin.php:1156
+#: includes/class-admin.php:1216
 msgid "Cache purge requested."
 msgstr "Zażądano wyczyszczenia pamięci podręcznej."
 
-#: includes/class-admin.php:1184
+#: includes/class-admin.php:1244
 msgid "Zinn® Cache is on. Tell it what kind of site this is and it sets itself up in one press."
 msgstr "Zinn® Cache jest włączona. Określ, jakiego rodzaju jest to witryna, a skonfiguruje się sama za jednym kliknięciem."
 
-#: includes/class-admin.php:1186
+#: includes/class-admin.php:1246
 msgid "Open set-up"
 msgstr "Otwórz konfigurację"
 
-#: includes/class-admin.php:1193
+#: includes/class-admin.php:1253
 msgid "Zinn® Cache: another object-cache drop-in is installed, so the Redis object cache is not managed by this plugin."
 msgstr "Zinn® Cache: zainstalowany jest inny drop-in object-cache, dlatego pamięć podręczna obiektów Redis nie jest zarządzana przez tę wtyczkę."
 
-#: includes/class-admin.php:1207
+#: includes/class-admin.php:1267
 msgid "detected"
 msgstr "Wykryto"
 
-#: includes/class-admin.php:1208
+#: includes/class-admin.php:1268
 msgid "not detected"
 msgstr "Nie wykryto"
 
-#: includes/class-admin.php:1212
+#: includes/class-admin.php:1272
 msgid "phpredis extension missing"
 msgstr "Brak rozszerzenia phpredis"
 
-#: includes/class-admin.php:1214
+#: includes/class-admin.php:1274
 msgid "installed, not storing anything"
 msgstr "zainstalowane, nic nie przechowuje"
 
-#: includes/class-admin.php:1216
+#: includes/class-admin.php:1276
 msgid "active, managed by your host"
 msgstr "aktywny, zarządzany przez twojego usługodawcę hostingowego"
 
-#: includes/class-admin.php:1218
+#: includes/class-admin.php:1278
 msgid "active"
 msgstr "Aktywny"
 
-#: includes/class-admin.php:1220
+#: includes/class-admin.php:1280
 msgid "inactive"
 msgstr "Nieaktywny"
 
-#: includes/class-admin.php:1225
+#: includes/class-admin.php:1285
 msgid "LiteSpeed cache:"
 msgstr "Pamięć podręczna LiteSpeed:"
 
-#: includes/class-admin.php:1227
+#: includes/class-admin.php:1287
 msgid "Redis object cache:"
 msgstr "Pamięć podręczna obiektów Redis:"
 
@@ -1043,15 +1071,15 @@ msgstr "Nie udało się usunąć wtyczki drop-in object-cache."
 msgid "The WordPress filesystem is not writable, so the object-cache drop-in could not be managed."
 msgstr "System plików WordPressa nie jest zapisywalny, dlatego nie można było zarządzać drop-inem object-cache."
 
-#: includes/class-page-cache.php:380
+#: includes/class-page-cache.php:396
 msgid "Another page-cache plugin has installed wp-content/advanced-cache.php. Remove that plugin first, or keep using its page cache."
 msgstr "Wtyczka innej pamięci podręcznej stron zainstalowała wp-content/advanced-cache.php. Usuń najpierw tę wtyczkę lub nadal korzystaj z jej pamięci podręcznej stron."
 
-#: includes/class-page-cache.php:383
+#: includes/class-page-cache.php:399
 msgid "The folder wp-content/cache/zinn-cache could not be written, so pages cannot be cached."
 msgstr "Nie można zapisać w folderze wp-content/cache/zinn-cache, dlatego strony nie mogą być buforowane w pamięci podręcznej."
 
-#: includes/class-page-cache.php:390
+#: includes/class-page-cache.php:406
 msgid "wp-content/advanced-cache.php could not be written, so pages cannot be cached."
 msgstr "Nie udało się zapisać wp-content/advanced-cache.php, więc strony nie mogą być buforowane w pamięci podręcznej."
 
@@ -1065,7 +1093,7 @@ msgstr "Co minutę (odświeżanie Zinn® Cache)"
 msgid "Server load %1$.1f is over the limit of %2$.1f."
 msgstr "Obciążenie serwera %1$.1f przekracza limit %2$.1f."
 
-#: includes/class-rest-controller.php:182
+#: includes/class-rest-controller.php:218
 msgid "None of those is an address on this site."
 msgstr "Żaden z nich nie jest adresem w tej witrynie."
 
@@ -6086,42 +6114,50 @@ msgid "Returns the diagnostics report support asks for: versions, server limits,
 msgstr "Zwraca raport diagnostyczny, o który prosi pomoc techniczna: wersje, limity serwera, stan pamięci podręcznej i ostatnie błędy. Nie zawiera haseł ani kluczy."
 
 #: includes/mcp/class-rest-map.php:37
+msgid "Turn Cloudflare Development Mode on or off"
+msgstr "Włącz lub wyłącz tryb deweloperski Cloudflare"
+
+#: includes/mcp/class-rest-map.php:38
+msgid "Sets Cloudflare Development Mode for this site's zone (on: true or false) with the saved Cloudflare token, which needs Zone Settings Edit. While on, Cloudflare skips its cache for three hours and then turns it back on by itself; Cloudflare's refusal is returned as the reason."
+msgstr "Ustawia Cloudflare Development Mode dla strefy tej witryny (on: true lub false) przy użyciu zapisanego tokenu Cloudflare, który wymaga uprawnienia Zone Settings Edit. Gdy funkcja jest włączona, Cloudflare pomija swoją pamięć podręczną przez trzy godziny, a następnie samoczynnie ją ponownie włącza; odmowa ze strony Cloudflare jest zwracana jako powód."
+
+#: includes/mcp/class-rest-map.php:46
 msgid "Detect the caches in front of the site"
 msgstr "Wykryj pamięci podręczne przed witryną"
 
-#: includes/mcp/class-rest-map.php:38
+#: includes/mcp/class-rest-map.php:47
 msgid "Requests the home page as a visitor would and stores which caches answered. With sample: true it also requests the newest pages twice and counts how often each layer served them from its cache."
 msgstr "Wysyła zapytanie o stronę główną tak, jak zrobiłby to odwiedzający, i zapisuje, które pamięci podręczne odpowiedziały. Z parametrem sample: true wysyła także dwukrotnie zapytanie o najnowsze strony i zlicza, jak często każda warstwa serwowała je ze swojej pamięci podręcznej."
 
-#: includes/mcp/class-rest-map.php:46
+#: includes/mcp/class-rest-map.php:55
 msgid "Purge the cache"
 msgstr "Wyczyść pamięć podręczną"
 
-#: includes/mcp/class-rest-map.php:47
+#: includes/mcp/class-rest-map.php:56
 msgid "Discards cached pages: everything (all: true), some addresses (urls) or everything tagged (tags). Pages are rebuilt as visitors arrive."
 msgstr "Odrzuca strony z pamięci podręcznej: wszystko (all: true), niektóre adresy (urls) lub wszystkie otagowane elementy (tags). Strony są tworzone na nowo, gdy pojawiają się odwiedzający."
 
-#: includes/mcp/class-rest-map.php:55
+#: includes/mcp/class-rest-map.php:64
 msgid "Purge some addresses on every cache layer"
 msgstr "Wyczyść niektóre adresy na każdej warstwie pamięci podręcznej"
 
-#: includes/mcp/class-rest-map.php:56
+#: includes/mcp/class-rest-map.php:65
 msgid "Removes these addresses (paths such as /about/ or full addresses on this site) from the disk cache, the server cache and Cloudflare at once, and says what each layer answered."
 msgstr "Usuwa te adresy (ścieżki takie jak /about/ lub pełne adresy w tej witrynie) jednocześnie z pamięci podręcznej dysku, pamięci podręcznej serwera i Cloudflare oraz informuje, co odpowiedziała każda z warstw."
 
-#: includes/mcp/class-rest-map.php:64
+#: includes/mcp/class-rest-map.php:73
 msgid "Start or stop the paced refresh"
 msgstr "Rozpocznij lub zatrzymaj odświeżanie stopniowe"
 
-#: includes/mcp/class-rest-map.php:65
+#: includes/mcp/class-rest-map.php:74
 msgid "action: start refreshes every page a batch per minute (what updates do instead of emptying the cache); action: stop ends a running refresh."
 msgstr "action: start odświeża każdą stronę partiami co minutę (to, co robią aktualizacje zamiast czyszczenia pamięci podręcznej); action: stop kończy trwające odświeżanie."
 
-#: includes/mcp/class-rest-map.php:73
+#: includes/mcp/class-rest-map.php:82
 msgid "Read what is caching the site"
 msgstr "Przeczytaj, co buforuje witrynę"
 
-#: includes/mcp/class-rest-map.php:74
+#: includes/mcp/class-rest-map.php:83
 msgid "Returns which cache serves pages (LiteSpeed, nginx, Varnish, Apache, Cloudflare or the plugin's disk cache), what the last detection saw, each layer's size where WordPress can read it, the purge queue, the paced refresh and the recent purges."
 msgstr "Zwraca informację o tym, która pamięć podręczna serwuje strony (LiteSpeed, nginx, Varnish, Apache, Cloudflare lub pamięć podręczna wtyczki na dysku), co wykryło ostatnie sprawdzenie, rozmiar każdej warstwy, tam gdzie WordPress może go odczytać, kolejkę czyszczenia, odświeżanie stopniowe oraz ostatnie czyszczenia."
 
@@ -6141,6 +6177,7 @@ msgstr "Apache przechowuje tutaj każdą stronę pod adresem /index.php, poniewa
 
 #: includes/server/class-cloudflare.php:94
 #: includes/server/class-cloudflare.php:119
+#: includes/server/class-cloudflare.php:149
 msgid "Cloudflare needs a zone id and an API token."
 msgstr "Cloudflare wymaga identyfikatora strefy oraz tokenu API."
 
@@ -6152,15 +6189,16 @@ msgstr "Opróżnianie całej strefy Cloudflare jest wyłączone w ustawieniach. 
 msgid "Cloudflare’s own hit ratio is in your Cloudflare dashboard, under Caching."
 msgstr "Własny współczynnik trafień Cloudflare znajdziesz w swoim kokpicie Cloudflare, w sekcji Buforowanie."
 
-#: includes/server/class-cloudflare.php:162
-msgid "Cloudflare is rate-limiting purges; the rest are retried shortly."
-msgstr "Cloudflare ogranicza częstotliwość czyszczenia; pozostałe próby zostaną ponowione wkrótce."
-
 #. translators: 1: HTTP status code, 2: Cloudflare's error message.
-#: includes/server/class-cloudflare.php:166
+#: includes/server/class-cloudflare.php:182
+#: includes/server/class-cloudflare.php:217
 #, php-format
 msgid "Cloudflare answered HTTP %1$d. %2$s"
 msgstr "Cloudflare zwrócił błąd HTTP %1$d. %2$s"
+
+#: includes/server/class-cloudflare.php:213
+msgid "Cloudflare is rate-limiting purges; the rest are retried shortly."
+msgstr "Cloudflare ogranicza częstotliwość czyszczenia; pozostałe próby zostaną ponowione wkrótce."
 
 #: includes/server/class-driver.php:98
 msgid "This cache runs on the server, where WordPress cannot read its size."

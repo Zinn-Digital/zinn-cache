@@ -284,6 +284,36 @@
             "mcp_tool": "zinn-cache-reset-settings"
         },
         {
+            "name": "zinn-cache/set-cloudflare-development-mode",
+            "label": "Turn Cloudflare Development Mode on or off",
+            "description": "Sets Cloudflare Development Mode for this site's zone (on: true or false) with the saved Cloudflare token, which needs Zone Settings Edit. While on, Cloudflare skips its cache for three hours and then turns it back on by itself; Cloudflare's refusal is returned as the reason.",
+            "edition": "free",
+            "capability": "manage_options (the REST route's own check)",
+            "annotations": {
+                "readonly": false,
+                "destructive": false,
+                "idempotent": false
+            },
+            "input_schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "properties": {
+                    "on": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "on"
+                ]
+            },
+            "output_schema": {},
+            "rest": {
+                "method": "POST",
+                "path": "/wp-json/wp-abilities/v1/abilities/zinn-cache/set-cloudflare-development-mode/run"
+            },
+            "mcp_tool": "zinn-cache-set-cloudflare-development-mode"
+        },
+        {
             "name": "zinn-cache/update-settings",
             "label": "Change the cache settings",
             "description": "Changes the settings you send and keeps the rest (page cache, how long pages stay cached, the object cache and its Redis connection, purging rules and exclusions). Values are checked and corrected exactly as on the Cache screen.",

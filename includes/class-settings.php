@@ -55,6 +55,7 @@ final class Settings {
 			'purge_on_upgrade'            => true,
 			'exclude_uris'                => array(),
 			'exclude_query_keys'          => array(),
+			'cache_query_keys'            => array(),
 			'exclude_cookies'             => array(),
 			'redis_host'                  => '127.0.0.1',
 			'redis_port'                  => 6379,
@@ -133,6 +134,7 @@ final class Settings {
 			'purge_on_upgrade'            => self::to_bool( $raw['purge_on_upgrade'] ?? $defaults['purge_on_upgrade'] ),
 			'exclude_uris'                => self::to_list( $raw['exclude_uris'] ?? array() ),
 			'exclude_query_keys'          => self::to_list( $raw['exclude_query_keys'] ?? array() ),
+			'cache_query_keys'            => self::to_query_keys( $raw['cache_query_keys'] ?? array() ),
 			'exclude_cookies'             => self::to_list( $raw['exclude_cookies'] ?? array() ),
 			'redis_host'                  => self::to_host( $raw['redis_host'] ?? $defaults['redis_host'] ),
 			'redis_port'                  => self::clamp_int( $raw['redis_port'] ?? $defaults['redis_port'], 1, 65535, (int) $defaults['redis_port'] ),
@@ -428,10 +430,28 @@ final class Settings {
 	}
 
 	/**
-	 * Normalise a list input (array or newline string) to trimmed, unique values.
+	 * Normalise the query-string parameters that are cached as separate pages: names only
+	 * (letters, digits, `_`, `.`, `-`), unique.
 	 *
 	 * @param mixed $value Raw list input.
 	 * @return string[]
+	 */
+	private static function to_query_keys( $value ): array {
+		$keys = array();
+		foreach ( self::to_list( $value ) as $item ) {
+			$item = (string) preg_replace( '/[^A-Za-z0-9_.-]/', '', $item );
+			if ( '' !== $item ) {
+				$keys[] = $item;
+			}
+		}
+		return array_values( array_unique( $keys ) );
+	}
+
+	/**
+	 * A setting that is a list: one entry per line, blanks dropped.
+	 *
+	 * @param mixed $value A string (one entry per line) or an array.
+	 * @return array<int,string>
 	 */
 	private static function to_list( $value ): array {
 		if ( is_string( $value ) ) {

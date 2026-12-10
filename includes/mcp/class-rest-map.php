@@ -32,6 +32,15 @@ final class Rest_Map {
 		return array(
 			array(
 				'method'      => 'POST',
+				'route'       => '/zinn-cache/v1/cloudflare-development-mode',
+				'name'        => 'zinn-cache/set-cloudflare-development-mode',
+				'label'       => __( 'Turn Cloudflare Development Mode on or off', 'zinn-cache' ),
+				'description' => __( 'Sets Cloudflare Development Mode for this site\'s zone (on: true or false) with the saved Cloudflare token, which needs Zone Settings Edit. While on, Cloudflare skips its cache for three hours and then turns it back on by itself; Cloudflare\'s refusal is returned as the reason.', 'zinn-cache' ),
+				'edition'     => 'free',
+				'capability'  => 'manage_options (the REST route\'s own check)',
+			),
+			array(
+				'method'      => 'POST',
 				'route'       => '/zinn-cache/v1/probe',
 				'name'        => 'zinn-cache/detect-cache-layers',
 				'label'       => __( 'Detect the caches in front of the site', 'zinn-cache' ),

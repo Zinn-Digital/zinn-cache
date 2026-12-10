@@ -39,17 +39,19 @@ function zinn_cache_advanced_cache_serve() {
 		return;
 	}
 
-	$uri   = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '/';
-	$parts = explode( '?', $uri, 2 );
-	$path  = '' === $parts[0] ? '/' : $parts[0];
-	$keys  = array();
+	$uri      = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '/';
+	$parts    = explode( '?', $uri, 2 );
+	$path     = '' === $parts[0] ? '/' : $parts[0];
+	$keys     = array();
+	$key_path = $path;
 	if ( isset( $parts[1] ) && '' !== $parts[1] ) {
 		parse_str( $parts[1], $query );
 		$keys = array_map( 'strval', array_keys( $query ) );
-		foreach ( $keys as $key ) {
-			if ( ! in_array( $key, (array) $config['ignored'], true ) ) {
-				return;
-			}
+		// Tracking keys are dropped; the site's allow-listed parameters become part of the page's
+		// own key (a separate cached page each); any other parameter bypasses the cache.
+		$key_path = \Zinn\Cache\Exclusions::cache_key_path( $path, $parts[1], (array) $config['ignored'], (array) ( $config['query_keys'] ?? array() ) );
+		if ( null === $key_path ) {
+			return;
 		}
 	}
 	$cookies = array_map( 'strval', array_keys( $_COOKIE ) );
@@ -80,12 +82,12 @@ function zinn_cache_advanced_cache_serve() {
 	// can put a separator or a dot into the key (the taint rule cannot know a hash's alphabet).
 	// Re-check if the key ever becomes anything but a hash of the path — the raw path, a slug,
 	// or a query-string part would make the finding true.
-	$base = $root . '/pages/' . $host . '/' . md5( $path );
+	$base = $root . '/pages/' . $host . '/' . md5( $key_path );
 	if ( ! is_file( $base . '.json' ) || ! is_file( $base . '.html' ) ) { // nosemgrep: php.lang.security.injection.tainted-filename.tainted-filename -- md5() key, see above.
 		return;
 	}
 	$meta = json_decode( (string) file_get_contents( $base . '.json' ), true ); // nosemgrep: php.lang.security.injection.tainted-filename.tainted-filename -- md5() key, see above.
-	if ( ! is_array( $meta ) || (int) ( $meta['expires'] ?? 0 ) <= time() || (string) ( $meta['url'] ?? '' ) !== $path ) {
+	if ( ! is_array( $meta ) || (int) ( $meta['expires'] ?? 0 ) <= time() || (string) ( $meta['url'] ?? '' ) !== $key_path ) {
 		return;
 	}
 	if ( headers_sent() ) {

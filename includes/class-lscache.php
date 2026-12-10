@@ -393,10 +393,11 @@ final class Lscache {
 	 * @return string The unmodified body.
 	 */
 	private function finalize_disk( string $buffer ): string {
-		$uri   = $this->request_uri();
-		$parts = explode( '?', $uri, 2 );
-		$keys  = $this->query_keys();
-		if ( ! $this->request_is_cacheable() || 200 !== http_response_code() || ! Page_Cache::query_is_ignorable( $keys ) || is_feed() || ! $this->is_html_response() || false === stripos( $buffer, '</html>' ) ) {
+		$uri      = $this->request_uri();
+		$parts    = explode( '?', $uri, 2 );
+		$path     = '' === $parts[0] ? '/' : $parts[0];
+		$key_path = Exclusions::cache_key_path( $path, $parts[1] ?? '', Page_Cache::IGNORED_QUERY_KEYS, $this->as_list( $this->settings['cache_query_keys'] ?? array() ) );
+		if ( ! $this->request_is_cacheable() || 200 !== http_response_code() || null === $key_path || is_feed() || ! $this->is_html_response() || false === stripos( $buffer, '</html>' ) ) {
 			if ( ! headers_sent() ) {
 				header( 'X-Zinn-Cache: BYPASS' );
 			}
@@ -406,7 +407,11 @@ final class Lscache {
 		$type    = 'text/html; charset=' . get_option( 'blog_charset', 'UTF-8' );
 		$ttl     = $this->ttl_for_request();
 		$control = self::html_browser_control( $ttl );
-		Page_Cache::store( $host, '' === $parts[0] ? '/' : $parts[0], $buffer, $ttl, $this->current_page_tags(), $type, $control );
+		$tags    = $this->current_page_tags();
+		if ( $key_path !== $path ) {
+			$tags[] = Page_Cache::variant_tag( Page_Cache::host_dir( $host ), $path );
+		}
+		Page_Cache::store( $host, $key_path, $buffer, $ttl, $tags, $type, $control );
 		if ( ! headers_sent() ) {
 			if ( '' !== $control && ! self::cache_control_already_set() ) {
 				header( 'Cache-Control: ' . $control );

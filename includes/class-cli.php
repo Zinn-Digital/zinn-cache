@@ -56,7 +56,39 @@ final class Cli {
 			\WP_CLI::add_command( 'zinn-cache server detect', array( self::class, 'server_detect' ) );
 			\WP_CLI::add_command( 'zinn-cache server drain', array( self::class, 'server_drain' ) );
 			\WP_CLI::add_command( 'zinn-cache refresh', array( self::class, 'refresh' ) );
+			\WP_CLI::add_command( 'zinn-cache cloudflare dev-mode', array( self::class, 'cloudflare_dev_mode' ) );
 		}
+	}
+
+	/**
+	 * Turn Cloudflare Development Mode on or off (uses the stored Cloudflare token).
+	 *
+	 * ## OPTIONS
+	 *
+	 * <state>
+	 * : `on` (Cloudflare skips its cache for three hours) or `off`.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp zinn-cache cloudflare dev-mode on
+	 *
+	 * @param array<int,string>    $args       The state.
+	 * @param array<string,string> $assoc_args Named arguments (unused).
+	 * @return void
+	 */
+	public static function cloudflare_dev_mode( array $args, array $assoc_args ): void {
+		unset( $assoc_args );
+		$state = strtolower( (string) ( $args[0] ?? '' ) );
+		if ( ! in_array( $state, array( 'on', 'off' ), true ) ) {
+			\WP_CLI::error( 'Say "on" or "off".' );
+			return;
+		}
+		$result = Admin::cloudflare_dev_mode( 'on' === $state );
+		if ( 'success' === $result['kind'] ) {
+			\WP_CLI::success( $result['message'] );
+			return;
+		}
+		\WP_CLI::error( $result['message'] );
 	}
 
 	/**

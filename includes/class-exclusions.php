@@ -177,6 +177,44 @@ final class Exclusions {
 	}
 
 	/**
+	 * The path a request is stored under, once tracking keys are dropped and the site's
+	 * allow-listed query parameters are folded in, or null when the request must bypass.
+	 *
+	 * ⛔ A cache keyed on arbitrary query strings is a disk any visitor can fill, so ONLY the
+	 * parameters the owner named are kept, and only with a short plain value; anything else on
+	 * the URL bypasses the cache exactly as before. Pairs are sorted so `?a=1&b=2` and
+	 * `?b=2&a=1` share one page. Used by the drop-in AND the writer: one function, one key.
+	 *
+	 * @param string   $path    URL path, beginning with `/`.
+	 * @param string   $query   Raw query string (after the `?`), or ''.
+	 * @param string[] $ignored Tracking keys that never change a page.
+	 * @param string[] $allowed Parameters cached as separate pages.
+	 * @return string|null
+	 */
+	public static function cache_key_path( string $path, string $query, array $ignored, array $allowed ): ?string {
+		if ( '' === $query ) {
+			return $path;
+		}
+		parse_str( $query, $pairs );
+		$kept = array();
+		foreach ( $pairs as $key => $value ) {
+			$key = (string) $key;
+			if ( in_array( $key, $ignored, true ) ) {
+				continue;
+			}
+			if ( ! in_array( $key, $allowed, true ) || ! is_string( $value ) || 1 !== preg_match( '/^[A-Za-z0-9._~-]{1,64}$/', $value ) ) {
+				return null;
+			}
+			$kept[ $key ] = $value;
+		}
+		if ( array() === $kept ) {
+			return $path;
+		}
+		ksort( $kept );
+		return $path . '?' . http_build_query( $kept );
+	}
+
+	/**
 	 * Determine whether a request must bypass the cache.
 	 *
 	 * @param string                                                                                              $request_uri  Raw request URI, e.g. `/checkout/?step=2`.

@@ -224,6 +224,17 @@ final class Admin {
 							'confirm'  => __( 'Every cached page is discarded at once, on every cache layer this plugin purges, and every visitor will reach WordPress until pages are rebuilt. Updates do not need this: they refresh pages gradually by themselves. Continue?', 'zinn-cache' ),
 							'callback' => array( __CLASS__, 'purge_all_now' ),
 						),
+						array(
+							'id'       => 'zinn_cache_cf_dev_on',
+							'label'    => __( 'Cloudflare Development Mode: on', 'zinn-cache' ),
+							'confirm'  => __( 'Cloudflare will skip its cache for this site for three hours, then turn it back on by itself. Visitors reach your server directly meanwhile. Continue?', 'zinn-cache' ),
+							'callback' => array( __CLASS__, 'cloudflare_dev_mode_on' ),
+						),
+						array(
+							'id'       => 'zinn_cache_cf_dev_off',
+							'label'    => __( 'Cloudflare Development Mode: off', 'zinn-cache' ),
+							'callback' => array( __CLASS__, 'cloudflare_dev_mode_off' ),
+						),
 					)
 				),
 			)
@@ -890,6 +901,15 @@ final class Admin {
 				'default'     => array(),
 			),
 			array(
+				'key'         => 'cache_query_keys',
+				'type'        => 'textarea',
+				'sanitize'    => 'csv',
+				'label'       => __( 'Cached query parameters', 'zinn-cache' ),
+				'description' => __( 'One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. Purging a page purges its variants.', 'zinn-cache' ),
+				'rows'        => 4,
+				'default'     => array(),
+			),
+			array(
 				'key'         => 'exclude_cookies',
 				'type'        => 'textarea',
 				'sanitize'    => 'csv',
@@ -924,6 +944,46 @@ final class Admin {
 		return array(
 			'kind'    => 'success',
 			'message' => __( 'Every cached page has been discarded. They will be rebuilt as visitors arrive.', 'zinn-cache' ),
+		);
+	}
+
+	/**
+	 * Turn Cloudflare Development Mode on, from the Tools row (uses the stored purge token).
+	 *
+	 * @return array<string, string>
+	 */
+	public static function cloudflare_dev_mode_on(): array {
+		return self::cloudflare_dev_mode( true );
+	}
+
+	/**
+	 * Turn Cloudflare Development Mode off, from the Tools row.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function cloudflare_dev_mode_off(): array {
+		return self::cloudflare_dev_mode( false );
+	}
+
+	/**
+	 * Switch Cloudflare Development Mode and say what Cloudflare answered.
+	 *
+	 * @param bool $on Whether to turn it on.
+	 * @return array<string, string>
+	 */
+	public static function cloudflare_dev_mode( bool $on ): array {
+		$result = ( new Server\Cloudflare( Settings::get() ) )->set_development_mode( $on );
+		if ( ! $result['ok'] ) {
+			return array(
+				'kind'    => 'error',
+				'message' => $result['error'],
+			);
+		}
+		return array(
+			'kind'    => 'success',
+			'message' => $on
+				? __( 'Cloudflare Development Mode is on. Cloudflare skips its cache for three hours, then turns it back on by itself.', 'zinn-cache' )
+				: __( 'Cloudflare Development Mode is off. Cloudflare caches this site again.', 'zinn-cache' ),
 		);
 	}
 

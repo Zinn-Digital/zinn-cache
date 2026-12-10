@@ -252,13 +252,13 @@ msgid "Speed score"
 msgstr "スピードスコア"
 
 #: includes/class-admin.php:189
-#: includes/class-admin.php:610
+#: includes/class-admin.php:621
 #: includes/class-setup.php:217
 msgid "Page cache"
 msgstr "ページキャッシュ"
 
 #: includes/class-admin.php:193
-#: includes/class-admin.php:695
+#: includes/class-admin.php:706
 msgid "Object cache"
 msgstr "オブジェクトキャッシュ"
 
@@ -279,7 +279,7 @@ msgid "Lighter pages"
 msgstr "より軽量なページ"
 
 #: includes/class-admin.php:213
-#: includes/class-admin.php:583
+#: includes/class-admin.php:594
 #: includes/mcp-kit/class-server.php:334
 msgid "AI agents (MCP)"
 msgstr "AI エージェント (MCP)"
@@ -292,726 +292,754 @@ msgstr "今すぐすべて空にする"
 msgid "Every cached page is discarded at once, on every cache layer this plugin purges, and every visitor will reach WordPress until pages are rebuilt. Updates do not need this: they refresh pages gradually by themselves. Continue?"
 msgstr "このプラグインがパージするすべてのキャッシュレイヤーにおいて、キャッシュされたすべてのページが一度に破棄され、ページが再構築されるまで各訪問者は WordPress に直接アクセスします。更新にはこの操作は不要です。更新は自動的にページを徐々に再読み込みします。続行しますか ?"
 
-#: includes/class-admin.php:254
+#: includes/class-admin.php:229
+msgid "Cloudflare Development Mode: on"
+msgstr "Cloudflare 開発モード: オン"
+
+#: includes/class-admin.php:230
+msgid "Cloudflare will skip its cache for this site for three hours, then turn it back on by itself. Visitors reach your server directly meanwhile. Continue?"
+msgstr "Cloudflare はこのサイトのキャッシュを3時間スキップし、その後自動的にオンに戻します。その間、訪問者はサーバーに直接アクセスします。続行しますか ?"
+
+#: includes/class-admin.php:235
+msgid "Cloudflare Development Mode: off"
+msgstr "Cloudflare 開発モード: オフ"
+
+#: includes/class-admin.php:265
 msgid "not checked yet"
 msgstr "まだ確認されていません"
 
-#: includes/class-admin.php:254
+#: includes/class-admin.php:265
 msgid "the check could not reach the site"
 msgstr "チェックはサイトにアクセスできませんでした"
 
-#: includes/class-admin.php:259
+#: includes/class-admin.php:270
 msgid "A page cache in front of WordPress"
 msgstr "WordPress の前段にあるページキャッシュ"
 
-#: includes/class-admin.php:260
+#: includes/class-admin.php:271
 msgid "Many hosts put nginx, Varnish or Apache’s own cache in front of WordPress. Those answer before PHP runs, so they are faster than any plugin; Zinn® Cache then does not add a second page cache behind them. It tells them which pages changed instead. On a LiteSpeed server nothing here is needed."
 msgstr "多くのホスティング環境では、WordPress の前面に nginx、Varnish、または Apache 独自のキャッシュが配置されています。これらは PHP が実行される前に応答するため、どのプラグインよりも高速です。そのため、Zinn® Cache はその背後に2つ目のページキャッシュを追加しません。代わりに、どのページが変更されたかをそれらに通知します。LiteSpeed サーバーでは、ここでの設定は一切不要です。"
 
-#: includes/class-admin.php:265
+#: includes/class-admin.php:276
 msgid "Server page cache"
 msgstr "サーバーページキャッシュ"
 
 #. translators: %s: what the last check saw.
-#: includes/class-admin.php:267
+#: includes/class-admin.php:278
 #, php-format
 msgid "Last check: %s. “Detect automatically” keeps Zinn® Cache’s own page cache out when a server cache is seen, but purges only reach a server cache you choose here, with how to reach it."
 msgstr "最終確認: %s。「自動検出」はサーバーキャッシュが検出された場合に Zinn® Cache 独自のページキャッシュを除外しますが、パージはここで選択したサーバーキャッシュとそのアクセス方法にのみ適用されます。"
 
-#: includes/class-admin.php:269
+#: includes/class-admin.php:280
 #: includes/class-status.php:154
 msgid "Detect automatically"
 msgstr "自動検出"
 
-#: includes/class-admin.php:270
+#: includes/class-admin.php:281
 msgid "None — use Zinn® Cache’s page cache"
 msgstr "なし — Zinn® Cache のページキャッシュを使用"
 
-#: includes/class-admin.php:271
+#: includes/class-admin.php:282
 msgid "nginx (proxy_cache or fastcgi_cache)"
 msgstr "nginx (proxy_cache または fastcgi_cache)"
 
-#: includes/class-admin.php:273
+#: includes/class-admin.php:284
 msgid "Apache mod_cache (disk)"
 msgstr "Apache mod_cache (ディスク)"
 
-#: includes/class-admin.php:280
+#: includes/class-admin.php:291
 msgid "Cache headers"
 msgstr "キャッシュヘッダー"
 
-#: includes/class-admin.php:281
+#: includes/class-admin.php:292
 msgid "Tell the server cache how long a page may be kept (s-maxage), and mark personal pages private"
 msgstr "サーバーキャッシュにページを保持できる期間を伝え (s-maxage)、個人ページを private としてマークします"
 
-#: includes/class-admin.php:282
+#: includes/class-admin.php:293
 msgid "Signed-in visitors, excluded addresses and form posts always get Cache-Control: private, no-store. This switch adds the shared-cache lifetime to pages that may be cached."
 msgstr "ログインした訪問者、除外されたアドレス、およびフォーム送信には、常に Cache-Control: private, no-store が適用されます。このスイッチにより、キャッシュ可能なページに共有キャッシュの有効期間が追加されます。"
 
-#: includes/class-admin.php:288
+#: includes/class-admin.php:299
 msgid "How to purge nginx"
 msgstr "nginx をパージする方法"
 
-#: includes/class-admin.php:290
+#: includes/class-admin.php:301
 msgid "A purge request per page (the ngx_cache_purge module)"
 msgstr "ページごとの消去リクエスト (ngx_cache_purge モジュール)"
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:302
 msgid "Delete the cache files (WordPress can read the cache folder)"
 msgstr "キャッシュファイルを削除 (WordPress はキャッシュフォルダーを読み取り可能)"
 
-#: includes/class-admin.php:292
+#: includes/class-admin.php:303
 msgid "Write the addresses to a folder for the host’s purger"
 msgstr "ホストのパージャー用にアドレスをフォルダーに書き込みます"
 
-#: includes/class-admin.php:300
+#: includes/class-admin.php:311
 msgid "Purge address"
 msgstr "アドレスを消去"
 
-#: includes/class-admin.php:301
+#: includes/class-admin.php:312
 msgid "Leave blank for {scheme}://{host}/purge{request_uri}. Tokens: {scheme}, {host}, {path}, {request_uri}, {url}."
 msgstr "{scheme}://{host}/purge{request_uri} には空白のままにします。トークン: {scheme}、{host}、{path}、{request_uri}、{url}。"
 
-#: includes/class-admin.php:311
+#: includes/class-admin.php:322
 msgid "Request method"
 msgstr "リクエストメソッド"
 
-#: includes/class-admin.php:325
+#: includes/class-admin.php:336
 msgid "Send purges to"
 msgstr "パージの送信先"
 
-#: includes/class-admin.php:326
+#: includes/class-admin.php:337
 msgid "For example http://127.0.0.1. Needed when a CDN is in front of nginx: a purge sent to the public address would reach the CDN, not nginx. The site’s host name goes in the Host header."
 msgstr "例: http://127.0.0.1。nginx の前に CDN がある場合に必要です。パブリックアドレスに送信されたパージは nginx ではなく CDN に到達します。サイトのホスト名は Host ヘッダーに入力します。"
 
-#: includes/class-admin.php:336
+#: includes/class-admin.php:347
 msgid "Cache folder"
 msgstr "キャッシュフォルダー"
 
-#: includes/class-admin.php:337
+#: includes/class-admin.php:348
 msgid "The folder in proxy_cache_path or fastcgi_cache_path, for example /var/cache/nginx/site. Only nginx cache files in it are ever deleted."
 msgstr "proxy_cache_path または fastcgi_cache_path にあるフォルダー (例: /var/cache/nginx/site)。削除されるのは、その中にある nginx のキャッシュファイルのみです。"
 
-#: includes/class-admin.php:347
+#: includes/class-admin.php:358
 msgid "levels="
 msgstr "レベル="
 
-#: includes/class-admin.php:348
+#: includes/class-admin.php:359
 msgid "The levels= value of the same line, usually 1:2."
 msgstr "同じ行の levels= の値 (通常は 1:2)。"
 
-#: includes/class-admin.php:358
+#: includes/class-admin.php:369
 msgid "Cache key"
 msgstr "キャッシュキー"
 
-#: includes/class-admin.php:359
+#: includes/class-admin.php:370
 msgid "Your proxy_cache_key or fastcgi_cache_key. Leave blank for $scheme$request_method$host$request_uri."
 msgstr "使用する proxy_cache_key または fastcgi_cache_key。$scheme$request_method$host$request_uri を使用する場合は空白のままにしてください。"
 
-#: includes/class-admin.php:370
+#: includes/class-admin.php:381
 msgid "Other key variables"
 msgstr "その他の主要な変数"
 
-#: includes/class-admin.php:371
+#: includes/class-admin.php:382
 msgid "For a variable of your own in the key, one per line as name=value1|value2 (an empty value allowed), for example encoding=gzip|. Every combination is purged."
 msgstr "キー内の独自の変数の場合、行ごとに1つずつ name=value1|value2 の形式で指定します (空の値も許可されます)。例: encoding=gzip|。すべての組み合わせが削除されます。"
 
-#: includes/class-admin.php:382
+#: includes/class-admin.php:393
 msgid "Spool folder"
 msgstr "スプールフォルダー"
 
-#: includes/class-admin.php:383
+#: includes/class-admin.php:394
 msgid "A folder outside the web root that your host’s purger reads. Each purge is one file with one address per line."
 msgstr "ホストのパージャーが読み取る、Web ルート外のフォルダー。各パージは 1 行に 1 つのアドレスが記載された 1 つのファイルです。"
 
-#: includes/class-admin.php:393
+#: includes/class-admin.php:404
 msgid "Varnish address"
 msgstr "Varnish アドレス"
 
-#: includes/class-admin.php:400
+#: includes/class-admin.php:411
 msgid "Varnish port"
 msgstr "Varnish ポート"
 
-#: includes/class-admin.php:409
+#: includes/class-admin.php:420
 msgid "Purge with"
 msgstr "次を使用してパージ"
 
-#: includes/class-admin.php:410
+#: includes/class-admin.php:421
 msgid "Your VCL must accept it from this server (an ACL in vcl_recv)."
 msgstr "お客様の VCL はこのサーバーからそれを受け入れる必要があります (vcl_recv 内の ACL)。"
 
-#: includes/class-admin.php:421
+#: includes/class-admin.php:432
 msgid "CacheRoot"
 msgstr "キャッシュルート"
 
-#: includes/class-admin.php:422
+#: includes/class-admin.php:433
 msgid "The CacheRoot folder of mod_cache_disk."
 msgstr "mod_cache_disk の CacheRoot フォルダー。"
 
-#: includes/class-admin.php:429
+#: includes/class-admin.php:440
 msgid "CacheDirLevels"
 msgstr "キャッシュディレクトリ階層数"
 
-#: includes/class-admin.php:438
+#: includes/class-admin.php:449
 msgid "CacheDirLength"
 msgstr "キャッシュディレクトリの長さ"
 
-#: includes/class-admin.php:446
+#: includes/class-admin.php:457
 #: includes/class-status.php:148
 #: includes/server/class-cloudflare.php:48
 msgid "Cloudflare"
 msgstr "Cloudflare"
 
-#: includes/class-admin.php:447
+#: includes/class-admin.php:458
 msgid "When Cloudflare caches your pages (a Cache Everything rule or APO), changed pages are purged from its edge by address."
 msgstr "Cloudflare がページをキャッシュする場合 (Cache Everything ルールまたは APO)、変更されたページはアドレスごとにエッジからパージされます。"
 
-#: includes/class-admin.php:452
+#: includes/class-admin.php:463
 msgid "Cloudflare purge"
 msgstr "Cloudflare のパージ"
 
-#: includes/class-admin.php:453
+#: includes/class-admin.php:464
 msgid "Purge changed pages from Cloudflare"
 msgstr "Cloudflare から変更されたページをパージする"
 
-#: includes/class-admin.php:459
+#: includes/class-admin.php:470
 msgid "Zone ID"
 msgstr "ゾーン ID"
 
-#: includes/class-admin.php:460
+#: includes/class-admin.php:471
 msgid "On the Overview page of your domain in Cloudflare."
 msgstr "Cloudflare のドメインの「概要」ページで確認できます。"
 
-#: includes/class-admin.php:469
+#: includes/class-admin.php:480
 msgid "API token"
 msgstr "API トークン"
 
-#: includes/class-admin.php:470
+#: includes/class-admin.php:481
 msgid "Set in wp-config.php (ZINN_CACHE_CLOUDFLARE_TOKEN); that one is used."
 msgstr "wp-config.php (ZINN_CACHE_CLOUDFLARE_TOKEN) で設定されています。そちらが使用されます。"
 
-#: includes/class-admin.php:470
+#: includes/class-admin.php:481
 msgid "Create a token with only Zone → Cache Purge → Purge, for this zone. It is never shown again or exported."
 msgstr "このゾーンに対して、Zone → Cache Purge → Purge のみを持つトークンを作成してください。再表示やエクスポートは一切行われません。"
 
-#: includes/class-admin.php:477
+#: includes/class-admin.php:488
 msgid "Empty all"
 msgstr "すべて空にする"
 
-#: includes/class-admin.php:478
+#: includes/class-admin.php:489
 msgid "Let “Empty all now” empty the whole Cloudflare zone too"
 msgstr "「今すぐすべて空にする」で Cloudflare ゾーン全体も空にする"
 
-#: includes/class-admin.php:479
+#: includes/class-admin.php:490
 msgid "Off by default: it empties every host name on the zone and sends every visitor to your server at once."
 msgstr "デフォルトで無効: ゾーン内のすべてのホスト名を空にし、すべての訪問者を一度にお使いのサーバーに送信します。"
 
-#: includes/class-admin.php:496
+#: includes/class-admin.php:507
 msgid "WordPress Heartbeat"
 msgstr "WordPress ハートビート"
 
-#: includes/class-admin.php:497
+#: includes/class-admin.php:508
 msgid "The Heartbeat is the browser asking WordPress every 15–60 seconds whether anything changed (autosave, post locks). Each ask is a PHP request the page cache cannot serve."
 msgstr "Heartbeat とは、ブラウザーが WordPress に対して 15–60 秒ごとに変更 (自動保存、投稿のロック) があったかどうかを問い合わせる機能です。各問い合わせは、ページキャッシュでは対応できない PHP リクエストです。"
 
-#: includes/class-admin.php:499
+#: includes/class-admin.php:510
 msgid "Leave it as WordPress sets it"
 msgstr "WordPress の設定のままにする"
 
-#: includes/class-admin.php:500
+#: includes/class-admin.php:511
 msgid "Once a minute everywhere"
 msgstr "毎分1回すべての場所で"
 
-#: includes/class-admin.php:501
+#: includes/class-admin.php:512
 msgid "Off on the public site, normal in the dashboard"
 msgstr "公開サイトではオフ、ダッシュボードでは通常"
 
-#: includes/class-admin.php:508
+#: includes/class-admin.php:519
 msgid "Web fonts"
 msgstr "Web フォント"
 
-#: includes/class-admin.php:509
+#: includes/class-admin.php:520
 msgid "Show text at once while Google Fonts load (display=swap), and connect to the font server early"
 msgstr "Google Fonts の読み込み中にテキストをすぐに表示し (display=swap)、フォントサーバーへ早期に接続します"
 
-#: includes/class-admin.php:516
+#: includes/class-admin.php:527
 msgid "Connect early to"
 msgstr "早期接続先:"
 
-#: includes/class-admin.php:517
+#: includes/class-admin.php:528
 msgid "One https:// address per line: servers your pages load from (a CDN, a payment or analytics script)."
 msgstr "1行につき1つの https:// アドレス: ページが読み込まれるサーバー (CDN、決済または解析スクリプト)。"
 
-#: includes/class-admin.php:524
+#: includes/class-admin.php:535
 #: includes/class-setup.php:220
 msgid "Lazy-load images"
 msgstr "画像の遅延読み込み"
 
-#: includes/class-admin.php:525
+#: includes/class-admin.php:536
 msgid "Images further down the page load only when the visitor scrolls to them"
 msgstr "ページ下部の画像は、訪問者がそこまでスクロールしたときにのみ読み込まれます"
 
-#: includes/class-admin.php:526
+#: includes/class-admin.php:537
 msgid "The first images on the page still load at once, and the first of them is fetched first, so the top of the page does not get slower."
 msgstr "ページの最初の画像は引き続き一度に読み込まれ、そのうち最初の画像が最優先で取得されるため、ページ上部の読み込みが遅くなることはありません。"
 
-#: includes/class-admin.php:532
+#: includes/class-admin.php:543
 msgid "Lazy-load videos and embeds"
 msgstr "動画と埋め込みを遅延読み込みする"
 
-#: includes/class-admin.php:533
+#: includes/class-admin.php:544
 msgid "YouTube, Vimeo, maps and other embeds load only when the visitor scrolls to them, and videos do not download before they are played"
 msgstr "YouTube、Vimeo、地図、その他の埋め込みコンテンツは、訪問者がそこまでスクロールしたときにのみ読み込まれ、動画は再生されるまでダウンロードされません"
 
-#: includes/class-admin.php:539
+#: includes/class-admin.php:550
 msgid "Images to load at once"
 msgstr "一度に読み込む画像数"
 
-#: includes/class-admin.php:540
+#: includes/class-admin.php:551
 msgid "How many images at the top of each page always load straight away (a logo and a main picture are usually 2)."
 msgstr "各ページの最上部にある画像のうち、常にすぐに読み込まれる画像の数 (通常、ロゴとメイン画像で2つです)。"
 
-#: includes/class-admin.php:549
+#: includes/class-admin.php:560
 #: includes/class-setup.php:223
 msgid "Local fonts"
 msgstr "ローカルフォント"
 
-#: includes/class-admin.php:550
+#: includes/class-admin.php:561
 msgid "Serve Google Fonts from this site instead of Google"
 msgstr "Google ではなくこのサイトから Google Fonts を配信する"
 
-#: includes/class-admin.php:551
+#: includes/class-admin.php:562
 msgid "Each Google Fonts stylesheet your theme or plugins load is copied once, with its font files, to the uploads folder, and pages then use the copy: one less connection before text shows, and visitors are not sent to Google. Until a copy is ready the page keeps Google's address. Switching this off deletes the copies."
 msgstr "テーマまたはプラグインが読み込む各 Google Fonts スタイルシートは、フォントファイルとともに uploads フォルダーに一度コピーされ、各ページはそのコピーを使用します。これによりテキストが表示される前の接続が1つ減り、訪問者が Google に送信されることもありません。コピーの準備ができるまで、ページは Google のアドレスを保持します。これをオフにするとコピーは削除されます。"
 
-#: includes/class-admin.php:557
+#: includes/class-admin.php:568
 msgid "CDN address"
 msgstr "CDN アドレス"
 
-#: includes/class-admin.php:558
+#: includes/class-admin.php:569
 msgid "For a pull CDN such as BunnyCDN or KeyCDN, for example https://cdn.example.com. Images, CSS, JavaScript and fonts under /wp-content/ and /wp-includes/ are served from it. Pages are not. Leave blank when Cloudflare proxies your whole site: it is already the CDN."
 msgstr "BunnyCDN や KeyCDN などのプル型 CDN 用 (例: https://cdn.example.com）。/wp-content/および/wp-includes/以下の画像、CSS、JavaScript、フォントがここから配信されます。ページは配信されません。Cloudflareがサイト全体をプロキシしている場合は空欄のままにしてください。すでにCDNとして機能しています。"
 
-#: includes/class-admin.php:565
+#: includes/class-admin.php:576
 msgid "Keep on this site"
 msgstr "このサイトに残す"
 
-#: includes/class-admin.php:566
+#: includes/class-admin.php:577
 msgid "Addresses containing any of these (one per line) are not moved to the CDN. Advanced: <code>regex:/uploads/20\\d\\d/</code> matches a pattern. To keep one image off the CDN, give it the class <code>zinn-no-cdn</code> (or <code>avoid-wphbcdn</code>)."
 msgstr "これらを含むアドレス (1行に1つ) は CDN に移動されません。高度な設定: <code>regex:/uploads/20\\d\\d/</code> はパターンに一致します。1枚の画像を CDN の対象から外すには、クラス <code>zinn-no-cdn</code> (または <code>avoid-wphbcdn</code>) を指定してください。"
 
-#: includes/class-admin.php:584
+#: includes/class-admin.php:595
 #: includes/mcp-kit/class-server.php:343
 msgid "Allow AI agents (MCP)"
 msgstr "AI エージェントを許可 (MCP)"
 
-#: includes/class-admin.php:585
+#: includes/class-admin.php:596
 #: includes/mcp-kit/class-server.php:345
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "オフ: 以下のツールとその REST ルートはまったく登録されていません。"
 
-#: includes/class-admin.php:604
+#: includes/class-admin.php:615
 msgid "Full-page cache"
 msgstr "フルページキャッシュ"
 
-#: includes/class-admin.php:605
+#: includes/class-admin.php:616
 msgid "On a LiteSpeed server, pages are served by the web server before WordPress runs. On any other server, this plugin stores each page as a file and serves it before WordPress loads. This is where nearly all the speed comes from."
 msgstr "LiteSpeed サーバーでは、WordPress が実行される前に Web サーバーによってページが配信されます。その他のサーバーでは、このプラグインが各ページをファイルとして保存し、WordPress が読み込まれる前に配信します。速度の向上はほぼすべてここから得られます。"
 
-#: includes/class-admin.php:611
+#: includes/class-admin.php:622
 msgid "Cache pages for visitors who are not signed in"
 msgstr "ログインしていない訪問者のページをキャッシュする"
 
-#: includes/class-admin.php:617
+#: includes/class-admin.php:628
 msgid "How long a page stays cached"
 msgstr "ページがキャッシュに保持される期間"
 
-#: includes/class-admin.php:618
+#: includes/class-admin.php:629
 msgid "Seconds. A week suits most sites; a news site publishing hourly wants far less."
 msgstr "秒単位。ほとんどのサイトでは1週間で十分ですが、毎時更新されるニュースサイトでははるかに短い時間が必要です。"
 
-#: includes/class-admin.php:627
+#: includes/class-admin.php:638
 msgid "How long a visitor’s browser keeps images and scripts"
 msgstr "訪問者のブラウザーが画像とスクリプトを保持する期間"
 
-#: includes/class-admin.php:628
+#: includes/class-admin.php:639
 msgid "Seconds. Applies to images, CSS and JavaScript only — never to pages. Set to 0 to leave this to your host."
 msgstr "秒。画像、CSS、JavaScript のみに適用され、ページには適用されません。ホストに任せるには 0 に設定してください。"
 
-#: includes/class-admin.php:636
+#: includes/class-admin.php:647
 msgid "Signed-in visitors"
 msgstr "ログイン中の訪問者"
 
-#: includes/class-admin.php:637
+#: includes/class-admin.php:648
 msgid "Never serve a cached page to a signed-in visitor"
 msgstr "ログインした訪問者にキャッシュされたページを提供しない"
 
-#: includes/class-admin.php:638
+#: includes/class-admin.php:649
 msgid "On is the safe answer and the default. Turn it off only if you know every cached page is identical for every signed-in user — a membership site is the usual reason not to."
 msgstr "有効にすることが安全な選択であり、初期設定です。キャッシュされたすべてのページがログイン中のすべてのユーザーに対して同一であることが確実な場合にのみ無効にしてください。会員制サイトは通常、無効にしない理由となります。"
 
-#: includes/class-admin.php:644
+#: includes/class-admin.php:655
 msgid "Different lifetimes for different content"
 msgstr "コンテンツごとに異なる有効期間"
 
-#: includes/class-admin.php:645
+#: includes/class-admin.php:656
 msgid "For example: a shop’s product pages for an hour, while everything else stays a week."
 msgstr "例: ショップの製品ページは1時間、その他すべては1週間保持されます。"
 
-#: includes/class-admin.php:646
+#: includes/class-admin.php:657
 msgid "Add a rule"
 msgstr "ルールを追加"
 
-#: includes/class-admin.php:653
+#: includes/class-admin.php:664
 msgid "Content type"
 msgstr "コンテンツタイプ"
 
-#: includes/class-admin.php:659
+#: includes/class-admin.php:670
 msgid "Seconds"
 msgstr "秒"
 
-#: includes/class-admin.php:680
-#: includes/class-admin.php:689
+#: includes/class-admin.php:691
+#: includes/class-admin.php:700
 msgid "Object cache (Redis)"
 msgstr "オブジェクトキャッシュ (Redis)"
 
-#: includes/class-admin.php:681
+#: includes/class-admin.php:692
 msgid "Your host runs a private Redis object cache for this site and keeps it configured. There is nothing to set up here; the status at the top of this screen shows whether it is working."
 msgstr "ご利用のホストはこのサイト専用のプライベート Redis オブジェクトキャッシュを実行し、設定を維持しています。ここで設定するものはありません。この画面の上部にあるステータスで正常に動作しているかを確認できます。"
 
-#: includes/class-admin.php:690
+#: includes/class-admin.php:701
 msgid "Caches the results of database queries. It helps most on a busy shop or a site with a lot of signed-in traffic, where the page cache cannot."
 msgstr "データベースクエリの結果をキャッシュします。ページのキャッシュでは対応できない、アクセスの多いショップやログインユーザーのトラフィックが多いサイトで最も効果を発揮します。"
 
-#: includes/class-admin.php:696
+#: includes/class-admin.php:707
 msgid "Install the Redis object-cache drop-in"
 msgstr "Redis オブジェクトキャッシュ drop-in をインストール"
 
-#: includes/class-admin.php:697
+#: includes/class-admin.php:708
 msgid "Needs the phpredis extension. If it is missing, the box above this screen says so."
 msgstr "phpredis 拡張機能が必要です。不足している場合は、この画面の上のボックスにその旨が表示されます。"
 
-#: includes/class-admin.php:703
+#: includes/class-admin.php:714
 msgid "Redis host"
 msgstr "Redis ホスト"
 
-#: includes/class-admin.php:710
+#: includes/class-admin.php:721
 msgid "Redis port"
 msgstr "Redis ポート"
 
-#: includes/class-admin.php:719
+#: includes/class-admin.php:730
 msgid "Redis database"
 msgstr "Redis データベース"
 
-#: includes/class-admin.php:720
+#: includes/class-admin.php:731
 msgid "Give each site on a shared Redis its own number, or they will clear each other’s cache."
 msgstr "共有 Redis 上の各サイトに個別の番号を割り当ててください。そうしないと、互いのキャッシュがクリアされてしまいます。"
 
-#: includes/class-admin.php:729
+#: includes/class-admin.php:740
 msgid "Redis username"
 msgstr "Redis ユーザー名"
 
-#: includes/class-admin.php:730
+#: includes/class-admin.php:741
 msgid "Only for a Redis server with ACL users (Redis 6 or later). Leave blank to sign in with the password alone."
 msgstr "ACL ユーザーを使用する Redis サーバー (Redis 6 以降) のみ。パスワードのみでサインインする場合は空白のままにしてください。"
 
-#: includes/class-admin.php:738
+#: includes/class-admin.php:749
 msgid "Redis password"
 msgstr "Redis パスワード"
 
-#: includes/class-admin.php:739
+#: includes/class-admin.php:750
 msgid "Leave blank if your Redis does not need one."
 msgstr "お使いの Redis で不要な場合は、空白のままにしてください。"
 
-#: includes/class-admin.php:746
+#: includes/class-admin.php:757
 msgid "Serializer"
 msgstr "シリアライザー"
 
-#: includes/class-admin.php:747
+#: includes/class-admin.php:758
 msgid "igbinary stores the same data in less memory and reads it faster, when the PHP igbinary extension is installed. Changing it is safe at any time: each stored value is read in the format it was written in."
 msgstr "PHP igbinary 拡張機能がインストールされている場合、igbinary は同じデータをより少ないメモリで保存し、より高速に読み取ります。いつでも安全に変更できます。保存された各値は、書き込まれた形式で読み取られます。"
 
-#: includes/class-admin.php:749
+#: includes/class-admin.php:760
 msgid "igbinary when available, otherwise PHP"
 msgstr "利用可能な場合は igbinary、それ以外は PHP"
 
-#: includes/class-admin.php:751
+#: includes/class-admin.php:762
 #: includes/class-status.php:183
 msgid "PHP (standard)"
 msgstr "PHP (標準)"
 
-#: includes/class-admin.php:759
+#: includes/class-admin.php:770
 msgid "Key prefix"
 msgstr "キーのプレフィックス"
 
-#: includes/class-admin.php:760
+#: includes/class-admin.php:771
 msgid "An alternative to a separate database number when you cannot have one."
 msgstr "個別のデータベース番号を利用できない場合の代替手段。"
 
-#: includes/class-admin.php:777
+#: includes/class-admin.php:788
 msgid "Smart auto-purge"
 msgstr "スマート自動消去"
 
-#: includes/class-admin.php:778
+#: includes/class-admin.php:789
 msgid "Clear affected pages automatically when content changes"
 msgstr "コンテンツの変更時に関連するページを自動的にクリアする"
 
-#: includes/class-admin.php:784
+#: includes/class-admin.php:795
 msgid "After updates"
 msgstr "更新後"
 
-#: includes/class-admin.php:785
+#: includes/class-admin.php:796
 msgid "Refresh every page, a batch a minute, after a core, plugin or theme update"
 msgstr "コア、プラグイン、またはテーマの更新後、1分ごとに1バッチずつすべてのページを更新します"
 
-#: includes/class-admin.php:786
+#: includes/class-admin.php:797
 msgid "Updates, plugin activations, theme and menu changes never empty the cache at once any more: emptying it sends every visitor to WordPress in the same minute. The paced refresh rebuilds the site gradually instead."
 msgstr "アップデート、プラグインの有効化、テーマやメニューの変更によってキャッシュが一括でクリアされることはなくなりました。キャッシュをクリアすると、すべての訪問者が同じ分内に WordPress に送られるためです。代わりに、ペース配分された更新によってサイトが段階的に再構築されます。"
 
-#: includes/class-admin.php:792
+#: includes/class-admin.php:803
 msgid "Pages refreshed per minute"
 msgstr "1分あたりに更新されたページ数"
 
-#: includes/class-admin.php:793
+#: includes/class-admin.php:804
 msgid "The refresh always reaches the end of the site; this only sets its pace."
 msgstr "更新は常にサイトの最後まで到達します。これが行うのはそのペースの設定のみです。"
 
-#: includes/class-admin.php:801
+#: includes/class-admin.php:812
 msgid "Pause the refresh above this server load"
 msgstr "このサーバー負荷を超えた場合は更新を一時停止"
 
-#: includes/class-admin.php:802
+#: includes/class-admin.php:813
 msgid "The one-minute load average. 0 means 1.5 × the number of CPU cores."
 msgstr "1分間の平均負荷。0は CPU コア数の1.5倍を意味します。"
 
-#: includes/class-admin.php:810
+#: includes/class-admin.php:821
 msgid "After a comment"
 msgstr "コメントの後"
 
-#: includes/class-admin.php:811
+#: includes/class-admin.php:822
 msgid "Clear a post’s page when a comment on it is approved"
 msgstr "投稿へのコメントが承認されたときにそのページをクリアする"
 
-#: includes/class-admin.php:812
+#: includes/class-admin.php:823
 msgid "Turn this off on a very busy comment section, where it can clear the same page hundreds of times an hour."
 msgstr "同じページが1時間に数百回もクリアされる可能性があるため、コメントが非常に多いセクションではこれを無効にしてください。"
 
-#: includes/class-admin.php:825
+#: includes/class-admin.php:836
 msgid "Search every exclusion"
 msgstr "すべての除外を検索"
 
 #. translators: %d: number of exclusions found.
-#: includes/class-admin.php:827
+#: includes/class-admin.php:838
 #, php-format
 msgid "%d found"
 msgstr "%d件見つかりました"
 
-#: includes/class-admin.php:828
+#: includes/class-admin.php:839
 msgid "Nothing matches: that address, parameter or cookie is not excluded."
 msgstr "一致するものがありません: そのアドレス、パラメーター、または Cookie は除外されていません。"
 
-#: includes/class-admin.php:839
+#: includes/class-admin.php:850
 msgid "address"
 msgstr "アドレス"
 
-#: includes/class-admin.php:840
+#: includes/class-admin.php:851
 msgid "query parameter"
 msgstr "クエリパラメーター"
 
-#: includes/class-admin.php:841
+#: includes/class-admin.php:852
 msgid "cookie"
 msgstr "クッキー"
 
-#: includes/class-admin.php:844
+#: includes/class-admin.php:855
 msgid "built in"
 msgstr "組み込み"
 
-#: includes/class-admin.php:845
+#: includes/class-admin.php:856
 msgid "yours"
 msgstr "あなたのもの"
 
-#: includes/class-admin.php:871
+#: includes/class-admin.php:882
 msgid "Never cache these"
 msgstr "これらをキャッシュしない"
 
-#: includes/class-admin.php:872
+#: includes/class-admin.php:883
 msgid "Sensible WordPress and WooCommerce defaults are always applied — cart, checkout, my-account and any signed-in session are never cached, whatever is below."
 msgstr "適切な WordPress および WooCommerce のデフォルト設定が常に適用されます — cart、checkout、my-account、およびログインしているセッションは、以下に何があってもキャッシュされません。"
 
-#: includes/class-admin.php:878
+#: includes/class-admin.php:889
 #: includes/class-status.php:222
 msgid "Addresses"
 msgstr "アドレス一覧"
 
-#: includes/class-admin.php:879
+#: includes/class-admin.php:890
 msgid "One path per line, for example <code>/basket</code>. A trailing <code>*</code> matches everything under it. Advanced: <code>regex:/shop/(cart|checkout)</code> matches a pattern anywhere in the path."
 msgstr "1行につき1つのパス (例: <code>/basket</code>)。末尾の <code>*</code> はその配下にあるすべてに一致します。高度な設定: <code>regex:/shop/(cart|checkout)</code> はパス内の任意の場所にあるパターンに一致します。"
 
-#: includes/class-admin.php:887
+#: includes/class-admin.php:898
 msgid "Query parameters"
 msgstr "クエリパラメーター"
 
-#: includes/class-admin.php:888
+#: includes/class-admin.php:899
 msgid "A page carrying one of these is never cached — for example a one-time preview token."
 msgstr "これらいずれかを含むページはキャッシュされません。例えば、1回限りのプレビュー用トークンなどです。"
 
-#: includes/class-admin.php:896
+#: includes/class-admin.php:907
+msgid "Cached query parameters"
+msgstr "キャッシュされたクエリパラメータ"
+
+#: includes/class-admin.php:908
+msgid "One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. Purging a page purges its variants."
+msgstr "1行に1つのパラメーター名 (例: <code>currency</code>)。これら (および utm_source などのトラッキングキー) のみを含むページは、値ごとに個別のページとしてキャッシュされるため、<code>/shop/?currency=eur</code> と <code>/shop/?currency=usd</code> が同じキャッシュを共有することはありません。値は短いプレーンテキストである必要があります。その他のパラメーターが含まれる場合はキャッシュをバイパスします。このプラグイン独自のページキャッシュに適用されます。ページを削除すると、そのバリエーションも削除されます。"
+
+#: includes/class-admin.php:916
 msgid "Cookies"
 msgstr "クッキー"
 
-#: includes/class-admin.php:897
+#: includes/class-admin.php:917
 msgid "A visitor carrying one of these is always served a fresh page."
 msgstr "これらのいずれかを持つ訪問者には、常に新しいページが提供されます。"
 
-#: includes/class-admin.php:926
+#: includes/class-admin.php:946
 msgid "Every cached page has been discarded. They will be rebuilt as visitors arrive."
 msgstr "キャッシュされたすべてのページが破棄されました。訪問者がアクセスすると再構築されます。"
 
-#: includes/class-admin.php:952
+#: includes/class-admin.php:985
+msgid "Cloudflare Development Mode is on. Cloudflare skips its cache for three hours, then turns it back on by itself."
+msgstr "Cloudflare 開発モードがオンになっています。Cloudflare はキャッシュを3時間スキップし、その後自動的にオンに戻します。"
+
+#: includes/class-admin.php:986
+msgid "Cloudflare Development Mode is off. Cloudflare caches this site again."
+msgstr "Cloudflare Development Mode はオフです。Cloudflare はこのサイトを再びキャッシュしています。"
+
+#: includes/class-admin.php:1012
 msgid "The object cache is installed, but it is not storing anything."
 msgstr "オブジェクトキャッシュはインストールされていますが、何も保存されていません。"
 
-#: includes/class-admin.php:967
+#: includes/class-admin.php:1027
 msgid "The page cache is on, but pages are not being stored yet."
 msgstr "ページキャッシュは有効になっていますが、ページはまだ保存されていません。"
 
-#: includes/class-admin.php:968
+#: includes/class-admin.php:1028
 msgid "WordPress has not loaded the page-cache drop-in yet. It starts on the next page load; if it does not, check that WP_CACHE is true in wp-config.php."
 msgstr "WordPress はまだページキャッシュのドロップインを読み込んでいません。次のページ読み込み時に開始されます。開始されない場合は、wp-config.php で WP_CACHE が true に設定されていることを確認してください。"
 
-#: includes/class-admin.php:977
+#: includes/class-admin.php:1037
 msgid "The object cache is on, but this server has no Redis support."
 msgstr "オブジェクトキャッシュは有効ですが、このサーバーは Redis をサポートしていません。"
 
-#: includes/class-admin.php:978
+#: includes/class-admin.php:1038
 msgid "The phpredis extension is not installed, so the drop-in cannot be used and WordPress is falling back to its own in-memory cache. Ask your host to enable phpredis."
 msgstr "phpredis 拡張機能がインストールされていないため、drop-in を使用できず、WordPress は独自のインメモリキャッシュにフォールバックしています。ホスティング事業者に phpredis の有効化を依頼してください。"
 
-#: includes/class-admin.php:986
+#: includes/class-admin.php:1046
 msgid "Nothing is being cached."
 msgstr "キャッシュされているものはありません。"
 
-#: includes/class-admin.php:987
+#: includes/class-admin.php:1047
 msgid "Both caches are switched off, so this plugin is not making the site any faster."
 msgstr "両方のキャッシュが無効になっているため、このプラグインはサイトを高速化していません。"
 
-#: includes/class-admin.php:994
+#: includes/class-admin.php:1054
 msgid "Caching is active on this site."
 msgstr "このサイトではキャッシュが有効になっています。"
 
-#: includes/class-admin.php:1029
+#: includes/class-admin.php:1089
 msgid "Redis refused the username or password. Check the Redis credentials in wp-config.php or on this screen."
 msgstr "Redis がユーザー名またはパスワードを拒否しました。wp-config.php またはこの画面で Redis の認証情報を確認してください。"
 
-#: includes/class-admin.php:1031
+#: includes/class-admin.php:1091
 msgid "Redis accepted the login but does not allow this site to store its keys. The Redis user needs permission for this site's key prefix."
 msgstr "Redis はログインを受け入れましたが、このサイトがキーを保存することを許可していません。Redis ユーザーには、このサイトのキープレフィックスに対する権限が必要です。"
 
-#: includes/class-admin.php:1033
+#: includes/class-admin.php:1093
 msgid "Redis refused the database number. Check the Redis database setting."
 msgstr "Redis はデータベース番号を拒否しました。Redis データベース設定を確認してください。"
 
-#: includes/class-admin.php:1035
+#: includes/class-admin.php:1095
 msgid "Redis is out of memory and is refusing new data."
 msgstr "Redis のメモリが不足しており、新しいデータを拒否しています。"
 
-#: includes/class-admin.php:1037
+#: includes/class-admin.php:1097
 msgid "The phpredis extension is not installed, so WordPress is using its own in-memory cache. Ask your host to enable phpredis."
 msgstr "phpredis 拡張機能がインストールされていないため、WordPress は独自のインメモリーキャッシュを使用しています。ホスティング事業者に phpredis の有効化を依頼してください。"
 
-#: includes/class-admin.php:1039
+#: includes/class-admin.php:1099
 msgid "WP_REDIS_DISABLED is set in wp-config.php, so the object cache is switched off."
 msgstr "wp-config.php で WP_REDIS_DISABLED が設定されているため、オブジェクトキャッシュは無効化されています。"
 
-#: includes/class-admin.php:1041
+#: includes/class-admin.php:1101
 msgid "The Redis server could not be reached. Check the Redis host and port, and that Redis is running."
 msgstr "Redis サーバーに接続できませんでした。Redis のホストとポート、および Redis が稼働しているか確認してください。"
 
-#: includes/class-admin.php:1043
+#: includes/class-admin.php:1103
 msgid "Redis did not return the value that was just written to it. Check the Redis server's logs."
 msgstr "Redis は書き込まれたばかりの値を返しませんでした。Redis サーバーのログを確認してください。"
 
-#: includes/class-admin.php:1058
+#: includes/class-admin.php:1118
 #: includes/class-status.php:137
 msgid "Pages are served by"
 msgstr "ページの配信元:"
 
-#: includes/class-admin.php:1060
+#: includes/class-admin.php:1120
 msgid "LiteSpeed — pages are cached by the web server"
 msgstr "LiteSpeed — ページは Web サーバーによってキャッシュされます"
 
-#: includes/class-admin.php:1064
+#: includes/class-admin.php:1124
 msgid "Pages stored on disk"
 msgstr "ディスクに保存されたページ"
 
-#: includes/class-admin.php:1068
+#: includes/class-admin.php:1128
 msgid "Redis support"
 msgstr "Redis サポート"
 
-#: includes/class-admin.php:1070
+#: includes/class-admin.php:1130
 msgid "phpredis is installed"
 msgstr "phpredis はインストールされています"
 
-#: includes/class-admin.php:1071
+#: includes/class-admin.php:1131
 msgid "phpredis is not installed"
 msgstr "phpredis はインストールされていません"
 
-#: includes/class-admin.php:1074
+#: includes/class-admin.php:1134
 msgid "Page lifetime"
 msgstr "ページの有効期間"
 
-#: includes/class-admin.php:1150
+#: includes/class-admin.php:1210
 msgid "You are not allowed to purge the cache."
 msgstr "キャッシュを消去する権限がありません。"
 
-#: includes/class-admin.php:1156
+#: includes/class-admin.php:1216
 msgid "Cache purge requested."
 msgstr "キャッシュのパージが要求されました。"
 
-#: includes/class-admin.php:1184
+#: includes/class-admin.php:1244
 msgid "Zinn® Cache is on. Tell it what kind of site this is and it sets itself up in one press."
 msgstr "Zinn® Cache は有効です。どのようなサイトか指定するだけで、1クリックで自動的に設定されます。"
 
-#: includes/class-admin.php:1186
+#: includes/class-admin.php:1246
 msgid "Open set-up"
 msgstr "設定を開く"
 
-#: includes/class-admin.php:1193
+#: includes/class-admin.php:1253
 msgid "Zinn® Cache: another object-cache drop-in is installed, so the Redis object cache is not managed by this plugin."
 msgstr "Zinn® Cache: 別の object-cache ドロップインがインストールされているため、Redis オブジェクトキャッシュはこのプラグインによって管理されていません。"
 
-#: includes/class-admin.php:1207
+#: includes/class-admin.php:1267
 msgid "detected"
 msgstr "検出済み"
 
-#: includes/class-admin.php:1208
+#: includes/class-admin.php:1268
 msgid "not detected"
 msgstr "検出されませんでした"
 
-#: includes/class-admin.php:1212
+#: includes/class-admin.php:1272
 msgid "phpredis extension missing"
 msgstr "phpredis 拡張機能がありません"
 
-#: includes/class-admin.php:1214
+#: includes/class-admin.php:1274
 msgid "installed, not storing anything"
 msgstr "インストール済み、保存なし"
 
-#: includes/class-admin.php:1216
+#: includes/class-admin.php:1276
 msgid "active, managed by your host"
 msgstr "有効、ホスティング事業者によって管理"
 
-#: includes/class-admin.php:1218
+#: includes/class-admin.php:1278
 msgid "active"
 msgstr "有効"
 
-#: includes/class-admin.php:1220
+#: includes/class-admin.php:1280
 msgid "inactive"
 msgstr "非アクティブ"
 
-#: includes/class-admin.php:1225
+#: includes/class-admin.php:1285
 msgid "LiteSpeed cache:"
 msgstr "LiteSpeed キャッシュ:"
 
-#: includes/class-admin.php:1227
+#: includes/class-admin.php:1287
 msgid "Redis object cache:"
 msgstr "Redis オブジェクトキャッシュ:"
 
@@ -1043,15 +1071,15 @@ msgstr "object-cache ドロップインを削除できませんでした。"
 msgid "The WordPress filesystem is not writable, so the object-cache drop-in could not be managed."
 msgstr "WordPress ファイルシステムが書き込み不可のため、object-cache ドロップインを管理できませんでした。"
 
-#: includes/class-page-cache.php:380
+#: includes/class-page-cache.php:396
 msgid "Another page-cache plugin has installed wp-content/advanced-cache.php. Remove that plugin first, or keep using its page cache."
 msgstr "別のページキャッシュプラグインが wp-content/advanced-cache.php をインストールしています。まずそのプラグインを削除するか、そのページキャッシュを引き続きご使用ください。"
 
-#: includes/class-page-cache.php:383
+#: includes/class-page-cache.php:399
 msgid "The folder wp-content/cache/zinn-cache could not be written, so pages cannot be cached."
 msgstr "フォルダー wp-content/cache/zinn-cache に書き込めなかったため、ページをキャッシュできません。"
 
-#: includes/class-page-cache.php:390
+#: includes/class-page-cache.php:406
 msgid "wp-content/advanced-cache.php could not be written, so pages cannot be cached."
 msgstr "wp-content/advanced-cache.php を書き込めなかったため、ページをキャッシュできません。"
 
@@ -1065,7 +1093,7 @@ msgstr "毎分 (Zinn® Cache の更新)"
 msgid "Server load %1$.1f is over the limit of %2$.1f."
 msgstr "サーバー負荷 %1$.1f が上限の %2$.1f を超えています。"
 
-#: includes/class-rest-controller.php:182
+#: includes/class-rest-controller.php:218
 msgid "None of those is an address on this site."
 msgstr "それらのいずれもこのサイトのアドレスではありません。"
 
@@ -6082,42 +6110,50 @@ msgid "Returns the diagnostics report support asks for: versions, server limits,
 msgstr "サポートが必要とする診断レポートを返します: バージョン、サーバーの制限、キャッシュの状態、最近のエラー。パスワードやキーは含まれません。"
 
 #: includes/mcp/class-rest-map.php:37
+msgid "Turn Cloudflare Development Mode on or off"
+msgstr "Cloudflare の開発モードをオンまたはオフにします"
+
+#: includes/mcp/class-rest-map.php:38
+msgid "Sets Cloudflare Development Mode for this site's zone (on: true or false) with the saved Cloudflare token, which needs Zone Settings Edit. While on, Cloudflare skips its cache for three hours and then turns it back on by itself; Cloudflare's refusal is returned as the reason."
+msgstr "保存された Cloudflare トークンを使用して、このサイトのゾーンに対して Cloudflare Development Mode を設定します (有効: true または false)。これには Zone Settings Edit 権限が必要です。有効になっている間、Cloudflare はキャッシュを3時間スキップし、その後自動的に再度有効にします。Cloudflare による拒否は理由として返されます。"
+
+#: includes/mcp/class-rest-map.php:46
 msgid "Detect the caches in front of the site"
 msgstr "サイトの前段にあるキャッシュを検出"
 
-#: includes/mcp/class-rest-map.php:38
+#: includes/mcp/class-rest-map.php:47
 msgid "Requests the home page as a visitor would and stores which caches answered. With sample: true it also requests the newest pages twice and counts how often each layer served them from its cache."
 msgstr "訪問者と同じようにホームページをリクエストし、どのキャッシュが応答したかを保存します。sample: true を指定すると、最新のページも2回リクエストし、各レイヤーがキャッシュからそれらのページを提供した頻度をカウントします。"
 
-#: includes/mcp/class-rest-map.php:46
+#: includes/mcp/class-rest-map.php:55
 msgid "Purge the cache"
 msgstr "キャッシュを消去"
 
-#: includes/mcp/class-rest-map.php:47
+#: includes/mcp/class-rest-map.php:56
 msgid "Discards cached pages: everything (all: true), some addresses (urls) or everything tagged (tags). Pages are rebuilt as visitors arrive."
 msgstr "キャッシュされたページを破棄します: すべて (all: true)、一部のアドレス (urls)、またはタグ付けされたすべての項目 (tags)。ページは訪問者のアクセス時に再生成されます。"
 
-#: includes/mcp/class-rest-map.php:55
+#: includes/mcp/class-rest-map.php:64
 msgid "Purge some addresses on every cache layer"
 msgstr "すべてのキャッシュレイヤーで一部のアドレスをパージ"
 
-#: includes/mcp/class-rest-map.php:56
+#: includes/mcp/class-rest-map.php:65
 msgid "Removes these addresses (paths such as /about/ or full addresses on this site) from the disk cache, the server cache and Cloudflare at once, and says what each layer answered."
 msgstr "これらのアドレス (/about/ などのパス、またはこのサイトの完全なアドレス) をディスクキャッシュ、サーバーキャッシュ、および Cloudflare から一度に削除し、各層の応答内容を表示します。"
 
-#: includes/mcp/class-rest-map.php:64
+#: includes/mcp/class-rest-map.php:73
 msgid "Start or stop the paced refresh"
 msgstr "段階的な更新を開始または停止"
 
-#: includes/mcp/class-rest-map.php:65
+#: includes/mcp/class-rest-map.php:74
 msgid "action: start refreshes every page a batch per minute (what updates do instead of emptying the cache); action: stop ends a running refresh."
 msgstr "action: start は毎分1バッチずつ各ページを更新します (キャッシュを空にする代わりに更新が行う処理です)。action: stop は実行中の更新を終了します。"
 
-#: includes/mcp/class-rest-map.php:73
+#: includes/mcp/class-rest-map.php:82
 msgid "Read what is caching the site"
 msgstr "サイトをキャッシュしている要素を確認する"
 
-#: includes/mcp/class-rest-map.php:74
+#: includes/mcp/class-rest-map.php:83
 msgid "Returns which cache serves pages (LiteSpeed, nginx, Varnish, Apache, Cloudflare or the plugin's disk cache), what the last detection saw, each layer's size where WordPress can read it, the purge queue, the paced refresh and the recent purges."
 msgstr "どのキャッシュがページを配信しているか (LiteSpeed、nginx、Varnish、Apache、Cloudflare、またはプラグインのディスクキャッシュ)、前回の検出結果、WordPress が読み取り可能な各レイヤーのサイズ、パージキュー、段階的な更新、および最近のパージを返します。"
 
@@ -6137,6 +6173,7 @@ msgstr "Apache のキャッシュモジュールは WordPress のリライトル
 
 #: includes/server/class-cloudflare.php:94
 #: includes/server/class-cloudflare.php:119
+#: includes/server/class-cloudflare.php:149
 msgid "Cloudflare needs a zone id and an API token."
 msgstr "Cloudflare にはゾーン ID と API トークンが必要です。"
 
@@ -6148,15 +6185,16 @@ msgstr "設定で Cloudflare ゾーン全体の消去が無効になっていま
 msgid "Cloudflare’s own hit ratio is in your Cloudflare dashboard, under Caching."
 msgstr "Cloudflare 独自のヒット率は、Cloudflare ダッシュボードの「キャッシュ」の下にあります。"
 
-#: includes/server/class-cloudflare.php:162
-msgid "Cloudflare is rate-limiting purges; the rest are retried shortly."
-msgstr "Cloudflare はパージのレートを制限しています。残りは間もなく再試行されます。"
-
 #. translators: 1: HTTP status code, 2: Cloudflare's error message.
-#: includes/server/class-cloudflare.php:166
+#: includes/server/class-cloudflare.php:182
+#: includes/server/class-cloudflare.php:217
 #, php-format
 msgid "Cloudflare answered HTTP %1$d. %2$s"
 msgstr "Cloudflare が HTTP %1$d を返しました。%2$s"
+
+#: includes/server/class-cloudflare.php:213
+msgid "Cloudflare is rate-limiting purges; the rest are retried shortly."
+msgstr "Cloudflare はパージのレートを制限しています。残りは間もなく再試行されます。"
 
 #: includes/server/class-driver.php:98
 msgid "This cache runs on the server, where WordPress cannot read its size."

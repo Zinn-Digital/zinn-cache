@@ -126,6 +126,21 @@ final class Rest_Controller {
 		);
 		register_rest_route(
 			self::REST_NAMESPACE,
+			'/cloudflare-development-mode',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( $this, 'handle_cloudflare_development_mode' ),
+				'permission_callback' => $admin,
+				'args'                => array(
+					'on' => array(
+						'type'     => 'boolean',
+						'required' => true,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			self::REST_NAMESPACE,
 			'/probe',
 			array(
 				'methods'             => 'POST',
@@ -164,6 +179,27 @@ final class Rest_Controller {
 	 */
 	public function is_admin_user(): bool {
 		return current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Turn Cloudflare Development Mode on or off (three hours, then Cloudflare switches it off itself).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function handle_cloudflare_development_mode( WP_REST_Request $request ): WP_REST_Response {
+		$on     = (bool) $request->get_param( 'on' );
+		$result = ( new Server\Cloudflare( Settings::get() ) )->set_development_mode( $on );
+		if ( ! $result['ok'] ) {
+			return new WP_REST_Response(
+				array(
+					'code'    => 'zinn_cache_cloudflare_refused',
+					'message' => $result['error'],
+				),
+				502
+			);
+		}
+		return new WP_REST_Response( array( 'development_mode' => $on ? 'on' : 'off' ), 200 );
 	}
 
 	/**
