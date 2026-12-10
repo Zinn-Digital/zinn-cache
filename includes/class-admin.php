@@ -905,7 +905,7 @@ final class Admin {
 				'type'        => 'textarea',
 				'sanitize'    => 'csv',
 				'label'       => __( 'Cached query parameters', 'zinn-cache' ),
-				'description' => __( 'One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. Purging a page purges its variants.', 'zinn-cache' ),
+				'description' => __( 'One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. On a LiteSpeed host this changes nothing, because LiteSpeed already caches each query string as its own page; it matters on hosts without LiteSpeed. Purging a page purges its variants.', 'zinn-cache' ),
 				'rows'        => 4,
 				'default'     => array(),
 			),

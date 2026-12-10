@@ -280,7 +280,7 @@ msgstr "ہلکے صفحات"
 
 #: includes/class-admin.php:213
 #: includes/class-admin.php:594
-#: includes/mcp-kit/class-server.php:334
+#: includes/mcp-kit/class-server.php:362
 msgid "AI agents (MCP)"
 msgstr "AI ایجنٹس (MCP)"
 
@@ -612,12 +612,12 @@ msgid "Addresses containing any of these (one per line) are not moved to the CDN
 msgstr "وہ پتے جن میں ان میں سے کوئی بھی شامل ہو (ایک فی سطر) CDN میں منتقل نہیں کیے جاتے ہیں۔ اعلیٰ: <code>regex:/uploads/20\\d\\d/</code> ایک پیٹرن سے مطابقت رکھتا ہے۔ کسی ایک تصویر کو CDN سے باہر رکھنے کے لیے، اسے <code>zinn-no-cdn</code> (یا <code>avoid-wphbcdn</code>) کی کلاس دیں۔"
 
 #: includes/class-admin.php:595
-#: includes/mcp-kit/class-server.php:343
+#: includes/mcp-kit/class-server.php:371
 msgid "Allow AI agents (MCP)"
 msgstr "AI ایجنٹس کی اجازت دیں (MCP)"
 
 #: includes/class-admin.php:596
-#: includes/mcp-kit/class-server.php:345
+#: includes/mcp-kit/class-server.php:373
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "بند: نیچے دیے گئے ٹولز اور ان کے REST راستے بالکل بھی رجسٹرڈ نہیں ہیں۔"
 
@@ -871,8 +871,8 @@ msgid "Cached query parameters"
 msgstr "کیش کردہ استفسار کے پیرامیٹرز"
 
 #: includes/class-admin.php:908
-msgid "One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. Purging a page purges its variants."
-msgstr "فی سطر ایک پیرامیٹر کا نام، مثال کے طور پر <code>currency</code>۔ صرف ان پر (اور ٹریکنگ کیز جیسے utm_source پر) مشتمل صفحہ ہر قدر کے لیے اپنے صفحے کے طور پر کیش ہوتا ہے، لہٰذا <code>/shop/?currency=eur</code> اور <code>/shop/?currency=usd</code> ایک ہی صفحہ شیئر نہیں کرتے ہیں۔ اقدار مختصر سادہ متن ہونی چاہئیں؛ کوئی بھی دوسرا پیرامیٹر اب بھی کیشے کو بائی پاس کرتا ہے۔ اس پلگ ان کے اپنے صفحے کے کیشے پر لاگو ہوتا ہے۔ کسی صفحے کو صاف کرنے سے اس کے مختلف متغیرات بھی صاف ہو جاتے ہیں۔"
+msgid "One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. On a LiteSpeed host this changes nothing, because LiteSpeed already caches each query string as its own page; it matters on hosts without LiteSpeed. Purging a page purges its variants."
+msgstr "فی سطر ایک پیرامیٹر کا نام، مثال کے طور پر <code>currency</code>۔ وہ صفحہ جس میں صرف یہی (اور ٹریکنگ کیز جیسے utm_source) شامل ہوں، ہر قدر کے لیے الگ صفحے کے طور پر کیش کیا جاتا ہے، لہذا <code>/shop/?currency=eur</code> اور <code>/shop/?currency=usd</code> ایک ہی کیش شیئر نہیں کرتے۔ اقدار کا مختصر سادہ متن ہونا ضروری ہے؛ کوئی بھی دوسرا پیرامیٹر کیش کو بائی پاس کرتا رہے گا۔ اس کا اطلاق اس پلگ ان کے اپنے صفحہ کیش پر ہوتا ہے۔ LiteSpeed ہوسٹ پر اس سے کچھ تبدیل نہیں ہوتا، کیونکہ LiteSpeed پہلے ہی ہر استفسار کے سلسلے (query string) کو اپنے صفحے کے طور پر کیش کرتا ہے؛ یہ LiteSpeed کے بغیر والے ہوسٹس پر اہمیت رکھتا ہے۔ کسی صفحے کو صاف (purge) کرنے سے اس کی تمام متغیرات بھی صاف ہو جاتی ہیں۔"
 
 #: includes/class-admin.php:916
 msgid "Cookies"
@@ -1093,7 +1093,7 @@ msgstr "ہر منٹ (Zinn® Cache کی تجدید)"
 msgid "Server load %1$.1f is over the limit of %2$.1f."
 msgstr "سرور کا بوجھ %1$.1f حد %2$.1f سے زیادہ ہے۔"
 
-#: includes/class-rest-controller.php:218
+#: includes/class-rest-controller.php:219
 msgid "None of those is an address on this site."
 msgstr "ان میں سے کوئی بھی اس سائٹ پر پتہ نہیں ہے۔"
 
@@ -6021,45 +6021,45 @@ msgstr "ایک مطلوبہ قدر غائب ہے یا اس کی شکل غلط ہ
 msgid "The site refused the request."
 msgstr "سائٹ نے درخواست مسترد کر دی۔"
 
-#: includes/mcp-kit/class-server.php:131
+#: includes/mcp-kit/class-server.php:159
 msgid "Unknown tool."
 msgstr "نامعلوم ٹول۔"
 
-#: includes/mcp-kit/class-server.php:335
+#: includes/mcp-kit/class-server.php:363
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "Claude، Cursor یا VS Code جیسے AI معاونین کو MCP (Model Context Protocol) کے ذریعے اس سائٹ پر اپنے لیے کام کرنے کی اجازت دیں۔ وہ ایک WordPress صارف کے طور پر سائن ان کرتے ہیں (Claude اور ChatGPT کو یہاں منظور کر کے، دیگر کو ایپلیکیشن پاس ورڈ کے ساتھ) اور وہ صرف وہی کر سکتے ہیں جس کی اس صارف کو اجازت ہے۔"
 
-#: includes/mcp-kit/class-server.php:337
+#: includes/mcp-kit/class-server.php:365
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "AI ایجنٹس کے لیے WordPress 6.9 یا بعد کا ورژن درکار ہے۔ انہیں استعمال کرنے کے لیے WordPress کو اپ ڈیٹ کریں۔"
 
-#: includes/mcp-kit/class-server.php:350
+#: includes/mcp-kit/class-server.php:378
 msgid "Connection address (MCP endpoint)"
 msgstr "کنکشن کا پتہ (MCP اختتامی نقطہ)"
 
-#: includes/mcp-kit/class-server.php:356
+#: includes/mcp-kit/class-server.php:384
 msgid "Create an application password for your user"
 msgstr "اپنے صارف کے لیے ایک ایپلیکیشن پاس ورڈ بنائیں"
 
-#: includes/mcp-kit/class-server.php:357
+#: includes/mcp-kit/class-server.php:385
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "اپنے صارف نام اور اس پاس ورڈ کے ساتھ اسے اپنی AI ایپ کی MCP ترتیبات میں شامل کریں:"
 
-#: includes/mcp-kit/class-server.php:359
+#: includes/mcp-kit/class-server.php:387
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code: یہی اندراج .vscode/mcp.json میں \"servers\" کے تحت رکھیں، \"mcpServers\" کے تحت نہیں۔"
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:391
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "وہ ٹولز جو ایک AI ایجنٹ یہاں استعمال کر سکتا ہے (%d):"
 
-#: includes/mcp-kit/class-server.php:374
+#: includes/mcp-kit/class-server.php:402
 msgid "User guide: AI agents and MCP"
 msgstr "صارف رہنما: AI ایجنٹس اور MCP"
 
-#: includes/mcp-kit/class-server.php:377
+#: includes/mcp-kit/class-server.php:405
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "ڈویلپر دستاویزات: صلاحیتیں، REST اور MCP"
 

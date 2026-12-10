@@ -280,7 +280,7 @@ msgstr "หน้าที่เบากว่า"
 
 #: includes/class-admin.php:213
 #: includes/class-admin.php:594
-#: includes/mcp-kit/class-server.php:334
+#: includes/mcp-kit/class-server.php:362
 msgid "AI agents (MCP)"
 msgstr "เอเจนต์ AI (MCP)"
 
@@ -612,12 +612,12 @@ msgid "Addresses containing any of these (one per line) are not moved to the CDN
 msgstr "ที่อยู่ที่มีรายการเหล่านี้อย่างใดอย่างหนึ่ง (หนึ่งรายการต่อบรรทัด) จะไม่ถูกย้ายไปยัง CDN ขั้นสูง: <code>regex:/uploads/20\\d\\d/</code> จะจับคู่กับรูปแบบ หากต้องการแยกรูปภาพใดรูปภาพหนึ่งออกจาก CDN ให้กำหนดคลาส <code>zinn-no-cdn</code> (หรือ <code>avoid-wphbcdn</code>)"
 
 #: includes/class-admin.php:595
-#: includes/mcp-kit/class-server.php:343
+#: includes/mcp-kit/class-server.php:371
 msgid "Allow AI agents (MCP)"
 msgstr "อนุญาตเอเจนต์ AI (MCP)"
 
 #: includes/class-admin.php:596
-#: includes/mcp-kit/class-server.php:345
+#: includes/mcp-kit/class-server.php:373
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "ปิด: เครื่องมือด้านล่างและเส้นทาง REST ของเครื่องมือเหล่านี้ไม่ได้ลงทะเบียนไว้เลย"
 
@@ -871,8 +871,8 @@ msgid "Cached query parameters"
 msgstr "พารามิเตอร์การสืบค้นที่แคชไว้"
 
 #: includes/class-admin.php:908
-msgid "One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. Purging a page purges its variants."
-msgstr "หนึ่งชื่อพารามิเตอร์ต่อหนึ่งบรรทัด เช่น <code>currency</code> หน้าเว็บที่มีเฉพาะค่าเหล่านี้ (และคีย์ติดตาม เช่น utm_source) จะถูกแคชเป็นหน้าของตัวเองสำหรับแต่ละค่า ดังนั้น <code>/shop/?currency=eur</code> และ <code>/shop/?currency=usd</code> จะไม่ใช้หน้าร่วมกัน ค่าจะต้องเป็นข้อความธรรมดาแบบสั้น พารามิเตอร์อื่น ๆ จะยังคงข้ามแคช มีผลกับแคชหน้าเว็บของปลั๊กอินนี้เอง การล้างหน้าเว็บจะเป็นการล้างตัวแปรย่อยของหน้านั้นด้วย"
+msgid "One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. On a LiteSpeed host this changes nothing, because LiteSpeed already caches each query string as its own page; it matters on hosts without LiteSpeed. Purging a page purges its variants."
+msgstr "หนึ่งชื่อพารามิเตอร์ต่อหนึ่งบรรทัด เช่น <code>currency</code> หน้าเว็บที่มีเฉพาะค่าเหล่านี้ (และคีย์สำหรับติดตาม เช่น utm_source) จะถูกแคชเป็นหน้าของตัวเองสำหรับแต่ละค่า ดังนั้น <code>/shop/?currency=eur</code> และ <code>/shop/?currency=usd</code> จึงไม่ใช้แคชร่วมกัน ค่าจะต้องเป็นข้อความธรรมดาสั้นๆ พารามิเตอร์อื่นๆ ทั้งหมดจะยังคงข้ามแคช มีผลกับแคชหน้าเว็บของปลั๊กอินนี้เอง บนโฮสต์ LiteSpeed การตั้งค่านี้จะไม่เปลี่ยนแปลงสิ่งใด เนื่องจาก LiteSpeed จะแคชแต่ละสตริงการสืบค้นเป็นหน้าของตัวเองอยู่แล้ว ซึ่งจะมีผลสำคัญกับโฮสต์ที่ไม่มี LiteSpeed การล้างแคชหน้าเว็บจะล้างตัวแปรย่อยของหน้านั้นด้วย"
 
 #: includes/class-admin.php:916
 msgid "Cookies"
@@ -1093,7 +1093,7 @@ msgstr "ทุกนาที (รีเฟรช Zinn® Cache)"
 msgid "Server load %1$.1f is over the limit of %2$.1f."
 msgstr "โหลดของเซิร์ฟเวอร์ %1$.1f เกินขีดจำกัดที่ %2$.1f"
 
-#: includes/class-rest-controller.php:218
+#: includes/class-rest-controller.php:219
 msgid "None of those is an address on this site."
 msgstr "ไม่มีรายการใดเป็นที่อยู่บนไซต์นี้"
 
@@ -6019,45 +6019,45 @@ msgstr "ไม่มีค่าที่จำเป็นหรือมีร
 msgid "The site refused the request."
 msgstr "ไซต์ปฏิเสธคำขอ"
 
-#: includes/mcp-kit/class-server.php:131
+#: includes/mcp-kit/class-server.php:159
 msgid "Unknown tool."
 msgstr "เครื่องมือที่ไม่รู้จัก"
 
-#: includes/mcp-kit/class-server.php:335
+#: includes/mcp-kit/class-server.php:363
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "อนุญาตให้ผู้ช่วย AI เช่น Claude, Cursor หรือ VS Code ทำงานบนไซต์นี้ให้คุณผ่าน MCP (Model Context Protocol) พวกเขาจะลงชื่อเข้าใช้ในฐานะผู้ใช้ WordPress (Claude และ ChatGPT โดยการอนุมัติที่นี่ ส่วนรายอื่น ๆ จะใช้รหัสผ่านแอปพลิเคชัน) และสามารถทำได้เฉพาะสิ่งที่ผู้ใช้นั้นได้รับอนุญาตให้ทำเท่านั้น"
 
-#: includes/mcp-kit/class-server.php:337
+#: includes/mcp-kit/class-server.php:365
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "เอเจนต์ AI ต้องใช้ WordPress 6.9 หรือใหม่กว่า อัปเดต WordPress เพื่อใช้งาน"
 
-#: includes/mcp-kit/class-server.php:350
+#: includes/mcp-kit/class-server.php:378
 msgid "Connection address (MCP endpoint)"
 msgstr "ที่อยู่การเชื่อมต่อ (ปลายทาง MCP)"
 
-#: includes/mcp-kit/class-server.php:356
+#: includes/mcp-kit/class-server.php:384
 msgid "Create an application password for your user"
 msgstr "สร้างรหัสผ่านแอปพลิเคชันสำหรับผู้ใช้ของคุณ"
 
-#: includes/mcp-kit/class-server.php:357
+#: includes/mcp-kit/class-server.php:385
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "เพิ่มสิ่งนี้ลงในการตั้งค่า MCP ของแอป AI ของคุณ พร้อมชื่อผู้ใช้และรหัสผ่านนั้น:"
 
-#: includes/mcp-kit/class-server.php:359
+#: includes/mcp-kit/class-server.php:387
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code: ใส่รายการเดียวกันนี้ไว้ใต้ \"servers\" ใน .vscode/mcp.json ไม่ใช่ใต้ \"mcpServers\""
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:391
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "เครื่องมือที่ตัวแทน AI สามารถใช้ได้ที่นี่ (%d):"
 
-#: includes/mcp-kit/class-server.php:374
+#: includes/mcp-kit/class-server.php:402
 msgid "User guide: AI agents and MCP"
 msgstr "คู่มือผู้ใช้: ตัวแทน AI และ MCP"
 
-#: includes/mcp-kit/class-server.php:377
+#: includes/mcp-kit/class-server.php:405
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "เอกสารสำหรับนักพัฒนา: ความสามารถ, REST และ MCP"
 

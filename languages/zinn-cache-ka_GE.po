@@ -280,7 +280,7 @@ msgstr "უფრო მსუბუქი გვერდები"
 
 #: includes/class-admin.php:213
 #: includes/class-admin.php:594
-#: includes/mcp-kit/class-server.php:334
+#: includes/mcp-kit/class-server.php:362
 msgid "AI agents (MCP)"
 msgstr "AI აგენტები (MCP)"
 
@@ -612,12 +612,12 @@ msgid "Addresses containing any of these (one per line) are not moved to the CDN
 msgstr "მისამართები, რომლებიც შეიცავს რომელიმე ამათგანს (თითო თითო ხაზზე), არ გადაიტანება CDN-ზე. გაფართოებული: <code>regex:/uploads/20\\d\\d/</code> ემთხვევა შაბლონს. CDN-ის მიღმა ერთი სურათის შესანარჩუნებლად მიანიჭეთ მას კლასი <code>zinn-no-cdn</code> (ან <code>avoid-wphbcdn</code>)."
 
 #: includes/class-admin.php:595
-#: includes/mcp-kit/class-server.php:343
+#: includes/mcp-kit/class-server.php:371
 msgid "Allow AI agents (MCP)"
 msgstr "AI აგენტების დაშვება (MCP)"
 
 #: includes/class-admin.php:596
-#: includes/mcp-kit/class-server.php:345
+#: includes/mcp-kit/class-server.php:373
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "გამორთულია: ქვემოთ მოცემული ხელსაწყოები და მათი REST მარშრუტები საერთოდ არ არის რეგისტრირებული."
 
@@ -871,8 +871,8 @@ msgid "Cached query parameters"
 msgstr "ქეშირებული მოთხოვნის პარამეტრები"
 
 #: includes/class-admin.php:908
-msgid "One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. Purging a page purges its variants."
-msgstr "ერთი პარამეტრის სახელი თითო ხაზზე, მაგალითად <code>currency</code>. გვერდი, რომელიც შეიცავს მხოლოდ ამ (და თრექინგის ისეთ გასაღებებს, როგორიცაა utm_source), თითოეული მნიშვნელობისთვის ცალკე გვერდად ქეშირდება, ასე რომ <code>/shop/?currency=eur</code> და <code>/shop/?currency=usd</code> ერთსა და იმავეს არ იზიარებენ. მნიშვნელობები უნდა იყოს მოკლე მარტივი ტექსტი; ნებისმიერი სხვა პარამეტრი კვლავ უგულებელყოფს ქეშს. ვრცელდება ამ მოდულის საკუთარი გვერდის ქეშზე. გვერდის გასუფთავება ასუფთავებს მის ვარიანტებსაც."
+msgid "One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. On a LiteSpeed host this changes nothing, because LiteSpeed already caches each query string as its own page; it matters on hosts without LiteSpeed. Purging a page purges its variants."
+msgstr "ერთი პარამეტრის სახელი თითო ხაზზე, მაგალითად <code>currency</code>. გვერდი, რომელიც შეიცავს მხოლოდ ამ პარამეტრებს (და თრექინგის გასაღებებს, როგორიცაა utm_source), ინახება ქეშში, როგორც ცალკე გვერდი თითოეული მნიშვნელობისთვის, ამიტომ <code>/shop/?currency=eur</code> და <code>/shop/?currency=usd</code> არ იზიარებენ ერთ ქეშს. მნიშვნელობები უნდა იყოს მოკლე მარტივი ტექსტი; ნებისმიერი სხვა პარამეტრი კვლავ უგულებელყოფს ქეშს. ვრცელდება ამ დანამატის საკუთარი გვერდების ქეშზე. LiteSpeed ჰოსტინგზე ეს არაფერს ცვლის, რადგან LiteSpeed უკვე ინახავს თითოეულ მოთხოვნის სტრიქონს (query string), როგორც ცალკე გვერდს; ეს მნიშვნელოვანია ჰოსტინგებზე LiteSpeed-ის გარეშე. გვერდის გასუფთავება ასუფთავებს მის ვარიანტებსაც."
 
 #: includes/class-admin.php:916
 msgid "Cookies"
@@ -1093,7 +1093,7 @@ msgstr "ყოველ წუთს (Zinn® Cache-ის განახლე�
 msgid "Server load %1$.1f is over the limit of %2$.1f."
 msgstr "სერვერის დატვირთვა %1$.1f აღემატება ლიმიტს %2$.1f."
 
-#: includes/class-rest-controller.php:218
+#: includes/class-rest-controller.php:219
 msgid "None of those is an address on this site."
 msgstr "არცერთი მათგანი არ არის მისამართი ამ საიტზე."
 
@@ -6021,45 +6021,45 @@ msgstr "სავალდებულო მნიშვნელობა ა�
 msgid "The site refused the request."
 msgstr "საიტმა უარყო მოთხოვნა."
 
-#: includes/mcp-kit/class-server.php:131
+#: includes/mcp-kit/class-server.php:159
 msgid "Unknown tool."
 msgstr "უცნობი ხელსაწყო."
 
-#: includes/mcp-kit/class-server.php:335
+#: includes/mcp-kit/class-server.php:363
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "მიეცით საშუალება AI ასისტენტებს, როგორიცაა Claude, Cursor ან VS Code, იმუშაონ ამ საიტზე თქვენთვის MCP-ის (Model Context Protocol) მეშვეობით. ისინი სისტემაში შედიან როგორც WordPress-ის მომხმარებელი (Claude და ChatGPT აქ მათი დამტკიცებით, სხვები აპლიკაციის პაროლით) და შეუძლიათ გააკეთონ მხოლოდ ის, რისი უფლებაც აქვს ამ მომხმარებელს."
 
-#: includes/mcp-kit/class-server.php:337
+#: includes/mcp-kit/class-server.php:365
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "AI აგენტებს ესაჭიროებათ WordPress 6.9 ან უფრო ახალი ვერსია. მათ გამოსაყენებლად განაახლეთ WordPress."
 
-#: includes/mcp-kit/class-server.php:350
+#: includes/mcp-kit/class-server.php:378
 msgid "Connection address (MCP endpoint)"
 msgstr "დაკავშირების მისამართი (MCP ბოლოწერტილი)"
 
-#: includes/mcp-kit/class-server.php:356
+#: includes/mcp-kit/class-server.php:384
 msgid "Create an application password for your user"
 msgstr "შექმენით აპლიკაციის პაროლი თქვენი მომხმარებლისთვის"
 
-#: includes/mcp-kit/class-server.php:357
+#: includes/mcp-kit/class-server.php:385
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "დაამატეთ ეს თქვენი AI აპლიკაციის MCP პარამეტრებში, თქვენი მომხმარებლის სახელითა და იმ პაროლით:"
 
-#: includes/mcp-kit/class-server.php:359
+#: includes/mcp-kit/class-server.php:387
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code: ჩასვით იგივე ჩანაწერი .vscode/mcp.json-ში \"servers\"-ის ქვეშ და არა \"mcpServers\"-ის ქვეშ."
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:391
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "ხელსაწყოები, რომლებიც AI აგენტს შეუძლია გამოიყენოს აქ (%d):"
 
-#: includes/mcp-kit/class-server.php:374
+#: includes/mcp-kit/class-server.php:402
 msgid "User guide: AI agents and MCP"
 msgstr "მომხმარებლის სახელმძღვანელო: AI აგენტები და MCP"
 
-#: includes/mcp-kit/class-server.php:377
+#: includes/mcp-kit/class-server.php:405
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "დეველოპერის დოკუმენტაცია: შესაძლებლობები, REST და MCP"
 

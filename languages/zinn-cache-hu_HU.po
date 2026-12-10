@@ -280,7 +280,7 @@ msgstr "Könnyebb oldalak"
 
 #: includes/class-admin.php:213
 #: includes/class-admin.php:594
-#: includes/mcp-kit/class-server.php:334
+#: includes/mcp-kit/class-server.php:362
 msgid "AI agents (MCP)"
 msgstr "MI-ágensek (MCP)"
 
@@ -612,12 +612,12 @@ msgid "Addresses containing any of these (one per line) are not moved to the CDN
 msgstr "Az ezek bármelyikét tartalmazó címek (soronként egy) nem kerülnek át a CDN-re. Speciális: a <code>regex:/uploads/20\\d\\d/</code> egy mintára illeszkedik. Ha egy képet a CDN-en kívül szeretnénk tartani, lássuk el a <code>zinn-no-cdn</code> (vagy <code>avoid-wphbcdn</code>) osztállyal."
 
 #: includes/class-admin.php:595
-#: includes/mcp-kit/class-server.php:343
+#: includes/mcp-kit/class-server.php:371
 msgid "Allow AI agents (MCP)"
 msgstr "AI-ügynökök engedélyezése (MCP)"
 
 #: includes/class-admin.php:596
-#: includes/mcp-kit/class-server.php:345
+#: includes/mcp-kit/class-server.php:373
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "Kikapcsolva: az alábbi eszközök és azok REST-útvonalai egyáltalán nincsenek regisztrálva."
 
@@ -871,8 +871,8 @@ msgid "Cached query parameters"
 msgstr "Gyorsítótárazott lekérdezési paraméterek"
 
 #: includes/class-admin.php:908
-msgid "One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. Purging a page purges its variants."
-msgstr "Soronként egy paraméternév, például <code>currency</code>. A kizárólag ezeket (és a nyomkövetési kulcsokat, mint például az utm_source) tartalmazó oldal minden értéknél külön oldalként gyorsítótárazódik, így a <code>/shop/?currency=eur</code> és a <code>/shop/?currency=usd</code> nem osztozik egy közösön. Az értékeknek rövid, egyszerű szövegnek kell lenniük; minden más paraméter továbbra is megkerüli a gyorsítótárat. Ez a bővítmény saját oldal-gyorsítótárára vonatkozik. Egy oldal kiürítése kiüríti annak változatait is."
+msgid "One parameter name per line, for example <code>currency</code>. A page carrying only these (and tracking keys such as utm_source) is cached as its own page for each value, so <code>/shop/?currency=eur</code> and <code>/shop/?currency=usd</code> do not share one. Values must be short plain text; any other parameter still bypasses the cache. Applies to this plugin’s own page cache. On a LiteSpeed host this changes nothing, because LiteSpeed already caches each query string as its own page; it matters on hosts without LiteSpeed. Purging a page purges its variants."
+msgstr "Soronként egy paraméternév, például <code>currency</code>. Az olyan oldal, amely csak ezeket (valamint követőkulcsokat, például utm_source-ot) tartalmaz, minden egyes értékhez saját oldalként kerül a gyorsítótárba, így a <code>/shop/?currency=eur</code> és a <code>/shop/?currency=usd</code> nem osztozik közös gyorsítótáron. Az értékeknek rövid egyszerű szövegnek kell lenniük; minden más paraméter továbbra is megkerüli a gyorsítótárat. Ez a bővítmény saját oldal-gyorsítótárára vonatkozik. LiteSpeed kiszolgálón ez semmit sem változtat, mivel a LiteSpeed már eleve külön oldalként gyorsítótáraz minden lekérdezési karakterláncot; LiteSpeed nélküli tárhelyeken van jelentősége. Egy oldal kiürítése a változatait is kiüríti."
 
 #: includes/class-admin.php:916
 msgid "Cookies"
@@ -1093,7 +1093,7 @@ msgstr "Percenként (Zinn® Cache frissítés)"
 msgid "Server load %1$.1f is over the limit of %2$.1f."
 msgstr "A kiszolgáló terhelése (%1$.1f) meghaladja a megengedett %2$.1f határértéket."
 
-#: includes/class-rest-controller.php:218
+#: includes/class-rest-controller.php:219
 msgid "None of those is an address on this site."
 msgstr "Ezek egyike sem cím ezen a webhelyen."
 
@@ -6021,45 +6021,45 @@ msgstr "Egy kötelező érték hiányzik vagy hibás formátumú. Ellenőrizni k
 msgid "The site refused the request."
 msgstr "A webhely elutasította a kérést."
 
-#: includes/mcp-kit/class-server.php:131
+#: includes/mcp-kit/class-server.php:159
 msgid "Unknown tool."
 msgstr "Ismeretlen eszköz."
 
-#: includes/mcp-kit/class-server.php:335
+#: includes/mcp-kit/class-server.php:363
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "Lehetővé tehető, hogy olyan AI-asszisztensek, mint a Claude, a Cursor vagy a VS Code az MCP-n (Model Context Protocol) keresztül dolgozzanak ezen a webhelyen. WordPress-felhasználóként jelentkeznek be (a Claude és a ChatGPT az itteni jóváhagyással, mások alkalmazásjelszóval), és csak azt tehetik meg, ami az adott felhasználó számára engedélyezett."
 
-#: includes/mcp-kit/class-server.php:337
+#: includes/mcp-kit/class-server.php:365
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "Az MI-ügynökök használatához a WordPress 6.9-es vagy újabb verziója szükséges. Használatukhoz frissíteni kell a WordPress-t."
 
-#: includes/mcp-kit/class-server.php:350
+#: includes/mcp-kit/class-server.php:378
 msgid "Connection address (MCP endpoint)"
 msgstr "Kapcsolódási cím (MCP-végpont)"
 
-#: includes/mcp-kit/class-server.php:356
+#: includes/mcp-kit/class-server.php:384
 msgid "Create an application password for your user"
 msgstr "Alkalmazásjelszó létrehozása a felhasználó számára"
 
-#: includes/mcp-kit/class-server.php:357
+#: includes/mcp-kit/class-server.php:385
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "Adja hozzá ezt az AI-alkalmazás MCP-beállításaihoz a felhasználónévvel és azzal a jelszóval együtt:"
 
-#: includes/mcp-kit/class-server.php:359
+#: includes/mcp-kit/class-server.php:387
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code: ugyanazt a bejegyzést a .vscode/mcp.json fájlban a \"servers\" alá kell tenni, nem a \"mcpServers\" alá."
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:391
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "Eszközök, amelyeket egy AI-ügynök itt használhat (%d):"
 
-#: includes/mcp-kit/class-server.php:374
+#: includes/mcp-kit/class-server.php:402
 msgid "User guide: AI agents and MCP"
 msgstr "Felhasználói kézikönyv: AI-ügynökök és MCP"
 
-#: includes/mcp-kit/class-server.php:377
+#: includes/mcp-kit/class-server.php:405
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "Fejlesztői dokumentáció: képességek, REST és MCP"
 
