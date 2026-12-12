@@ -30,6 +30,7 @@ function zinn_cache_uninstall(): void {
 		Zinn\Cache\Server\Server_Cache::LOG_OPTION,
 		Zinn\Cache\Refresh::OPTION,
 		Zinn\Cache\Activity::OPTION,
+		Zinn\Cache\Review_Prompt::OPTION,
 	);
 	if ( ! is_multisite() ) {
 		array_map( 'delete_option', $zinn_cache_options );

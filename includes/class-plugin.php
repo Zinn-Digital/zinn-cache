@@ -170,6 +170,8 @@ final class Plugin {
 		if ( is_admin() ) {
 			( new Admin( new Object_Cache( $settings ), $lscache ) )->register();
 			Upsell::register();
+			// A one-time WordPress.org review request after 14 healthy days (P5-128 f).
+			Review_Prompt::register();
 		}
 	}
 
