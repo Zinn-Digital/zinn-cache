@@ -7,7 +7,7 @@ Tags: cache, page cache, nginx, varnish, redis
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.20.1
+Stable tag: 1.20.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,6 +242,9 @@ The object cache is optional. If the phpredis extension is missing the toggle is
 With WP-CLI: `wp zinn-cache purge all` empties every cached page, `wp zinn-cache purge url https://example.com/pricing/` (or just `/pricing/`) empties those pages, and `wp zinn-cache purge post 42` empties a post's page and the lists it appears on. Each prints how many stored pages it removed. On a LiteSpeed server the purge is sent to the server with the next request, which the command makes itself.
 
 == Changelog ==
+
+= 1.20.2 =
+* The Freemius opt-in notice now re-renders in the site's language once its translations arrive, instead of staying in English.
 
 = 1.20.1 =
 * Clearer: when the LiteSpeed Cache plugin is active, the Status card now says so: it names the cache serving your pages, explains why Zinn® Cache stepped aside for page caching, and links to LiteSpeed Cache's settings and to the plugins screen. It used to read "Caching is active" (or "Nothing is being cached" with the page cache setting off).

@@ -89,6 +89,11 @@ final class Freemius_I18n {
 	 * translated. The language is remembered in the SDK's storage for this module (no option of
 	 * our own), so this costs nothing on every other request.
 	 *
+	 * What is remembered is the language AND the notice's own translated words, never the language
+	 * alone: a site switched to a new language fetches this plugin's catalogue a request or more
+	 * LATER (language packs), so its first page in that language re-renders the notice in English.
+	 * Keyed on the locale only, the notice then stayed English for good (seen live on ar, 2026-12-16).
+	 *
 	 * @return void
 	 */
 	public static function refresh_stored_notice(): void {
@@ -96,7 +101,8 @@ final class Freemius_I18n {
 			return;
 		}
 		$storage = \FS_Storage::instance( 'plugin', 'zinn-cache' );
-		$locale  = determine_locale();
+		$keyed   = self::keyed();
+		$locale  = determine_locale() . '|' . md5( ( $keyed['few-plugin-tweaks'] ?? '' ) . "\x00" . ( $keyed['optin-x-now'] ?? '' ) );
 		if ( $storage->get( 'zinn_notice_locale' ) === $locale ) {
 			return;
 		}
