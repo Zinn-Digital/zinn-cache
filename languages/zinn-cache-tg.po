@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: tg\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: zinn-cache\n"
 "X-Generator: scripts/wp-i18n-translate.py\n"
 
@@ -188,6 +188,7 @@ msgid "Start a refresh now"
 msgstr "Ҳоло навсозиро оғоз кунед"
 
 #: includes/class-admin.php:124
+#: includes/class-dashboard-widget.php:128
 msgid "Stop the refresh"
 msgstr "Боздоштани навсозӣ"
 
@@ -1043,6 +1044,51 @@ msgstr "Кэши LiteSpeed:"
 msgid "Redis object cache:"
 msgstr "Кэши объектҳои Redis:"
 
+#. translators: the plugin's name; Zinn® is a trade mark and is not translated.
+#: includes/class-dashboard-widget.php:101
+msgid "Zinn® Cache — quick actions"
+msgstr "Zinn® Cache — амалҳои фаврӣ"
+
+#: includes/class-dashboard-widget.php:120
+msgid "Empty the cache now"
+msgstr "Кэшро ҳозир холӣ кунед"
+
+#: includes/class-dashboard-widget.php:121
+msgid "Discards every cached page at once. Pages are cached again as visitors open them."
+msgstr "Ҳамаи саҳифаҳои кэшшударо якбора нест мекунад. Вақте ки меҳмонон онҳоро мекушоянд, саҳифаҳо дубора кэш карда мешаванд."
+
+#: includes/class-dashboard-widget.php:129
+msgid "The paced refresh is running. Stopping it leaves the remaining pages as they are."
+msgstr "Навсозии тадриҷӣ иҷро шуда истодааст. Қатъ кардани он саҳифаҳо боқимондаро ҳамон тавре ки ҳастанд, боқӣ мегузорад."
+
+#: includes/class-dashboard-widget.php:134
+msgid "Refresh every page"
+msgstr "Ҳар як саҳифаро навсозӣ кунед"
+
+#: includes/class-dashboard-widget.php:135
+msgid "Rebuilds every page a batch per minute, newest first, so the site stays fast while it runs."
+msgstr "Ҳар як саҳифаро дар як дақиқа як дастагӣ аз нав месозад, аввал навтаринҳо, то сомона ҳангоми кор зуд боқӣ монад."
+
+#: includes/class-dashboard-widget.php:178
+msgid "All cache settings"
+msgstr "Ҳамаи танзимоти кэш"
+
+#: includes/class-dashboard-widget.php:224
+msgid "You are not allowed to change the cache, or the form has expired. Reload the dashboard and try again."
+msgstr "Шумо иҷозати тағйир додани кэшро надоред ё мӯҳлати шакл гузаштааст. Лавҳаи идоракуниро аз нав бор кунед ва бори дигар кӯшиш намоед."
+
+#: includes/class-dashboard-widget.php:242
+msgid "Zinn® Cache: the whole cache was emptied. Pages are cached again as visitors open them."
+msgstr "Zinn® Cache: тамоми кэш холӣ карда шуд. Вақте ки меҳмонон саҳифаҳоро боз мекунанд, онҳо аз нав кэш карда мешаванд."
+
+#: includes/class-dashboard-widget.php:243
+msgid "Zinn® Cache: the paced refresh has started. Every page is rebuilt a batch per minute."
+msgstr "Zinn® Cache: навсозии пайдарпай оғоз ёфт. Ҳар як саҳифа дар як дақиқа як гурӯҳӣ аз нав сохта мешавад."
+
+#: includes/class-dashboard-widget.php:244
+msgid "Zinn® Cache: the paced refresh was stopped."
+msgstr "Zinn® Cache: навсозии марҳилавӣ боздошта шуд."
+
 #: includes/class-object-cache.php:256
 msgid "The Redis PHP extension (phpredis) is not available on this server, so the object cache cannot be enabled."
 msgstr "Васеъшавии Redis PHP (phpredis) дар ин сервер дастрас нест, бинобар ин кэши объектҳоро фаъол кардан мумкин нест."
@@ -1288,7 +1334,8 @@ msgstr "Ин пешфарз вуҷуд надорад."
 #, php-format
 msgid "The %1$s preset is on: %2$d setting changed. Every setting stays yours to change on its tab."
 msgid_plural "The %1$s preset is on: %2$d settings changed. Every setting stays yours to change on its tab."
-msgstr[0] "Пешнасби %1$s фаъол аст: %2$d танзимот тағйир ёфт. Ҳар як танзимот барои тағйир додан дар варақаи худ ихтиёри Шумо боқӣ мемонад."
+msgstr[0] "Пешнасби %1$s фаъол аст: %2$d танзимот тағйир ёфт. Ҳар як танзимот барои тағйир додан дар варақаи худаш ихтиёри шумо боқӣ мемонад."
+msgstr[1] "Пешнасби %1$s фаъол аст: %2$d танзимот тағйир ёфт. Ҳар як танзимот барои тағйир додани Шумо дар ҷадвали худ боқӣ мемонад."
 
 #: includes/class-setup.php:270
 msgid "Set-up skipped. Your settings are unchanged; the presets stay on the Set-up tab."
@@ -1714,7 +1761,8 @@ msgstr "Ин файл аз плагини дигар (%s) содир шудаа�
 #, php-format
 msgid "%d setting imported. Passwords and API keys are never in an export, so enter those again."
 msgid_plural "%d settings imported. Passwords and API keys are never in an export, so enter those again."
-msgstr[0] "%d танзимот ворид карда шуд. Ниҳонвожаҳо ва калидҳои API ҳеҷ гоҳ ба содирот дохил намешаванд, бинобар ин онҳоро дубора ворид кунед."
+msgstr[0] "%d танзимот ворид карда шуд. Ниҳонвожаҳо ва калидҳои API ҳеҷ гоҳ дар содирот ҷой намегиранд, бинобар ин онҳоро дубора ворид кунед."
+msgstr[1] "%d танзимот ворид карда шуд. Ниҳонвожаҳо ва калидҳои API ҳеҷ гоҳ дар содирот ҷойгир намешаванд, бинобар ин онҳоро дубора ворид кунед."
 
 #: includes/class-zinn-cache-connection.php:58
 msgid "Connected"

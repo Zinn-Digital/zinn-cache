@@ -123,6 +123,10 @@ final class Plugin {
 				static fn( array $urls ): array => $purger->purge_urls_now( $urls, 'manual' )
 			) )->register();
 		}
+		// Dashboard quick actions (empty the cache, start/stop the paced refresh): wp-admin only.
+		if ( is_admin() && class_exists( Dashboard_Widget::class ) ) {
+			( new Dashboard_Widget( array( $purger, 'purge_everything' ) ) )->register();
+		}
 		// ⛔ `class_exists` (autoloads): a site that receives this file before `class-seo-purge.php`
 		// (a partial copy, a mixed-version install) must keep serving pages, not die at bootstrap.
 		// A fatal here broke WordPress installs on the fleet (Zinn Cache 1.10.0, 2026-10-11).
