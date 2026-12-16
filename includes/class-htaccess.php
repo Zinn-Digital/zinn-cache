@@ -61,6 +61,31 @@ final class Htaccess {
 	}
 
 	/**
+	 * On an admin page load, rewrite a managed block an older release wrote.
+	 *
+	 * 1.20.0 added the Cache-Vary line (one LiteSpeed copy per currency cookie). A plugin update
+	 * does not run activation, so a site keeps its old block until something rewrites it; this
+	 * compares the block with what this release writes and rewrites it only when they differ.
+	 * A site with no block (LSCache control off, or a read-only .htaccess) is left alone.
+	 *
+	 * @return void
+	 */
+	public static function refresh_if_stale(): void {
+		if ( empty( Settings::get()['lscache_enabled'] ) ) {
+			return;
+		}
+		$path = self::path();
+		if ( '' === $path || ! is_readable( $path ) || ! wp_is_writable( $path ) ) {
+			return;
+		}
+		self::load_markers_api();
+		$current = extract_from_markers( $path, self::MARKER );
+		if ( array() !== $current && self::rules() !== $current ) {
+			insert_with_markers( $path, self::MARKER, self::rules() );
+		}
+	}
+
+	/**
 	 * On an admin page load, move a block that sits below WordPress's catch-all above it.
 	 *
 	 * Sites written before 1.7.4 have the block at the END of .htaccess (see
@@ -227,8 +252,15 @@ final class Htaccess {
 			'RewriteEngine On',
 			'RewriteCond %{HTTP_COOKIE} (' . $cookies . ') [NC]',
 			'RewriteRule .* - [E=Cache-Control:no-cache]',
-			'</IfModule>',
 		);
+		// One cached copy per value of each vary cookie (a chosen currency): LiteSpeed must know the
+		// cookies when it LOOKS a page up, before PHP runs, so they are named here as well as in the
+		// X-LiteSpeed-Vary response header.
+		$vary = Exclusions::merged_cookie_list( Exclusions::default_vary_cookies(), Settings::get()['vary_cookies'] ?? array() );
+		if ( array() !== $vary ) {
+			$rules[] = 'RewriteRule .? - [E="Cache-Vary:' . implode( ',', $vary ) . '"]';
+		}
+		$rules[] = '</IfModule>';
 
 		// ⛔⛔ **STATIC FILES ONLY, NEVER `text/html`.** A browser-cache lifetime on a page
 		// is not a performance win, it is a visitor who cannot see a correction until their

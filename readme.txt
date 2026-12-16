@@ -7,7 +7,7 @@ Tags: cache, page cache, nginx, varnish, redis
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.19.0
+Stable tag: 1.20.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,6 +242,9 @@ The object cache is optional. If the phpredis extension is missing the toggle is
 With WP-CLI: `wp zinn-cache purge all` empties every cached page, `wp zinn-cache purge url https://example.com/pricing/` (or just `/pricing/`) empties those pages, and `wp zinn-cache purge post 42` empties a post's page and the lists it appears on. Each prints how many stored pages it removed. On a LiteSpeed server the purge is sent to the server with the next request, which the command makes itself.
 
 == Changelog ==
+
+= 1.20.0 =
+* New: Cookies that never stop caching (tracking, consent and device-id cookies are always ignored; sign-in, cart and session cookies never are) and cookies that get their own cached copy (one copy per currency; Curcy, WOOCS and Aelia currency cookies built in), in the page cache, on LiteSpeed (X-LiteSpeed-Vary + Cache-Vary) and behind nginx/Varnish.
 
 = 1.19.0 =
 * Quick actions on the WordPress dashboard: a Zinn® Cache box in the side column empties the cache, or starts and stops the paced refresh that rebuilds every page, in one press.

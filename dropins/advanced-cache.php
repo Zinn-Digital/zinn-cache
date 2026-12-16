@@ -61,7 +61,15 @@ function zinn_cache_advanced_cache_serve() {
 			return;
 		}
 	}
-	if ( \Zinn\Cache\Exclusions::is_excluded( $uri, $cookies, $keys, (array) $config['rules'] ) ) {
+	// Tracking, consent and device-id cookies set for every visitor never send them past the cache
+	// (the sign-in, cart and session cookies can never be ignored: Exclusions::is_ignored_cookie()).
+	$checked = \Zinn\Cache\Exclusions::without_ignored_cookies( $cookies, (array) ( $config['ignore_cookies'] ?? array() ) );
+	if ( \Zinn\Cache\Exclusions::is_excluded( $uri, $checked, $keys, (array) $config['rules'] ) ) {
+		return;
+	}
+	// One stored copy per value of each vary cookie (a currency, for example) the visitor carries.
+	$key_path = \Zinn\Cache\Exclusions::cookie_key_path( $key_path, $_COOKIE, (array) ( $config['vary_cookies'] ?? array() ) );
+	if ( null === $key_path ) {
 		return;
 	}
 

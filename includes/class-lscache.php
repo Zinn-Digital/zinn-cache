@@ -47,6 +47,11 @@ final class Lscache {
 	private const HEADER_TAG = 'X-LiteSpeed-Tag';
 
 	/**
+	 * Response header naming the cookies LiteSpeed keeps one cached copy per value of.
+	 */
+	private const HEADER_VARY = 'X-LiteSpeed-Vary';
+
+	/**
 	 * Response header used to instruct the server to purge cache entries.
 	 */
 	private const HEADER_PURGE = 'X-LiteSpeed-Purge';
@@ -375,6 +380,10 @@ final class Lscache {
 				if ( array() !== $tags ) {
 					header( self::HEADER_TAG . ': ' . implode( ',', $tags ) );
 				}
+				$vary = self::litespeed_vary_value( $this->vary_cookie_list() );
+				if ( '' !== $vary ) {
+					header( self::HEADER_VARY . ': ' . $vary );
+				}
 			} else {
 				header( self::HEADER_CONTROL . ': no-cache,esi=off' );
 			}
@@ -397,6 +406,10 @@ final class Lscache {
 		$parts    = explode( '?', $uri, 2 );
 		$path     = '' === $parts[0] ? '/' : $parts[0];
 		$key_path = Exclusions::cache_key_path( $path, $parts[1] ?? '', Page_Cache::IGNORED_QUERY_KEYS, $this->as_list( $this->settings['cache_query_keys'] ?? array() ) );
+		if ( null !== $key_path ) {
+			// The same key the drop-in builds: one stored copy per vary-cookie value (a currency, say).
+			$key_path = Exclusions::cookie_key_path( $key_path, $this->cookie_values(), $this->vary_cookie_list() );
+		}
 		if ( ! $this->request_is_cacheable() || 200 !== http_response_code() || null === $key_path || is_feed() || ! $this->is_html_response() || false === stripos( $buffer, '</html>' ) ) {
 			if ( ! headers_sent() ) {
 				header( 'X-Zinn-Cache: BYPASS' );
@@ -477,6 +490,12 @@ final class Lscache {
 			return $buffer;
 		}
 		$set = self::cache_control_already_set();
+		if ( $this->request_is_cacheable() && $this->carries_vary_cookie() ) {
+			// A server cache in front keys on the address alone: a page printed in this visitor's
+			// chosen currency must not be kept there and shown to the next visitor.
+			header( 'Cache-Control: private, no-store, max-age=0' );
+			return $buffer;
+		}
 		if ( $this->request_is_cacheable() ) {
 			if ( ! $set && 200 === http_response_code() && $this->is_html_response() ) {
 				$ttl     = $this->ttl_for_request();
@@ -835,7 +854,7 @@ final class Lscache {
 
 		$cacheable = ! Exclusions::is_excluded(
 			$this->request_uri(),
-			$this->cookie_names(),
+			Exclusions::without_ignored_cookies( $this->cookie_names(), $this->ignore_cookie_list() ),
 			$this->query_keys(),
 			$rules
 		);
@@ -898,6 +917,69 @@ final class Lscache {
 		}
 
 		return array_map( 'sanitize_text_field', array_keys( wp_unslash( $_COOKIE ) ) );
+	}
+
+	/**
+	 * Cookies that never stop a page being cached: the built-ins plus the site's own list.
+	 *
+	 * @return string[]
+	 */
+	private function ignore_cookie_list(): array {
+		return Exclusions::merged_cookie_list( Exclusions::default_ignored_cookies(), $this->settings['ignore_cookies'] ?? array() );
+	}
+
+	/**
+	 * Cookies the cache keeps one copy per value of: the built-in currency cookies plus the site's own list.
+	 *
+	 * @return string[]
+	 */
+	private function vary_cookie_list(): array {
+		return Exclusions::merged_cookie_list( Exclusions::default_vary_cookies(), $this->settings['vary_cookies'] ?? array() );
+	}
+
+	/**
+	 * The `X-LiteSpeed-Vary` value for these cookies (`cookie=a,cookie=b`), or '' for none.
+	 *
+	 * @param string[] $names Cookie names.
+	 * @return string
+	 */
+	public static function litespeed_vary_value( array $names ): string {
+		$parts = array();
+		foreach ( $names as $name ) {
+			$name = (string) preg_replace( '/[^A-Za-z0-9_.-]/', '', (string) $name );
+			if ( '' !== $name ) {
+				$parts[] = 'cookie=' . $name;
+			}
+		}
+		return implode( ',', $parts );
+	}
+
+	/**
+	 * Whether the visitor carries any vary cookie.
+	 *
+	 * @return bool
+	 */
+	private function carries_vary_cookie(): bool {
+		return array() !== array_intersect( $this->vary_cookie_list(), $this->cookie_names() );
+	}
+
+	/**
+	 * The request's cookies, name => value, for the vary key (validated there, never echoed).
+	 *
+	 * Read-only inspection for a caching decision; `Exclusions::cookie_key_path()` refuses any
+	 * value that is not short plain text, so nothing unvalidated reaches the key.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function cookie_values(): array {
+		$out = array();
+		foreach ( $this->vary_cookie_list() as $name ) {
+			if ( isset( $_COOKIE[ $name ] ) && is_string( $_COOKIE[ $name ] ) ) {
+				// Raw on purpose: the drop-in keys on the raw value, and cookie_key_path() refuses anything but [A-Za-z0-9._~-]{1,64}.
+				$out[ $name ] = wp_unslash( $_COOKIE[ $name ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated by pattern in Exclusions::cookie_key_path().
+			}
+		}
+		return $out;
 	}
 
 	/**

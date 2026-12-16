@@ -81,6 +81,7 @@ final class Plugin {
 		// Move a no-cache block written below WordPress's catch-all (before 1.7.4) above it.
 		if ( ! empty( $settings['lscache_enabled'] ) ) {
 			add_action( 'admin_init', array( Htaccess::class, 'repair_position' ) );
+			add_action( 'admin_init', array( Htaccess::class, 'refresh_if_stale' ) );
 		}
 		add_action(
 			'update_option_' . Settings::OPTION,

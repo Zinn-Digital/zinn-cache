@@ -310,6 +310,8 @@ final class Page_Cache {
 			'rules'           => $rules,
 			'ignored'         => self::IGNORED_QUERY_KEYS,
 			'query_keys'      => array_values( array_map( 'strval', (array) ( $settings['cache_query_keys'] ?? array() ) ) ),
+			'ignore_cookies'  => Exclusions::merged_cookie_list( Exclusions::default_ignored_cookies(), $settings['ignore_cookies'] ?? array() ),
+			'vary_cookies'    => Exclusions::merged_cookie_list( Exclusions::default_vary_cookies(), $settings['vary_cookies'] ?? array() ),
 			'exclusions_file' => ZINN_CACHE_DIR . 'includes/class-exclusions.php',
 		);
 		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export -- var_export() writes a PHP array literal the drop-in can include without a JSON parse on every request.
@@ -461,7 +463,11 @@ final class Page_Cache {
 			// A release that adds a tracking key (1.11.5: Google Ads' gbraid, wbraid, gad_*) must
 			// reach a config written by an older one, or those visits keep missing the cache.
 			&& ( $config['ignored'] ?? null ) === self::IGNORED_QUERY_KEYS
-			&& ( $config['query_keys'] ?? array() ) === array_values( array_map( 'strval', (array) ( $settings['cache_query_keys'] ?? array() ) ) );
+			&& ( $config['query_keys'] ?? array() ) === array_values( array_map( 'strval', (array) ( $settings['cache_query_keys'] ?? array() ) ) )
+			// 1.20.0: a config written before cookie copies existed must be rewritten, or a currency
+			// cookie keeps sharing one copy between visitors who chose different currencies.
+			&& ( $config['ignore_cookies'] ?? null ) === Exclusions::merged_cookie_list( Exclusions::default_ignored_cookies(), $settings['ignore_cookies'] ?? array() )
+			&& ( $config['vary_cookies'] ?? null ) === Exclusions::merged_cookie_list( Exclusions::default_vary_cookies(), $settings['vary_cookies'] ?? array() );
 	}
 
 	/**

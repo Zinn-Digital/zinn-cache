@@ -918,6 +918,24 @@ final class Admin {
 				'rows'        => 4,
 				'default'     => array(),
 			),
+			array(
+				'key'         => 'ignore_cookies',
+				'type'        => 'textarea',
+				'sanitize'    => 'csv',
+				'label'       => __( 'Cookies that never stop caching', 'zinn-cache' ),
+				'description' => __( 'One cookie name per line; a name matches every cookie that starts with it. A visitor carrying only these is still served the cached page, even when a cookie in the list above would match. Analytics, ad-click, consent and visitor-statistics cookies (_ga, _fbp, cookielawinfo, __wpdm_client and similar) are always ignored. Sign-in, password, comment, cart and session cookies are never ignored, whatever is typed here.', 'zinn-cache' ),
+				'rows'        => 4,
+				'default'     => array(),
+			),
+			array(
+				'key'         => 'vary_cookies',
+				'type'        => 'textarea',
+				'sanitize'    => 'csv',
+				'label'       => __( 'Cookies that get their own cached copy', 'zinn-cache' ),
+				'description' => __( 'One exact cookie name per line, for example a currency or region cookie. The cache keeps one copy of each page per value of the cookie, so a visitor who chose euros never sees a page priced in dollars. The currency cookies of Curcy, WOOCS and Aelia Currency Switcher are always included. Values must be short plain text; a visitor with any other value is served a fresh page. Purging a page purges every copy. On a LiteSpeed host the cookies are passed to LiteSpeed; behind an nginx or Varnish cache, a visitor carrying one is served fresh.', 'zinn-cache' ),
+				'rows'        => 4,
+				'default'     => array(),
+			),
 		);
 	}
 

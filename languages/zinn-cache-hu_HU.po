@@ -883,164 +883,180 @@ msgstr "Sütik"
 msgid "A visitor carrying one of these is always served a fresh page."
 msgstr "Az ilyen elemek valamelyikével rendelkező látogatónak mindig friss oldal jelenik meg."
 
-#: includes/class-admin.php:946
+#: includes/class-admin.php:925
+msgid "Cookies that never stop caching"
+msgstr "Sütik, amelyek sosem hagyják abba a gyorsítótárazást"
+
+#: includes/class-admin.php:926
+msgid "One cookie name per line; a name matches every cookie that starts with it. A visitor carrying only these is still served the cached page, even when a cookie in the list above would match. Analytics, ad-click, consent and visitor-statistics cookies (_ga, _fbp, cookielawinfo, __wpdm_client and similar) are always ignored. Sign-in, password, comment, cart and session cookies are never ignored, whatever is typed here."
+msgstr "Soronként egy süti neve; egy név minden olyan sütire illeszkedik, amely azzal kezdődik. Az a látogató, aki csak ezekkel rendelkezik, továbbra is a gyorsítótárazott oldal változatot kapja, még akkor is, ha a fenti listában szereplő süti illeszkedne. Az elemzések, hirdetéskattintások, hozzájárulások és látogatói statisztikák sütijei (_ga, _fbp, cookielawinfo, __wpdm_client és hasonlók) mindig figyelmen kívül maradnak. A bejelentkezési, jelszó, hozzászólási, kosár- és munkamenet-sütik soha nem maradnak figyelmen kívül, bármi is kerül ide beírásra."
+
+#: includes/class-admin.php:934
+msgid "Cookies that get their own cached copy"
+msgstr "Saját gyorsítótárazott másolatot kapó sütik"
+
+#: includes/class-admin.php:935
+msgid "One exact cookie name per line, for example a currency or region cookie. The cache keeps one copy of each page per value of the cookie, so a visitor who chose euros never sees a page priced in dollars. The currency cookies of Curcy, WOOCS and Aelia Currency Switcher are always included. Values must be short plain text; a visitor with any other value is served a fresh page. Purging a page purges every copy. On a LiteSpeed host the cookies are passed to LiteSpeed; behind an nginx or Varnish cache, a visitor carrying one is served fresh."
+msgstr "Soronként egy pontos süti név, például egy pénznem vagy régió süti. A gyorsítótár minden oldal egy-egy másolatát tárolja a süti értékenként, így az eurót választó látogató soha nem lát dollárban árazott oldalt. A Curcy, a WOOCS és az Aelia Currency Switcher pénznem-sütijei mindig szerepelnek a listában. Az értékeknek rövid, egyszerű szövegnek kell lenniük; bármilyen más értékkel rendelkező látogató friss oldalt kap. Egy oldal kiürítése minden másolatot kiürít. Egy LiteSpeed tárhelyen a sütik átadásra kerülnek a LiteSpeed felé; nginx vagy Varnish gyorsítótár mögött a sütivel rendelkező látogató friss oldalt kap."
+
+#: includes/class-admin.php:964
 msgid "Every cached page has been discarded. They will be rebuilt as visitors arrive."
 msgstr "Minden gyorsítótárazott oldal el lett vetve. Az oldalak a látogatók érkezésekor újra felépülnek."
 
-#: includes/class-admin.php:985
+#: includes/class-admin.php:1003
 msgid "Cloudflare Development Mode is on. Cloudflare skips its cache for three hours, then turns it back on by itself."
 msgstr "A Cloudflare fejlesztői mód be van kapcsolva. A Cloudflare három órára kihagyja a gyorsítótárat, majd magától visszakapcsolja."
 
-#: includes/class-admin.php:986
+#: includes/class-admin.php:1004
 msgid "Cloudflare Development Mode is off. Cloudflare caches this site again."
 msgstr "A Cloudflare Development Mode ki van kapcsolva. A Cloudflare ismét gyorsítótárazza ezt a webhelyet."
 
-#: includes/class-admin.php:1012
+#: includes/class-admin.php:1030
 msgid "The object cache is installed, but it is not storing anything."
 msgstr "Az objektum-gyorsítótár telepítve van, de semmit sem tárol."
 
-#: includes/class-admin.php:1027
+#: includes/class-admin.php:1045
 msgid "The page cache is on, but pages are not being stored yet."
 msgstr "Az oldalgyorsítótár be van kapcsolva, de az oldalak tárolása még nem történik meg."
 
-#: includes/class-admin.php:1028
+#: includes/class-admin.php:1046
 msgid "WordPress has not loaded the page-cache drop-in yet. It starts on the next page load; if it does not, check that WP_CACHE is true in wp-config.php."
 msgstr "A WordPress még nem töltötte be az oldalgyorsítótár drop-in bővítményét. A következő oldalbetöltéskor elindul; ha mégsem, ellenőrizni kell, hogy a WP_CACHE értéke true-e a wp-config.php fájlban."
 
-#: includes/class-admin.php:1037
+#: includes/class-admin.php:1055
 msgid "The object cache is on, but this server has no Redis support."
 msgstr "Az objektumgyorsítótár be van kapcsolva, de ez a kiszolgáló nem támogatja a Redis használatát."
 
-#: includes/class-admin.php:1038
+#: includes/class-admin.php:1056
 msgid "The phpredis extension is not installed, so the drop-in cannot be used and WordPress is falling back to its own in-memory cache. Ask your host to enable phpredis."
 msgstr "A phpredis kiterjesztés nincs telepítve, így a drop-in nem használható, és a WordPress visszaáll a saját memóriabeli gyorsítótárára. Kérje a tárhelyszolgáltatótól a phpredis engedélyezését."
 
-#: includes/class-admin.php:1046
+#: includes/class-admin.php:1064
 msgid "Nothing is being cached."
 msgstr "Semmi sem kerül gyorsítótárazásra."
 
-#: includes/class-admin.php:1047
+#: includes/class-admin.php:1065
 msgid "Both caches are switched off, so this plugin is not making the site any faster."
 msgstr "Mindkét gyorsítótár ki van kapcsolva, így ez a bővítmény nem teszi gyorsabbá a webhelyet."
 
-#: includes/class-admin.php:1054
+#: includes/class-admin.php:1072
 msgid "Caching is active on this site."
 msgstr "A gyorsítótárazás aktív ezen a webhelyen."
 
-#: includes/class-admin.php:1089
+#: includes/class-admin.php:1107
 msgid "Redis refused the username or password. Check the Redis credentials in wp-config.php or on this screen."
 msgstr "A Redis elutasította a felhasználónevet vagy a jelszót. Ellenőrizni kell a Redis hitelesítési adatait a wp-config.php fájlban vagy ezen a képernyőn."
 
-#: includes/class-admin.php:1091
+#: includes/class-admin.php:1109
 msgid "Redis accepted the login but does not allow this site to store its keys. The Redis user needs permission for this site's key prefix."
 msgstr "A Redis elfogadta a bejelentkezést, de nem engedélyezi ennek a webhelynek a kulcsai tárolását. A Redis felhasználónak engedélyre van szüksége a webhely kulcselőtagjához."
 
-#: includes/class-admin.php:1093
+#: includes/class-admin.php:1111
 msgid "Redis refused the database number. Check the Redis database setting."
 msgstr "A Redis elutasította az adatbázis számát. Ellenőrizni kell a Redis adatbázis-beállítást."
 
-#: includes/class-admin.php:1095
+#: includes/class-admin.php:1113
 msgid "Redis is out of memory and is refusing new data."
 msgstr "A Redis memóriája elfogyott, és az új adatokat elutasítja."
 
-#: includes/class-admin.php:1097
+#: includes/class-admin.php:1115
 msgid "The phpredis extension is not installed, so WordPress is using its own in-memory cache. Ask your host to enable phpredis."
 msgstr "A phpredis kiterjesztés nincs telepítve, ezért a WordPress a saját memóriabeli gyorsítótárát használja. Kérjük, vegye fel a kapcsolatot a tárhelyszolgáltatóval a phpredis engedélyezése érdekében."
 
-#: includes/class-admin.php:1099
+#: includes/class-admin.php:1117
 msgid "WP_REDIS_DISABLED is set in wp-config.php, so the object cache is switched off."
 msgstr "A WP_REDIS_DISABLED be van állítva a wp-config.php fájlban, így az objektum-gyorsítótár ki van kapcsolva."
 
-#: includes/class-admin.php:1101
+#: includes/class-admin.php:1119
 msgid "The Redis server could not be reached. Check the Redis host and port, and that Redis is running."
 msgstr "Nem sikerült elérni a Redis-kiszolgálót. Ellenőrizni kell a Redis-kiszolgálónevet és -portot, valamint azt, hogy a Redis fut-e."
 
-#: includes/class-admin.php:1103
+#: includes/class-admin.php:1121
 msgid "Redis did not return the value that was just written to it. Check the Redis server's logs."
 msgstr "A Redis nem adta vissza az imént beleírt értéket. Ellenőrizni kell a Redis kiszolgáló naplófájljait."
 
-#: includes/class-admin.php:1118
+#: includes/class-admin.php:1136
 #: includes/class-status.php:137
 msgid "Pages are served by"
 msgstr "A lapokat kiszolgálja:"
 
-#: includes/class-admin.php:1120
+#: includes/class-admin.php:1138
 msgid "LiteSpeed — pages are cached by the web server"
 msgstr "LiteSpeed — az oldalakat a webszerver gyorsítótárazza"
 
-#: includes/class-admin.php:1124
+#: includes/class-admin.php:1142
 msgid "Pages stored on disk"
 msgstr "Lemezre mentett oldalak"
 
-#: includes/class-admin.php:1128
+#: includes/class-admin.php:1146
 msgid "Redis support"
 msgstr "Redis-támogatás"
 
-#: includes/class-admin.php:1130
+#: includes/class-admin.php:1148
 msgid "phpredis is installed"
 msgstr "A phpredis telepítve van"
 
-#: includes/class-admin.php:1131
+#: includes/class-admin.php:1149
 msgid "phpredis is not installed"
 msgstr "A phpredis nincs telepítve"
 
-#: includes/class-admin.php:1134
+#: includes/class-admin.php:1152
 msgid "Page lifetime"
 msgstr "Oldal élettartama"
 
-#: includes/class-admin.php:1210
+#: includes/class-admin.php:1228
 msgid "You are not allowed to purge the cache."
 msgstr "A gyorsítótár ürítése nem engedélyezett."
 
-#: includes/class-admin.php:1216
+#: includes/class-admin.php:1234
 msgid "Cache purge requested."
 msgstr "Gyorsítótár ürítése kérve."
 
-#: includes/class-admin.php:1244
+#: includes/class-admin.php:1262
 msgid "Zinn® Cache is on. Tell it what kind of site this is and it sets itself up in one press."
 msgstr "A Zinn® Cache be van kapcsolva. Elég megadni a webhely típusát, és egyetlen gombnyomással beállítja saját magát."
 
-#: includes/class-admin.php:1246
+#: includes/class-admin.php:1264
 msgid "Open set-up"
 msgstr "Beállítás megnyitása"
 
-#: includes/class-admin.php:1253
+#: includes/class-admin.php:1271
 msgid "Zinn® Cache: another object-cache drop-in is installed, so the Redis object cache is not managed by this plugin."
 msgstr "Zinn® Cache: egy másik object-cache drop-in van telepítve, így a Redis objektum-gyorsítótárat nem ez a bővítmény kezeli."
 
-#: includes/class-admin.php:1267
+#: includes/class-admin.php:1285
 msgid "detected"
 msgstr "Észlelve"
 
-#: includes/class-admin.php:1268
+#: includes/class-admin.php:1286
 msgid "not detected"
 msgstr "Nem észlelve"
 
-#: includes/class-admin.php:1272
+#: includes/class-admin.php:1290
 msgid "phpredis extension missing"
 msgstr "Hiányzó phpredis kiterjesztés"
 
-#: includes/class-admin.php:1274
+#: includes/class-admin.php:1292
 msgid "installed, not storing anything"
 msgstr "telepítve, semmit sem tárol"
 
-#: includes/class-admin.php:1276
+#: includes/class-admin.php:1294
 msgid "active, managed by your host"
 msgstr "aktív, a tárhelyszolgáltató által kezelve"
 
-#: includes/class-admin.php:1278
+#: includes/class-admin.php:1296
 msgid "active"
 msgstr "Aktív"
 
-#: includes/class-admin.php:1280
+#: includes/class-admin.php:1298
 msgid "inactive"
 msgstr "Inaktív"
 
-#: includes/class-admin.php:1285
+#: includes/class-admin.php:1303
 msgid "LiteSpeed cache:"
 msgstr "LiteSpeed gyorsítótár:"
 
-#: includes/class-admin.php:1287
+#: includes/class-admin.php:1305
 msgid "Redis object cache:"
 msgstr "Redis objektum-gyorsítótár:"
 
@@ -1117,15 +1133,15 @@ msgstr "Nem sikerült eltávolítani az object-cache drop-in fájlt."
 msgid "The WordPress filesystem is not writable, so the object-cache drop-in could not be managed."
 msgstr "A WordPress fájlrendszer nem írható, így az object-cache drop-in nem kezelhető."
 
-#: includes/class-page-cache.php:396
+#: includes/class-page-cache.php:398
 msgid "Another page-cache plugin has installed wp-content/advanced-cache.php. Remove that plugin first, or keep using its page cache."
 msgstr "Egy másik oldalgyorsítótár-bővítmény már telepítette a wp-content/advanced-cache.php fájlt. Először el kell távolítani azt a bővítményt, vagy folytatni lehet annak oldalgyorsítótárának használatát."
 
-#: includes/class-page-cache.php:399
+#: includes/class-page-cache.php:401
 msgid "The folder wp-content/cache/zinn-cache could not be written, so pages cannot be cached."
 msgstr "A(z) wp-content/cache/zinn-cache mappa nem írható, így az oldalak nem gyorsítótárazhatók."
 
-#: includes/class-page-cache.php:406
+#: includes/class-page-cache.php:408
 msgid "wp-content/advanced-cache.php could not be written, so pages cannot be cached."
 msgstr "A(z) wp-content/advanced-cache.php fájl nem írható, így az oldalak nem gyorsítótárazhatók."
 
