@@ -263,6 +263,40 @@ final class Status {
 	}
 
 	/**
+	 * The status card when another cache plugin owns page caching and Zinn® Cache has stepped aside.
+	 *
+	 * ⛔⛔ **STEPPING ASIDE IS NEVER SILENT.** Our LiteSpeed hosting runs the LiteSpeed Cache
+	 * plugin by design, and while it is active this plugin stores no pages of its own (two page
+	 * caches on one site fight over the same pages). The screen used to say only "Caching is
+	 * active", or "Nothing is being cached" when the page cache setting was off, so a customer
+	 * could not tell which plugin was caching their pages, or why ours did nothing. This card
+	 * names the cache that is active, says why we stepped aside, and links to it.
+	 *
+	 * @param bool $engine_plugin_active Whether the LiteSpeed Cache plugin is active ({@see Lscache::is_lscache_plugin_active()}).
+	 * @return array<string, mixed>|null Null when no cache plugin is active, so nothing stepped aside.
+	 */
+	public static function stepped_aside( bool $engine_plugin_active ): ?array {
+		if ( ! $engine_plugin_active ) {
+			return null;
+		}
+		return array(
+			'state'   => 'connected',
+			'summary' => __( 'Your pages are cached by the LiteSpeed Cache plugin. Zinn® Cache has stepped aside for page caching.', 'zinn-cache' ),
+			'reason'  => __( 'Two page caches on one site would fight over the same pages, so while the LiteSpeed Cache plugin is active it stores and serves your pages and Zinn® Cache does not. When you empty the cache here, Zinn® Cache asks LiteSpeed Cache to empty its pages too. To let Zinn® Cache cache your pages instead, deactivate the LiteSpeed Cache plugin.', 'zinn-cache' ),
+			'actions' => array(
+				array(
+					'label' => __( 'Open LiteSpeed Cache settings', 'zinn-cache' ),
+					'url'   => admin_url( 'admin.php?page=litespeed' ),
+				),
+				array(
+					'label' => __( 'Manage plugins', 'zinn-cache' ),
+					'url'   => admin_url( 'plugins.php' ),
+				),
+			),
+		);
+	}
+
+	/**
 	 * An engine id in words.
 	 *
 	 * @param string $engine Engine id from {@see Lscache::engine()}.

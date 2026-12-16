@@ -1058,6 +1058,14 @@ final class Admin {
 			);
 		}
 
+		// Another cache plugin owns page caching: say so, and why, before anything that would
+		// read as "nothing is cached" (it is, by that plugin).
+		$aside = Status::stepped_aside( ( new Lscache( $settings ) )->is_lscache_plugin_active() );
+		if ( null !== $aside ) {
+			$aside['details'] = self::detail_rows( $settings, $litespeed, $redis_ok );
+			return $aside;
+		}
+
 		if ( ! $settings['lscache_enabled'] && ! $settings['object_cache_enabled'] ) {
 			return array(
 				'state'   => 'standalone',
@@ -1134,9 +1142,11 @@ final class Admin {
 		return array(
 			array(
 				'label' => __( 'Pages are served by', 'zinn-cache' ),
-				'value' => $litespeed
-					? __( 'LiteSpeed — pages are cached by the web server', 'zinn-cache' )
-					: Status::engine_label( ( new Lscache( $settings ) )->engine() ),
+				'value' => ( new Lscache( $settings ) )->is_lscache_plugin_active()
+					? Status::engine_label( 'plugin' )
+					: ( $litespeed
+						? __( 'LiteSpeed — pages are cached by the web server', 'zinn-cache' )
+						: Status::engine_label( ( new Lscache( $settings ) )->engine() ) ),
 			),
 			array(
 				'label' => __( 'Pages stored on disk', 'zinn-cache' ),
