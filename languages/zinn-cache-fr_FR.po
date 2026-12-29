@@ -613,12 +613,11 @@ msgid "Addresses containing any of these (one per line) are not moved to the CDN
 msgstr "Les adresses contenant l’un de ces éléments (un par ligne) ne sont pas déplacées vers le CDN. Avancé : <code>regex:/uploads/20\\d\\d/</code> correspond à un motif. Pour garder une image hors du CDN, attribuez-lui la classe <code>zinn-no-cdn</code> (ou <code>avoid-wphbcdn</code>)."
 
 #: includes/class-admin.php:595
-#: includes/mcp-kit/class-server.php:371
+#: includes/mcp-kit/class-server.php:375
 msgid "Allow AI agents (MCP)"
 msgstr "Autoriser les agents IA (MCP)"
 
 #: includes/class-admin.php:596
-#: includes/mcp-kit/class-server.php:373
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "Désactivé : les outils ci-dessous et leurs routes REST ne sont pas du tout enregistrés."
 
@@ -1104,6 +1103,28 @@ msgstr "Zinn® Cache : l’actualisation cadencée a commencé. Chaque page est
 #: includes/class-dashboard-widget.php:244
 msgid "Zinn® Cache: the paced refresh was stopped."
 msgstr "Zinn® Cache : l’actualisation cadencée a été arrêtée."
+
+#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
+#: includes/class-freemius-i18n.php:86
+#: includes/freemius-strings.php:2493
+#: includes/freemius-strings.php:5349
+#, php-format
+msgid "Thanks %s!"
+msgstr "Merci %s !"
+
+#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
+#: includes/class-freemius-i18n.php:89
+#: includes/freemius-strings.php:5958
+#: includes/freemius-strings.php:5964
+#, php-format
+msgid "You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s."
+msgstr "Vous devriez recevoir un e-mail de confirmation pour %1$s dans votre boîte de réception à %2$s. Veuillez vous assurer de cliquer sur le bouton dans cet e-mail pour %3$s."
+
+#: includes/class-freemius-i18n.php:92
+#: includes/freemius-strings.php:634
+#: includes/freemius-strings.php:6135
+msgid "complete the opt-in"
+msgstr "Finaliser l’inscription"
 
 #: includes/class-object-cache.php:256
 msgid "The Redis PHP extension (phpredis) is not available on this server, so the object cache cannot be enabled."
@@ -2878,11 +2899,6 @@ msgstr "Communication"
 #: includes/freemius-strings.php:3595
 msgid "Compatible up to"
 msgstr "Compatible jusqu’à"
-
-#: includes/freemius-strings.php:634
-#: includes/freemius-strings.php:6135
-msgid "complete the opt-in"
-msgstr "Finaliser l’inscription"
 
 #: includes/freemius-strings.php:638
 #: includes/freemius-strings.php:6407
@@ -5314,13 +5330,6 @@ msgstr "Bienvenue sur %s ! Pour commencer, veuillez saisir votre clé de licenc
 msgid "Thanks, please wait"
 msgstr "Merci, veuillez patienter"
 
-#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
-#: includes/freemius-strings.php:2493
-#: includes/freemius-strings.php:5349
-#, php-format
-msgid "Thanks %s!"
-msgstr "Merci %s !"
-
 #: includes/freemius-strings.php:2497
 #: includes/freemius-strings.php:5417
 msgid "The following products'"
@@ -5998,13 +6007,6 @@ msgstr "Afficher les informations de base sur %s"
 msgid "Yes, %2$s is a duplicate of %4$s for the purpose of testing, staging, or development."
 msgstr "Oui, %2$s est un doublon de %4$s à des fins de test, de préproduction ou de développement."
 
-#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
-#: includes/freemius-strings.php:5958
-#: includes/freemius-strings.php:5964
-#, php-format
-msgid "You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s."
-msgstr "Vous devriez recevoir un e-mail de confirmation pour %1$s dans votre boîte de réception à %2$s. Veuillez vous assurer de cliquer sur le bouton dans cet e-mail pour %3$s."
-
 #: includes/freemius-strings.php:6145
 msgid "days"
 msgstr "jours"
@@ -6193,41 +6195,49 @@ msgstr "Le site a refusé la requête."
 msgid "Unknown tool."
 msgstr "Outil inconnu."
 
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:364
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "Permettez à des assistants IA tels que Claude, Cursor ou VS Code de travailler sur ce site pour vous via MCP (Model Context Protocol). Ils se connectent en tant qu’utilisateur WordPress (Claude et ChatGPT en les approuvant ici, les autres avec un mot de passe d’application) et ne peuvent faire que ce que cet utilisateur est autorisé à faire."
 
-#: includes/mcp-kit/class-server.php:365
+#: includes/mcp-kit/class-server.php:366
+msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user with an application password and can do only what that user is allowed to do."
+msgstr "Permettez à des assistants IA tels que Claude, Cursor ou VS Code de travailler sur ce site pour vous via MCP (Model Context Protocol). Ils se connectent en tant qu’utilisateur WordPress à l’aide d’un mot de passe d’application et ne peuvent effectuer que les actions autorisées pour cet utilisateur."
+
+#: includes/mcp-kit/class-server.php:369
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "Les agents IA nécessitent WordPress 6.9 ou une version ultérieure. Mettez à jour WordPress pour les utiliser."
 
-#: includes/mcp-kit/class-server.php:378
+#: includes/mcp-kit/class-server.php:377
+msgid "When this is off, AI agents cannot use any tool of this plugin on this site."
+msgstr "Lorsque cette option est désactivée, les agents IA ne peuvent utiliser aucun outil de cette extension sur ce site."
+
+#: includes/mcp-kit/class-server.php:382
 msgid "Connection address (MCP endpoint)"
 msgstr "Adresse de connexion (point de terminaison MCP)"
 
-#: includes/mcp-kit/class-server.php:384
+#: includes/mcp-kit/class-server.php:388
 msgid "Create an application password for your user"
 msgstr "Créer un mot de passe d’application pour votre utilisateur"
 
-#: includes/mcp-kit/class-server.php:385
+#: includes/mcp-kit/class-server.php:389
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "Ajoutez ceci aux paramètres MCP de votre application d’IA, avec votre identifiant et ce mot de passe :"
 
-#: includes/mcp-kit/class-server.php:387
+#: includes/mcp-kit/class-server.php:391
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code : placez la même entrée sous « servers » dans .vscode/mcp.json, et non sous « mcpServers »."
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:391
+#: includes/mcp-kit/class-server.php:395
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "Outils qu’un agent IA peut utiliser ici (%d) :"
 
-#: includes/mcp-kit/class-server.php:402
+#: includes/mcp-kit/class-server.php:406
 msgid "User guide: AI agents and MCP"
 msgstr "Guide d’utilisation : agents IA et MCP"
 
-#: includes/mcp-kit/class-server.php:405
+#: includes/mcp-kit/class-server.php:409
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "Documentation pour développeurs : capacités, REST et MCP"
 

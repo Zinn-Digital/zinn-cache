@@ -613,12 +613,11 @@ msgid "Addresses containing any of these (one per line) are not moved to the CDN
 msgstr "包含其中任何一项的地址（每行一个）均不会移至 CDN。高级：<code>regex:/uploads/20\\d\\d/</code> 用于匹配模式。若要将单个图像排除在 CDN 之外，请为其添加类 <code>zinn-no-cdn</code>（或 <code>avoid-wphbcdn</code>）。"
 
 #: includes/class-admin.php:595
-#: includes/mcp-kit/class-server.php:371
+#: includes/mcp-kit/class-server.php:375
 msgid "Allow AI agents (MCP)"
 msgstr "允许 AI 代理 (MCP)"
 
 #: includes/class-admin.php:596
-#: includes/mcp-kit/class-server.php:373
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "关闭：以下工具及其 REST 路由完全未注册。"
 
@@ -1105,6 +1104,28 @@ msgstr "Zinn® Cache：定步刷新已开始。系统每分钟分批重建每个
 #: includes/class-dashboard-widget.php:244
 msgid "Zinn® Cache: the paced refresh was stopped."
 msgstr "Zinn® Cache：定速刷新已停止。"
+
+#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
+#: includes/class-freemius-i18n.php:86
+#: includes/freemius-strings.php:2493
+#: includes/freemius-strings.php:5349
+#, php-format
+msgid "Thanks %s!"
+msgstr "感谢您，%s！"
+
+#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
+#: includes/class-freemius-i18n.php:89
+#: includes/freemius-strings.php:5958
+#: includes/freemius-strings.php:5964
+#, php-format
+msgid "You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s."
+msgstr "您应该会在 %2$s 的邮箱中收到一封关于 %1$s 的确认电子邮件。请确保点击该电子邮件中的按钮以 %3$s。"
+
+#: includes/class-freemius-i18n.php:92
+#: includes/freemius-strings.php:634
+#: includes/freemius-strings.php:6135
+msgid "complete the opt-in"
+msgstr "完成选择加入"
 
 #: includes/class-object-cache.php:256
 msgid "The Redis PHP extension (phpredis) is not available on this server, so the object cache cannot be enabled."
@@ -2875,11 +2896,6 @@ msgstr "沟通"
 #: includes/freemius-strings.php:3595
 msgid "Compatible up to"
 msgstr "最高兼容至"
-
-#: includes/freemius-strings.php:634
-#: includes/freemius-strings.php:6135
-msgid "complete the opt-in"
-msgstr "完成选择加入"
 
 #: includes/freemius-strings.php:638
 #: includes/freemius-strings.php:6407
@@ -5311,13 +5327,6 @@ msgstr "欢迎使用 %s！要开始使用，请输入您的许可证密钥："
 msgid "Thanks, please wait"
 msgstr "谢谢，请稍候"
 
-#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
-#: includes/freemius-strings.php:2493
-#: includes/freemius-strings.php:5349
-#, php-format
-msgid "Thanks %s!"
-msgstr "感谢您，%s！"
-
 #: includes/freemius-strings.php:2497
 #: includes/freemius-strings.php:5417
 msgid "The following products'"
@@ -5995,13 +6004,6 @@ msgstr "查看基本 %s 信息"
 msgid "Yes, %2$s is a duplicate of %4$s for the purpose of testing, staging, or development."
 msgstr "是的，%2$s 是 %4$s 的副本，用于测试、预发布或开发目的。"
 
-#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
-#: includes/freemius-strings.php:5958
-#: includes/freemius-strings.php:5964
-#, php-format
-msgid "You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s."
-msgstr "您应该会在 %2$s 的邮箱中收到一封关于 %1$s 的确认电子邮件。请确保点击该电子邮件中的按钮以 %3$s。"
-
 #: includes/freemius-strings.php:6145
 msgid "days"
 msgstr "天"
@@ -6190,41 +6192,49 @@ msgstr "该站点拒绝了请求。"
 msgid "Unknown tool."
 msgstr "未知工具。"
 
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:364
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "允许 Claude、Cursor 或 VS Code 等 AI 助手通过 MCP（模型上下文协议，Model Context Protocol）为您在此站点上工作。它们将作为 WordPress 用户登录（Claude 和 ChatGPT 通过在此处批准登录，其他助手则使用应用程序密码登录），并且只能执行该用户获准执行的操作。"
 
-#: includes/mcp-kit/class-server.php:365
+#: includes/mcp-kit/class-server.php:366
+msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user with an application password and can do only what that user is allowed to do."
+msgstr "允许 Claude、Cursor 或 VS Code 等 AI 助手通过 MCP（Model Context Protocol）在此站点上为您工作。它们使用应用程序密码作为 WordPress 用户登录，并且只能执行该用户获准执行的操作。"
+
+#: includes/mcp-kit/class-server.php:369
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "AI 智能体需要 WordPress 6.9 或更高版本。请更新 WordPress 以使用它们。"
 
-#: includes/mcp-kit/class-server.php:378
+#: includes/mcp-kit/class-server.php:377
+msgid "When this is off, AI agents cannot use any tool of this plugin on this site."
+msgstr "关闭此项后，AI 代理将无法在此站点上使用此插件的任何工具。"
+
+#: includes/mcp-kit/class-server.php:382
 msgid "Connection address (MCP endpoint)"
 msgstr "连接地址 (MCP 端点)"
 
-#: includes/mcp-kit/class-server.php:384
+#: includes/mcp-kit/class-server.php:388
 msgid "Create an application password for your user"
 msgstr "为您的用户创建应用程序密码"
 
-#: includes/mcp-kit/class-server.php:385
+#: includes/mcp-kit/class-server.php:389
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "请将此内容以及您的用户名和该密码添加到您的 AI 应用的 MCP 设置中："
 
-#: includes/mcp-kit/class-server.php:387
+#: includes/mcp-kit/class-server.php:391
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code：请将相同的条目放在 .vscode/mcp.json 中的 \"servers\" 下，而不是 \"mcpServers\" 下。"
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:391
+#: includes/mcp-kit/class-server.php:395
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "AI 代理在此处可以使用的工具 (%d)："
 
-#: includes/mcp-kit/class-server.php:402
+#: includes/mcp-kit/class-server.php:406
 msgid "User guide: AI agents and MCP"
 msgstr "用户指南：AI 智能体与 MCP"
 
-#: includes/mcp-kit/class-server.php:405
+#: includes/mcp-kit/class-server.php:409
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "开发者文档：能力、REST 和 MCP"
 

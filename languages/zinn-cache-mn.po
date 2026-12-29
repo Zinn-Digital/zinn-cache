@@ -613,12 +613,11 @@ msgid "Addresses containing any of these (one per line) are not moved to the CDN
 msgstr "Эдгээрийн аль нэгийг агуулсан хаягуудыг (мөр бүрт нэг) CDN рүү зөөхгүй. Ахисан түвшин: <code>regex:/uploads/20\\d\\d/</code> нь загвартай тохирно. Нэг зургийг CDN-ээс гадуур байлгахын тулд түүнд <code>zinn-no-cdn</code> (эсвэл <code>avoid-wphbcdn</code>) классыг өгнө үү."
 
 #: includes/class-admin.php:595
-#: includes/mcp-kit/class-server.php:371
+#: includes/mcp-kit/class-server.php:375
 msgid "Allow AI agents (MCP)"
 msgstr "ХИ агентуудыг зөвшөөрөх (MCP)"
 
 #: includes/class-admin.php:596
-#: includes/mcp-kit/class-server.php:373
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "Унтраалттай: доорх хэрэгслүүд болон тэдгээрийн REST чиглэлүүд огт бүртгэгдээгүй байна."
 
@@ -1104,6 +1103,28 @@ msgstr "Zinn® Cache: хурдыг нь тохируулсан шинэчлэл�
 #: includes/class-dashboard-widget.php:244
 msgid "Zinn® Cache: the paced refresh was stopped."
 msgstr "Zinn® Cache: хэмнэлтэй шинэчлэлтийг зогсоосон."
+
+#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
+#: includes/class-freemius-i18n.php:86
+#: includes/freemius-strings.php:2493
+#: includes/freemius-strings.php:5349
+#, php-format
+msgid "Thanks %s!"
+msgstr "Баярлалаа, %s!"
+
+#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
+#: includes/class-freemius-i18n.php:89
+#: includes/freemius-strings.php:5958
+#: includes/freemius-strings.php:5964
+#, php-format
+msgid "You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s."
+msgstr "Та %2$s хаяг дахь имэйл хайрцагтаа %1$s-ийн баталгаажуулах имэйлийг хүлээн авах ёстой. %3$s хийхийн тулд тухайн имэйл дэх товчлуур дээр дарсан эсэхээ шалгана уу."
+
+#: includes/class-freemius-i18n.php:92
+#: includes/freemius-strings.php:634
+#: includes/freemius-strings.php:6135
+msgid "complete the opt-in"
+msgstr "Бүртгүүлэхийг дуусгах"
 
 #: includes/class-object-cache.php:256
 msgid "The Redis PHP extension (phpredis) is not available on this server, so the object cache cannot be enabled."
@@ -2876,11 +2897,6 @@ msgstr "Харилцаа холбоо"
 #: includes/freemius-strings.php:3595
 msgid "Compatible up to"
 msgstr "Хүртэл нийцтэй"
-
-#: includes/freemius-strings.php:634
-#: includes/freemius-strings.php:6135
-msgid "complete the opt-in"
-msgstr "Бүртгүүлэхийг дуусгах"
 
 #: includes/freemius-strings.php:638
 #: includes/freemius-strings.php:6407
@@ -5312,13 +5328,6 @@ msgstr "%s-д тавтай морилно уу! Эхлэхийн тулд лиц
 msgid "Thanks, please wait"
 msgstr "Баярлалаа, түр хүлээнэ үү"
 
-#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
-#: includes/freemius-strings.php:2493
-#: includes/freemius-strings.php:5349
-#, php-format
-msgid "Thanks %s!"
-msgstr "Баярлалаа, %s!"
-
 #: includes/freemius-strings.php:2497
 #: includes/freemius-strings.php:5417
 msgid "The following products'"
@@ -5996,13 +6005,6 @@ msgstr "%s-н үндсэн мэдээллийг харах"
 msgid "Yes, %2$s is a duplicate of %4$s for the purpose of testing, staging, or development."
 msgstr "Тийм, %2$s нь туршилт, завсрын орчин (staging) эсвэл хөгжүүлэлтийн зорилгоор үүсгэсэн %4$s-ийн хуулбар юм."
 
-#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
-#: includes/freemius-strings.php:5958
-#: includes/freemius-strings.php:5964
-#, php-format
-msgid "You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s."
-msgstr "Та %2$s хаяг дахь имэйл хайрцагтаа %1$s-ийн баталгаажуулах имэйлийг хүлээн авах ёстой. %3$s хийхийн тулд тухайн имэйл дэх товчлуур дээр дарсан эсэхээ шалгана уу."
-
 #: includes/freemius-strings.php:6145
 msgid "days"
 msgstr "өдөр"
@@ -6191,41 +6193,49 @@ msgstr "Сайт хүсэлтээс татгалзлаа."
 msgid "Unknown tool."
 msgstr "Тодорхойгүй хэрэгсэл."
 
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:364
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "Claude, Cursor эсвэл VS Code зэрэг хиймэл оюун ухааны туслахуудыг MCP (Model Context Protocol)-оор дамжуулан энэ сайт дээр таны өмнөөс ажиллуулахыг зөвшөөрнө үү. Тэд WordPress хэрэглэгчийн эрхээр нэвтэрдэг (Claude болон ChatGPT-г энд баталгаажуулж, бусдыг нь аппликейшны нууц үгээр) бөгөөд зөвхөн тухайн хэрэглэгчийн зөвшөөрөгдсөн үйлдлийг л гүйцэтгэх боломжтой."
 
-#: includes/mcp-kit/class-server.php:365
+#: includes/mcp-kit/class-server.php:366
+msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user with an application password and can do only what that user is allowed to do."
+msgstr "Claude, Cursor эсвэл VS Code зэрэг AI туслахуудад MCP (Model Context Protocol)-оор дамжуулан энэ сайт дээр танд зориулж ажиллахыг зөвшөөрнө үү. Тэд програмын нууц үг бүхий WordPress хэрэглэгчээр нэвтэрч, зөвхөн тухайн хэрэглэгчид зөвшөөрөгдсөн зүйлийг л хийж чадна."
+
+#: includes/mcp-kit/class-server.php:369
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "AI агентуудад WordPress 6.9 буюу түүнээс хойших хувилбар шаардлагатай. Тэдгээрийг ашиглахын тулд WordPress-ийг шинэчилнэ үү."
 
-#: includes/mcp-kit/class-server.php:378
+#: includes/mcp-kit/class-server.php:377
+msgid "When this is off, AI agents cannot use any tool of this plugin on this site."
+msgstr "Үүнийг унтраасан үед AI агентууд энэ сайт дээр энэ залгаасын ямар ч хэрэгслийг ашиглах боломжгүй."
+
+#: includes/mcp-kit/class-server.php:382
 msgid "Connection address (MCP endpoint)"
 msgstr "Холболтын хаяг (MCP эцсийн цэг)"
 
-#: includes/mcp-kit/class-server.php:384
+#: includes/mcp-kit/class-server.php:388
 msgid "Create an application password for your user"
 msgstr "Хэрэглэгчдээ зориулж хэрэглээний програмын нууц үг үүсгэнэ үү"
 
-#: includes/mcp-kit/class-server.php:385
+#: includes/mcp-kit/class-server.php:389
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "Үүнийг өөрийн хэрэглэгчийн нэр болон тухайн нууц үгийн хамт AI аппынхаа MCP тохиргоонд нэмнэ үү:"
 
-#: includes/mcp-kit/class-server.php:387
+#: includes/mcp-kit/class-server.php:391
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code: ижил оруулгыг .vscode/mcp.json дахь \"mcpServers\"-ийн доор бус, \"servers\"-ийн доор оруулна уу."
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:391
+#: includes/mcp-kit/class-server.php:395
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "AI агент энд ашиглаж болох хэрэгслүүд (%d):"
 
-#: includes/mcp-kit/class-server.php:402
+#: includes/mcp-kit/class-server.php:406
 msgid "User guide: AI agents and MCP"
 msgstr "Хэрэглэгчийн гарын авлага: AI агентууд ба MCP"
 
-#: includes/mcp-kit/class-server.php:405
+#: includes/mcp-kit/class-server.php:409
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "Хөгжүүлэгчийн баримт бичиг: чадварууд, REST ба MCP"
 

@@ -63,7 +63,34 @@ final class Freemius_I18n {
 		// Before the SDK's own `admin_init` (priority 10), which is what re-adds the notice.
 		add_action( 'admin_init', array( self::class, 'refresh_stored_notice' ), 5 );
 		add_filter( 'gettext_freemius', array( self::class, 'unkeyed' ), 10, 2 );
+		add_filter( 'fs_pending_activation_message_zinn-cache', array( self::class, 'pending_message' ) );
 		add_filter( 'gettext_with_context_freemius', array( self::class, 'unkeyed_with_context' ), 10, 3 );
+	}
+
+	/**
+	 * The "check your mailbox" sentence on the licence screen.
+	 *
+	 * The SDK joins "Thanks %s!" and this sentence into ONE format string. Ours has numbered
+	 * placeholders, so the first one took the person's name, the second the plugin's name, and the
+	 * reader saw "a confirmation email for admin to your mailbox at Tranzly". Built here instead.
+	 *
+	 * @return string
+	 */
+	public static function pending_message(): string {
+		$user   = wp_get_current_user();
+		$fs     = \Freemius::instance( 'zinn-cache' );
+		$plugin = $fs ? (string) $fs->get_plugin_name() : '';
+		$name   = '' !== (string) $user->first_name ? (string) $user->first_name : (string) $user->user_login;
+		return esc_html(
+			/* translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one. */
+			sprintf( __( 'Thanks %s!', 'zinn-cache' ), $name )
+		) . '<br>' . sprintf(
+			/* translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one. */
+			esc_html__( 'You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s.', 'zinn-cache' ),
+			'<b>' . esc_html( $plugin ) . '</b>',
+			'<b>' . esc_html( (string) $user->user_email ) . '</b>',
+			esc_html__( 'complete the opt-in', 'zinn-cache' )
+		);
 	}
 
 	/**

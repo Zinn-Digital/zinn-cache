@@ -613,12 +613,11 @@ msgid "Addresses containing any of these (one per line) are not moved to the CDN
 msgstr "આમાંથી કોઈપણ ધરાવતા સરનામાંઓ (લીટી દીઠ એક) CDN પર ખસેડવામાં આવતા નથી. અદ્યતન: <code>regex:/uploads/20\\d\\d/</code> એક પેટર્ન સાથે મેળ ખાય છે. એક છબીને CDN થી બહાર રાખવા માટે, તેને <code>zinn-no-cdn</code> (અથવા <code>avoid-wphbcdn</code>) ક્લાસ આપો."
 
 #: includes/class-admin.php:595
-#: includes/mcp-kit/class-server.php:371
+#: includes/mcp-kit/class-server.php:375
 msgid "Allow AI agents (MCP)"
 msgstr "AI એજન્ટોને મંજૂરી આપો (MCP)"
 
 #: includes/class-admin.php:596
-#: includes/mcp-kit/class-server.php:373
 msgid "Off: the tools below and their REST routes are not registered at all."
 msgstr "બંધ: નીચેના સાધનો અને તેમના REST રૂટ્સ બિલકુલ નોંધાયેલા નથી."
 
@@ -1104,6 +1103,28 @@ msgstr "Zinn® Cache: ગતિ આધારિત રિફ્રેશ શર�
 #: includes/class-dashboard-widget.php:244
 msgid "Zinn® Cache: the paced refresh was stopped."
 msgstr "Zinn® Cache: ગતિ-નિયંત્રિત રિફ્રેશ બંધ કરવામાં આવ્યું હતું."
+
+#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
+#: includes/class-freemius-i18n.php:86
+#: includes/freemius-strings.php:2493
+#: includes/freemius-strings.php:5349
+#, php-format
+msgid "Thanks %s!"
+msgstr "આભાર %s!"
+
+#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
+#: includes/class-freemius-i18n.php:89
+#: includes/freemius-strings.php:5958
+#: includes/freemius-strings.php:5964
+#, php-format
+msgid "You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s."
+msgstr "તમને %2$s પર તમારા મેઇલબોક્સમાં %1$s માટે પુષ્ટિકરણ ઇમેઇલ પ્રાપ્ત થવો જોઈએ. કૃપા કરીને ખાતરી કરો કે તમે %3$s કરવા માટે તે ઇમેઇલમાં આપેલા બટન પર ક્લિક કરો છો."
+
+#: includes/class-freemius-i18n.php:92
+#: includes/freemius-strings.php:634
+#: includes/freemius-strings.php:6135
+msgid "complete the opt-in"
+msgstr "ઑપ્ટ-ઇન પૂર્ણ કરો"
 
 #: includes/class-object-cache.php:256
 msgid "The Redis PHP extension (phpredis) is not available on this server, so the object cache cannot be enabled."
@@ -2876,11 +2897,6 @@ msgstr "સંચાર"
 #: includes/freemius-strings.php:3595
 msgid "Compatible up to"
 msgstr "સુધી સુસંગત"
-
-#: includes/freemius-strings.php:634
-#: includes/freemius-strings.php:6135
-msgid "complete the opt-in"
-msgstr "ઑપ્ટ-ઇન પૂર્ણ કરો"
 
 #: includes/freemius-strings.php:638
 #: includes/freemius-strings.php:6407
@@ -5312,13 +5328,6 @@ msgstr "%s માં આપનું સ્વાગત છે! શરૂ કર
 msgid "Thanks, please wait"
 msgstr "આભાર, કૃપા કરીને રાહ જુઓ"
 
-#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
-#: includes/freemius-strings.php:2493
-#: includes/freemius-strings.php:5349
-#, php-format
-msgid "Thanks %s!"
-msgstr "આભાર %s!"
-
 #: includes/freemius-strings.php:2497
 #: includes/freemius-strings.php:5417
 msgid "The following products'"
@@ -5996,13 +6005,6 @@ msgstr "%s ની મૂળભૂત માહિતી જુઓ"
 msgid "Yes, %2$s is a duplicate of %4$s for the purpose of testing, staging, or development."
 msgstr "હા, %2$s એ પરીક્ષણ, સ્ટેજિંગ અથવા ડેવલપમેન્ટના હેતુ માટે %4$s ની ડુપ્લિકેટ નકલ છે."
 
-#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
-#: includes/freemius-strings.php:5958
-#: includes/freemius-strings.php:5964
-#, php-format
-msgid "You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s."
-msgstr "તમને %2$s પર તમારા મેઇલબોક્સમાં %1$s માટે પુષ્ટિકરણ ઇમેઇલ પ્રાપ્ત થવો જોઈએ. કૃપા કરીને ખાતરી કરો કે તમે %3$s કરવા માટે તે ઇમેઇલમાં આપેલા બટન પર ક્લિક કરો છો."
-
 #: includes/freemius-strings.php:6145
 msgid "days"
 msgstr "દિવસો"
@@ -6191,41 +6193,49 @@ msgstr "સાઇટે વિનંતી નકારી કાઢી."
 msgid "Unknown tool."
 msgstr "અજ્ઞાત ટૂલ."
 
-#: includes/mcp-kit/class-server.php:363
+#: includes/mcp-kit/class-server.php:364
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr "MCP (Model Context Protocol) દ્વારા તમારા માટે Claude, Cursor અથવા VS Code જેવા AI સહાયકોને આ સાઇટ પર કામ કરવા દો. તેઓ WordPress વપરાશકર્તા તરીકે સાઇન ઇન કરે છે (અહીં મંજૂરી આપીને Claude અને ChatGPT, અન્ય એપ્લિકેશન પાસવર્ડ સાથે) અને માત્ર તે જ કરી શકે છે જેની તે વપરાશકર્તાને પરવાનગી છે."
 
-#: includes/mcp-kit/class-server.php:365
+#: includes/mcp-kit/class-server.php:366
+msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user with an application password and can do only what that user is allowed to do."
+msgstr "Claude, Cursor અથવા VS Code જેવા AI સહાયકોને MCP (Model Context Protocol) દ્વારા તમારા માટે આ સાઇટ પર કામ કરવા દો. તેઓ એપ્લિકેશન પાસવર્ડ સાથે WordPress વપરાશકર્તા તરીકે સાઇન ઇન કરે છે અને તે વપરાશકર્તાને જે કરવાની મંજૂરી હોય તે જ કરી શકે છે."
+
+#: includes/mcp-kit/class-server.php:369
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr "AI એજન્ટો માટે WordPress 6.9 કે તેથી પછીનું વર્ઝન જરૂરી છે. તેનો ઉપયોગ કરવા માટે WordPress અપડેટ કરો."
 
-#: includes/mcp-kit/class-server.php:378
+#: includes/mcp-kit/class-server.php:377
+msgid "When this is off, AI agents cannot use any tool of this plugin on this site."
+msgstr "જ્યારે આ બંધ હોય, ત્યારે AI એજન્ટો આ સાઇટ પર આ પ્લગઇનના કોઈપણ ટૂલનો ઉપયોગ કરી શકતા નથી."
+
+#: includes/mcp-kit/class-server.php:382
 msgid "Connection address (MCP endpoint)"
 msgstr "કનેક્શન સરનામું (MCP એન્ડપોઇન્ટ)"
 
-#: includes/mcp-kit/class-server.php:384
+#: includes/mcp-kit/class-server.php:388
 msgid "Create an application password for your user"
 msgstr "તમારા વપરાશકર્તા માટે એક ઍપ્લિકેશન પાસવર્ડ બનાવો"
 
-#: includes/mcp-kit/class-server.php:385
+#: includes/mcp-kit/class-server.php:389
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr "તમારા વપરાશકર્તાનામ અને તે પાસવર્ડ સાથે, આને તમારી AI એપ્લિકેશનના MCP સેટિંગ્સમાં ઉમેરો:"
 
-#: includes/mcp-kit/class-server.php:387
+#: includes/mcp-kit/class-server.php:391
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr "VS Code: તે જ એન્ટ્રી .vscode/mcp.json માં \"mcpServers\" હેઠળ નહીં, પણ \"servers\" હેઠળ મૂકો."
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:391
+#: includes/mcp-kit/class-server.php:395
 #, php-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr "સાધનો જે AI એજન્ટ અહીં વાપરી શકે છે (%d):"
 
-#: includes/mcp-kit/class-server.php:402
+#: includes/mcp-kit/class-server.php:406
 msgid "User guide: AI agents and MCP"
 msgstr "વપરાશકર્તા માર્ગદર્શિકા: AI એજન્ટો અને MCP"
 
-#: includes/mcp-kit/class-server.php:405
+#: includes/mcp-kit/class-server.php:409
 msgid "Developer docs: abilities, REST and MCP"
 msgstr "ડેવલપર દસ્તાવેજો: ક્ષમતાઓ, REST અને MCP"
 

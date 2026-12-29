@@ -360,7 +360,11 @@ final class Server {
 		?>
 		<fieldset class="zd-mcp-panel">
 			<legend><strong><?php esc_html_e( 'AI agents (MCP)', 'zinn-cache' ); ?></strong></legend>
+			<?php if ( '' !== $mcp['sign_in'] ) : ?>
 			<p><?php esc_html_e( 'Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do.', 'zinn-cache' ); ?></p>
+			<?php else : // A build without the sign-in block takes application passwords only, and says so. ?>
+			<p><?php esc_html_e( 'Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user with an application password and can do only what that user is allowed to do.', 'zinn-cache' ); ?></p>
+			<?php endif; ?>
 			<?php if ( ! $mcp['available'] ) : ?>
 				<p><?php esc_html_e( 'AI agents need WordPress 6.9 or later. Update WordPress to use them.', 'zinn-cache' ); ?></p>
 			<?php else : ?>
@@ -370,7 +374,7 @@ final class Server {
 						<input type="checkbox" name="<?php echo esc_attr( $input_name ); ?>" value="1" <?php checked( $mcp['enabled'] ); ?> />
 						<?php esc_html_e( 'Allow AI agents (MCP)', 'zinn-cache' ); ?>
 					</label>
-					<br /><span class="description"><?php esc_html_e( 'Off: the tools below and their REST routes are not registered at all.', 'zinn-cache' ); ?></span>
+					<br /><span class="description"><?php esc_html_e( 'When this is off, AI agents cannot use any tool of this plugin on this site.', 'zinn-cache' ); ?></span>
 				</p>
 				<?php endif; ?>
 				<?php if ( $mcp['enabled'] ) : ?>
