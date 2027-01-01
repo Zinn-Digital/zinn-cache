@@ -673,7 +673,7 @@ final class Zinn_Cache_Promo {
 			array(
 				'url'   => 'https://zinndeploy.com',
 				'title' => __( 'Zinn® Deploy', 'zinn-cache' ),
-				'body'  => __( 'Free app hosting: deploy a Git repo or container to a live HTTPS address with your own domain.', 'zinn-cache' ),
+				'body'  => __( 'App hosting: put a Git repo or container online at a live HTTPS address. Your first app is free.', 'zinn-cache' ),
 			),
 			array(
 				'url'   => 'https://zinndigital.com/hosting/cloud',
